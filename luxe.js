@@ -279,7 +279,7 @@
       '<p>خانهٔ طب ایرانی؛ پیوند دانش اصیل، آموزش مسئولانه، محصولات منتخب و دسترسی روشن به پزشک.</p>' +
       '<div class="lx-footer__badges"><span>نماد اعتماد<br>الکترونیکی</span><span>پرداخت امن<br>شاپرک</span></div></section>' +
       '<section><h3>مهریار</h3><ul>' +
-      '<li><a href="shop.html">فروشگاه</a></li><li><a href="courses.html">آکادمی</a></li><li><a href="clinics.html">کلینیک‌ها و نوبت</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="dashboard.html">پنل کاربری</a></li></ul></section>' +
+      '<li><a href="shop.html">فروشگاه</a></li><li><a href="courses.html">آکادمی</a></li><li><a href="clinics.html">کلینیک‌ها و نوبت</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="about.html">دربارهٔ ما</a></li><li><a href="contact.html">تماس با ما</a></li><li><a href="privacy.html">حریم خصوصی</a></li></ul></section>' +
       '<section><h3>مراکز</h3><ul>' +
       '<li><span><b>تهران، ونک</b><br>میدان ونک، ابتدای خیابان ملاصدرا، پلاک ۲۴</span></li>' +
       '<li><span><b>تهران، نیاوران</b><br>خیابان باهنر، مجتمع سلامت ایرانیان</span></li>' +

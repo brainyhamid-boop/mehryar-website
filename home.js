@@ -3,15 +3,16 @@
   var MH = window.MH;
   if (!MH) return;
 
-  function mini(p) {
-    return '<a class="mini" href="shop.html#' + p.id + '">' +
-      '<span class="mini__art">' + MH.art(p) + '</span>' +
-      '<span class="mini__body"><span>' + MH.esc(p.name) + '</span><strong>' + MH.money(p.price) + '</strong></span></a>';
-  }
-
-  var mosaic = document.getElementById('hero-mosaic');
-  if (mosaic) {
-    mosaic.innerHTML = MH.products.filter(function (p) { return p.featured; }).slice(0, 4).map(mini).join('');
+  var stackProduct = document.getElementById('stack-product');
+  if (stackProduct) {
+    var pick = MH.byId('tea-night');
+    stackProduct.className = 'stack-card stack-card--shop';
+    stackProduct.innerHTML =
+      '<a href="shop.html#' + pick.id + '">' +
+      '<span class="stack__art">' + MH.art(pick) + '</span>' +
+      '<span class="stack-card__body"><span class="stack__tag">فروشگاه</span>' +
+      '<strong>' + MH.esc(pick.name) + '</strong>' +
+      '<span class="stack__meta">' + MH.money(pick.price) + '</span></span></a>';
   }
 
   var cats = document.getElementById('home-cats');
@@ -30,9 +31,6 @@
   if (featured) {
     featured.innerHTML = MH.products.filter(function (p) { return p.featured; }).slice(0, 4).map(MH.card).join('');
   }
-
-  var promoShop = document.getElementById('promo-shop');
-  if (promoShop) promoShop.innerHTML = MH.art(MH.byId('gift-signature'));
 
   var form = document.getElementById('newsletter');
   if (form) {
