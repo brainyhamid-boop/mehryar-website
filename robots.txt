@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mehryar-website-7bfj--preview.freemilk.app/sitemap.xml

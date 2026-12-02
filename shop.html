@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b211a" />
+  <meta name="description" content="فروشگاه مهریار؛ دمنوش، عرقیات، روغن‌های گیاهی، عسل و زعفران منتخب و بسته‌های هدیه." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="مهریار" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="فروشگاه مهریار" />
+  <meta property="og:description" content="محصولات منتخب طب ایرانی؛ با گزینش دقیق و بسته‌بندی شایستهٔ هدیه." />
+  <title>فروشگاه | مهریار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="luxe.css" />
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body data-lx="page">
+  <header></header>
+  <main id="main">
+    <section class="shop-hero">
+      <div class="shell">
+        <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><b>فروشگاه</b></nav>
+        <span class="eyebrow eyebrow--light">The Mehryar Boutique</span>
+        <h1>فروشگاه مهریار</h1>
+        <p>محصولات منتخب طب ایرانی؛ با گزینش دقیق و بسته‌بندی شایستهٔ هدیه.</p>
+      </div>
+    </section>
+
+    <section class="shell shop-tools" aria-label="ابزار فروشگاه">
+      <div class="chips" id="shop-chips" role="tablist" aria-label="دسته‌بندی"></div>
+      <div class="shop-tools__right">
+        <label class="search" for="shop-search"><span class="sr-only">جست‌وجو</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="shop-search" type="search" placeholder="جست‌وجوی محصول" autocomplete="off" />
+        </label>
+        <label class="sort" for="shop-sort"><span class="sr-only">مرتب‌سازی</span>
+          <select id="shop-sort"><option value="featured">منتخب مهریار</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="shell shop-body">
+      <p class="shop-count" id="shop-count" aria-live="polite"></p>
+      <div class="pgrid" id="shop-grid"></div>
+      <div class="shop-empty" id="shop-empty" hidden>
+        <p>محصولی با این جست‌وجو پیدا نشد.</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="shop-reset">پاک کردن فیلترها</button>
+      </div>
+    </section>
+
+    <section class="shell shop-promises">
+      <div><b>ارسال رایگان</b><span>برای خرید بالای ۱٬۵۰۰٬۰۰۰ تومان</span></div>
+      <div><b>بسته‌بندی هدیه</b><span>با کارت دست‌نویس، رایگان</span></div>
+      <div><b>پرداخت امن</b><span>درگاه معتبر بانکی</span></div>
+    </section>
+
+    <section class="shell"><p class="lx-note"><strong>توجه</strong><span>محصولات این فروشگاه مکمل سبک زندگی‌اند و جایگزین درمان پزشکی نیستند. در صورت بیماری، بارداری یا مصرف دارو پیش از مصرف با پزشک مشورت کنید.</span></p></section>
+  </main>
+
+  <div class="qv" id="qv" data-open="false" hidden>
+    <div class="qv__scrim" data-qv-close></div>
+    <div class="qv__sheet" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button class="lx-icon-btn qv__close" type="button" data-qv-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="qv__art" id="qv-art"></div>
+      <div class="qv__info">
+        <span class="pcard__en" id="qv-en"></span>
+        <h2 id="qv-title"></h2>
+        <p class="qv__size" id="qv-size"></p>
+        <div class="qv__price" id="qv-price"></div>
+        <p id="qv-desc"></p>
+        <dl><dt>روش مصرف</dt><dd id="qv-use"></dd></dl>
+        <div class="qv__buy">
+          <div class="qty"><button type="button" id="qv-inc" aria-label="افزایش">+</button><output id="qv-qty">۱</output><button type="button" id="qv-dec" aria-label="کاهش">−</button></div>
+          <button class="btn btn--gold" type="button" id="qv-add">افزودن به سبد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer></footer>
+  <script src="luxe.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

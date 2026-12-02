@@ -13,7 +13,7 @@ const routes = {
     note: 'این گفت‌وگو جایگزین خدمات اورژانسی نیست.',
     link: 'tel:115',
     linkText: 'تماس با ۱۱۵',
-    image: 'public/figma-assets/figma-Image-2.png',
+    image: 'data:image/svg+xml;charset=utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="%230b211a"/><path d="M32 17v20" stroke="%23d6b878" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="46" r="3.2" fill="%23d6b878"/></svg>',
     imageAlt: 'نماد اقدام فوری'
   },
   booking: {
@@ -46,7 +46,7 @@ const routes = {
     note: 'راهنمای مهریار تشخیص یا تجویز پزشکی ارائه نمی‌کند.',
     link: 'clinics.html',
     linkText: 'در صورت نیاز، یافتن پزشک',
-    image: 'public/figma-assets/figma-Image-6.png',
+    image: 'public/figma-assets/figma-Doctor-portrait-5.png',
     imageAlt: 'نماد راهنمای مهریار'
   }
 };
