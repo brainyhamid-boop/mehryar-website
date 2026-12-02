@@ -96,6 +96,23 @@
     }
   ];
 
+  /* عکس محصول‌ها (نمونه‌های موقت؛ با عکس واقعی محصولات جایگزین می‌شوند) */
+  var PHOTOS = {
+    'tea-night': ['public/photos/tea-night.jpg', '50% 80%'],
+    'tea-borage': ['public/photos/tea-herbs.jpg', '50% 88%'],
+    'aragh-bahar': ['public/photos/aragh-rose.jpg', '50% 45%'],
+    'aragh-mint': ['public/photos/aragh-mint.jpg', '50% 22%'],
+    'oil-almond': ['public/photos/oil-almond.jpg', '50% 50%'],
+    'oil-sesame': ['public/photos/oil-sesame.jpg', '50% 42%'],
+    'honey-gown': ['public/photos/honey.jpg', '50% 50%'],
+    'saffron': ['public/photos/saffron.jpg', '50% 50%'],
+    'gift-signature': ['public/photos/gift-box.jpg', '50% 42%']
+  };
+  PRODUCTS.forEach(function (p) {
+    var ph = PHOTOS[p.id];
+    if (ph) { p.photo = ph[0]; p.pos = ph[1]; }
+  });
+
   function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
 
   /* ---------------- icons ---------------- */
@@ -118,6 +135,9 @@
 
   var artUid = 0;
   function art(p) {
+    if (p.photo) {
+      return '<img class="pimg" src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" style="object-position:' + (p.pos || '50% 50%') + '" />';
+    }
     var a = p.art, id = 'mhg' + (++artUid);
     var defs = '<defs>' +
       '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a.bg1 + '"/><stop offset="1" stop-color="' + a.bg2 + '"/></linearGradient>' +
@@ -236,12 +256,16 @@
     '<span><span class="lx-nav__word">مهریار</span><span class="lx-nav__tag">Mehryar · Persian Medicine</span></span></a>';
 
   function buildChrome() {
+    var signedIn = false;
+    try { signedIn = !!JSON.parse(localStorage.getItem('mehryar-profile') || '{}').authenticated; } catch (e) { /* ignore */ }
+    var accountHref = signedIn ? 'dashboard.html' : 'register.html';
+    var accountLabel = signedIn ? 'پنل کاربری' : 'ثبت‌نام و ورود';
     var top = document.createElement('div');
     top.className = 'lx-chrome';
     top.innerHTML =
       '<div class="lx-topbar"><div class="shell lx-topbar__inner">' +
       '<span><strong>ارسال رایگان</strong> برای خرید بالای ' + fmt(FREE_SHIPPING_OVER / 1000) + ' هزار تومان</span>' +
-      '<span class="lx-topbar__links"><a href="tel:+982188884321">۰۲۱-۸۸۸۸۴۳۲۱</a><span>·</span><a href="chat.html">مشاوره پیش از خرید</a><span>·</span><a href="dashboard.html">پنل کاربری</a></span>' +
+      '<span class="lx-topbar__links"><a href="tel:+982188884321">۰۲۱-۸۸۸۸۴۳۲۱</a><span>·</span><a href="chat.html">مشاوره پیش از خرید</a><span>·</span><a href="' + accountHref + '">' + accountLabel + '</a></span>' +
       '</div></div>' +
       '<div class="lx-nav" role="banner"><div class="shell lx-nav__inner">' +
       '<nav class="lx-nav__links" aria-label="ناوبری اصلی">' + navLinks() + '</nav>' +
@@ -249,7 +273,7 @@
       '<div class="lx-nav__actions">' +
       '<button class="lx-icon-btn lx-burger" type="button" data-panel-open aria-label="باز کردن منو" aria-expanded="false">' + ICON.menu + '</button>' +
       '<a class="lx-icon-btn" href="shop.html#search" aria-label="جست‌وجو در فروشگاه">' + ICON.search + '</a>' +
-      '<a class="lx-icon-btn" href="dashboard.html" aria-label="پروفایل">' + ICON.user + '</a>' +
+      '<a class="lx-icon-btn" href="' + accountHref + '" aria-label="' + accountLabel + '">' + ICON.user + '</a>' +
       '<button class="lx-icon-btn" type="button" data-cart-open aria-label="سبد خرید">' + ICON.bag + '<span class="lx-cart-count" data-cart-count hidden>۰</span></button>' +
       '<a class="btn btn--sm lx-nav__cta" href="clinics.html">رزرو نوبت</a>' +
       '</div></div></div>' +
@@ -257,7 +281,7 @@
       '<div class="lx-panel" id="lx-panel" data-open="false"><div class="lx-panel__scrim" data-panel-close></div>' +
       '<div class="lx-panel__sheet" role="dialog" aria-modal="true" aria-label="منوی سایت">' +
       '<div class="lx-panel__head">' + BRAND + '<button class="lx-icon-btn" type="button" data-panel-close aria-label="بستن منو">' + ICON.close + '</button></div>' +
-      '<nav>' + navLinks(true) + '<a href="dashboard.html">پنل کاربری</a></nav>' +
+      '<nav>' + navLinks(true) + '<a href="' + accountHref + '">' + accountLabel + '</a></nav>' +
       '<div class="lx-panel__foot"><a class="btn btn--gold" href="clinics.html">رزرو نوبت مطب</a><a class="btn btn--ghost" href="shop.html">ورود به فروشگاه</a></div>' +
       '</div></div>' +
       '<div class="lx-drawer" id="lx-drawer" data-open="false"><div class="lx-drawer__scrim" data-cart-close></div>' +
@@ -279,7 +303,7 @@
       '<p>خانهٔ طب ایرانی؛ پیوند دانش اصیل، آموزش مسئولانه، محصولات منتخب و دسترسی روشن به پزشک.</p>' +
       '<div class="lx-footer__badges"><span>نماد اعتماد<br>الکترونیکی</span><span>پرداخت امن<br>شاپرک</span></div></section>' +
       '<section><h3>مهریار</h3><ul>' +
-      '<li><a href="shop.html">فروشگاه</a></li><li><a href="courses.html">آکادمی</a></li><li><a href="clinics.html">کلینیک‌ها و نوبت</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="about.html">دربارهٔ ما</a></li><li><a href="contact.html">تماس با ما</a></li><li><a href="privacy.html">حریم خصوصی</a></li></ul></section>' +
+      '<li><a href="shop.html">فروشگاه</a></li><li><a href="courses.html">آکادمی</a></li><li><a href="clinics.html">کلینیک‌ها و نوبت</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="register.html">ثبت‌نام و ورود</a></li><li><a href="about.html">دربارهٔ ما</a></li><li><a href="contact.html">تماس با ما</a></li><li><a href="privacy.html">حریم خصوصی</a></li></ul></section>' +
       '<section><h3>مراکز</h3><ul>' +
       '<li><span><b>تهران، ونک</b><br>میدان ونک، ابتدای خیابان ملاصدرا، پلاک ۲۴</span></li>' +
       '<li><span><b>تهران، نیاوران</b><br>خیابان باهنر، مجتمع سلامت ایرانیان</span></li>' +

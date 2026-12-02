@@ -11,7 +11,7 @@ function readStored(key) {
 
 const profile = readStored('mehryar-profile');
 const enrolledCourse = readStored('mehryar-course');
-if (!profile.authenticated) window.location.replace('profile.html');
+if (!profile.authenticated) window.location.replace('register.html?next=dashboard.html');
 
 const params = new URLSearchParams(window.location.search);
 const courseKey = courses[params.get('course')] ? params.get('course') : 'lifestyle';

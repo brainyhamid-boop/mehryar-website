@@ -1,1 +1,116 @@
-:root{--cream:#fbf9f5;--forest:#112f24;--green:#1b4332;--mint:#52b788;--pale:#d7e7db;--line:rgba(27,67,50,.16);--muted:#587066}*{box-sizing:border-box}img{max-width:100%;height:auto}body{margin:0;background:var(--cream);color:var(--forest);font:400 14px/1.8 Vazirmatn,Tahoma,sans-serif}button,select{font:inherit}button{cursor:pointer}header{height:86px;padding:0 max(32px,calc((100% - 1320px)/2));display:flex;align-items:center;gap:35px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;color:var(--green);text-decoration:none}.brand>span{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--green);border-radius:50% 50% 50% 8px;font-size:23px;transform:rotate(-20deg)}.brand strong{font-size:21px;line-height:1.25}.brand small{display:block;font-size:9px;font-weight:400}.brand+nav{display:flex;gap:24px;flex:1}.brand+nav a{color:var(--muted);text-decoration:none;font-size:13px}.brand+nav .active{font-weight:700;color:var(--forest)}.call{border:1px solid var(--green);border-radius:999px;color:var(--green);padding:8px 13px;text-decoration:none;font-size:12px}main{width:min(1320px,calc(100% - 64px));margin:auto}.intro{padding:40px 0 32px}.intro p{margin:0;color:#287450;font-size:12px}.intro h1{margin:4px 0;font-size:34px}.intro span{color:var(--muted)}.booking-layout{display:grid;grid-template-columns:230px minmax(0,1fr) 260px;gap:18px;align-items:start}.filters,.summary{padding:18px;border:1px solid var(--line);border-radius:20px;background:#fffdf9}.filter-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.filter-head h2{font-size:16px;margin:0}.filter-head button{border:0;background:transparent;color:var(--green);font-size:11px}.filters>label,.filters fieldset{display:block;margin:14px 0;color:var(--muted);font-size:12px}.filters select{display:block;width:100%;margin-top:5px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--forest)}fieldset{border:0;border-top:1px solid var(--line);padding:13px 0 0}legend{font-size:12px;color:var(--forest);padding:0}.check{display:block;margin:7px 0;font-size:11px}.results-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.results-top span{font-size:12px}.sort{border:1px solid var(--line);border-radius:9px;background:#fff;padding:6px 9px;color:var(--green);font-size:11px}.clinic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.clinic-card{display:flex;gap:13px;padding:15px;border:1px solid var(--line);border-radius:17px;background:#fffdf9}.clinic-card>img{width:72px;height:88px;object-fit:cover;border-radius:11px}.clinic-info{min-width:0;flex:1}.clinic-info>span{font-size:10px;color:#287450}.clinic-info h2{margin:2px 0;font-size:15px}.clinic-info p{margin:0;color:var(--muted);font-size:11px}.clinic-info small{display:block;margin-top:4px;color:#39654d;font-size:10px}.slot-list{display:flex;gap:5px;margin-top:9px}.slot-list button{border:1px solid var(--line);border-radius:7px;background:#fff;padding:3px 6px;color:var(--green);font-size:10px}.slot-list button.active{border-color:var(--green);background:#e7f4e8}.book{margin-top:10px;padding:0;border:0;background:transparent;color:var(--green);font-size:11px;font-weight:700}.summary{position:sticky;top:18px}.summary-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#dcefe0;color:var(--green)}.summary>p{margin:12px 0 0;color:var(--muted);font-size:11px}.summary h2{min-height:47px;margin:3px 0 13px;font-size:15px}.summary-line{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:11px}.summary-line span{color:var(--muted)}.summary-note{padding:10px;border-radius:9px;background:#f4efe6;font-size:10px!important}.summary button{width:100%;border:0;border-radius:10px;padding:10px;background:var(--green);color:#fff}.summary button:disabled{opacity:.4;cursor:not-allowed}.notice{margin:34px 0 60px;padding:13px;border:1px solid #d4a373;border-radius:12px;background:#f4efe6;color:#596257;font-size:11px}.notice strong{color:var(--green)}@media(max-width:1000px){.booking-layout{grid-template-columns:210px 1fr}.summary{grid-column:2}.clinic-grid{grid-template-columns:1fr}}@media(max-width:650px){header{height:66px;padding:0 16px}.brand+nav,.call{display:none}main{width:calc(100% - 32px)}.intro{padding:28px 0 22px}.intro h1{font-size:27px}.booking-layout{display:flex;flex-direction:column}.filters,.results,.summary{width:100%}.filters{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.filter-head{grid-column:1/-1}.filters fieldset{margin:6px 0}.clinic-grid{grid-template-columns:1fr}.summary{position:static}.clinic-card{padding:13px}}.clinic-card>img{object-fit:contain;background:#edf4ed}.clinic-card{align-items:center}.booking-status{margin:10px 0 0;color:#287450;font-size:10px;line-height:1.7}.profile-link{color:var(--green);text-decoration:none;font-size:12px;white-space:nowrap}
+/* مهریار — پذیرش و نوبت‌دهی */
+
+.clinic-hero {
+  background: linear-gradient(180deg, #fbfaf7, #f4f2eb);
+  border-bottom: 1px solid var(--hairline);
+}
+.clinic-hero__grid {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(24px, 5vw, 64px); align-items: center;
+  padding: clamp(32px, 5vw, 60px) 0;
+}
+.clinic-hero .lx-crumbs { margin-bottom: 16px; }
+.clinic-hero h1 { margin: 12px 0 14px; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; color: var(--pine); }
+.clinic-hero p { max-width: 54ch; font-size: 14.5px; line-height: 2.1; color: var(--muted); }
+.clinic-hero__facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--hairline); }
+.clinic-hero__facts li { display: grid; gap: 0; }
+.clinic-hero__facts b { font-size: 1.4rem; font-weight: 700; color: var(--pine); }
+.clinic-hero__facts span { font-size: 12px; color: var(--muted); }
+.clinic-hero__photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--hairline); box-shadow: var(--shadow-md); }
+.clinic-hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- booking layout ---------- */
+.booking-layout {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr) 290px; gap: 22px; align-items: start;
+  padding-block: clamp(28px, 4vw, 52px);
+}
+.filters, .summary {
+  padding: 22px; background: var(--white);
+  border: 1px solid var(--hairline); border-radius: var(--radius);
+}
+.filters, .summary { position: sticky; top: 104px; }
+.filter-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.filter-head h2 { font-size: 1rem; color: var(--pine); }
+.filter-head button { font-size: 12px; color: var(--gold); }
+.filters > label, .filters fieldset { display: block; margin: 16px 0 0; padding: 0; border: 0; font-size: 12px; color: var(--muted); }
+.filters legend { padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--pine); }
+.filters select {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+  border: 1px solid var(--hairline); border-radius: 10px; background: var(--paper); color: var(--text);
+}
+.filters select:focus { outline: 0; border-color: var(--gold); }
+.check { display: flex; align-items: center; gap: 9px; margin: 6px 0; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--pine); }
+
+.results-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+#result-count { font-size: 13px; font-weight: 600; color: var(--pine); }
+.sort { padding: 8px 16px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--white); font-size: 12px; color: var(--pine); transition: border-color 0.3s var(--ease); }
+.sort:hover { border-color: var(--gold); }
+.clinic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.results-note { margin-top: 16px; font-size: 11.5px; color: var(--muted); }
+
+/* ---------- doctor card ---------- */
+.clinic-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+.clinic-card[hidden] { display: none; }
+.clinic-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--hairline-gold); }
+.clinic-card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--cream); }
+.clinic-info { display: grid; gap: 3px; padding: 18px 20px 20px; flex: 1; align-content: start; }
+.clinic-info .verified { justify-self: start; padding: 2px 10px; border-radius: 999px; background: rgba(31, 83, 65, 0.09); font-size: 11px; font-weight: 600; color: var(--emerald); }
+.clinic-info h2 { margin-top: 6px; font-size: 1.05rem; color: var(--pine); }
+.clinic-info .role { font-size: 12px; color: var(--gold); font-weight: 600; }
+.clinic-info p { font-size: 12.5px; color: var(--muted); }
+.clinic-info small { font-size: 12px; color: var(--text); }
+.slot-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.slot-list button {
+  padding: 6px 13px; border: 1px solid var(--hairline-gold); border-radius: 999px; background: transparent;
+  font-size: 12px; color: var(--pine); transition: all 0.3s var(--ease);
+}
+.slot-list button:hover { background: rgba(176, 136, 55, 0.12); }
+.slot-list button.active { background: var(--pine); border-color: var(--pine); color: var(--gold-light); }
+.book {
+  margin-top: 10px; height: 42px; border-radius: 999px; border: 1px solid var(--pine);
+  background: transparent; color: var(--pine); font-size: 13px; font-weight: 600; transition: all 0.3s var(--ease);
+}
+.book:hover { background: var(--pine); color: var(--paper); }
+
+/* ---------- summary ---------- */
+.summary { display: grid; gap: 8px; }
+.summary-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(176, 136, 55, 0.14); color: var(--gold); }
+.summary > p { font-size: 11.5px; font-weight: 600; color: var(--gold); }
+.summary h2 { font-size: 1.05rem; color: var(--pine); }
+.summary-line { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hairline); font-size: 12.5px; }
+.summary-line span { color: var(--muted); }
+.summary-line strong { color: var(--pine); font-weight: 600; text-align: left; }
+.summary .summary-note { margin-top: 4px; font-size: 11.5px; line-height: 1.9; color: var(--muted); font-weight: 400; }
+#continue-booking {
+  height: 46px; border-radius: 999px; background: var(--pine); color: var(--paper);
+  font-size: 13.5px; font-weight: 600; transition: background 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+#continue-booking:not(:disabled):hover { background: var(--gold); }
+#continue-booking:disabled { opacity: 0.4; cursor: not-allowed; }
+.booking-status { min-height: 18px; font-size: 12px; color: var(--emerald); font-weight: 400; }
+
+/* ---------- centers + notice ---------- */
+.centers { padding-bottom: clamp(24px, 4vw, 44px); }
+.centers .sec-head { margin-bottom: 20px; }
+.center-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.center-row article { display: grid; gap: 4px; padding: 22px; background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.center-row article > span { font-size: 11.5px; font-weight: 600; color: var(--gold); }
+.center-row h3 { font-size: 1.02rem; color: var(--pine); }
+.center-row p { font-size: 12.5px; color: var(--muted); }
+.notice-wrap { margin-bottom: clamp(36px, 5vw, 64px); }
+
+@media (max-width: 1100px) {
+  .booking-layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .summary { grid-column: 1 / -1; position: static; }
+  .clinic-hero__grid { grid-template-columns: 1fr; }
+  .clinic-hero__photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 760px) {
+  .booking-layout { grid-template-columns: 1fr; }
+  .filters { position: static; }
+  .clinic-grid, .center-row { grid-template-columns: 1fr; }
+}

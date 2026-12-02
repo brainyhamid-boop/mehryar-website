@@ -11,7 +11,7 @@ function readStored(key) {
 
 const profile = readStored('mehryar-profile');
 if (!profile.authenticated || !profile.fullName) {
-  window.location.replace('profile.html');
+  window.location.replace('register.html?next=dashboard.html');
 } else {
   document.getElementById('welcome-title').textContent = `${profile.fullName}، خوش آمدید`;
   document.getElementById('profile-name').textContent = profile.fullName;
@@ -39,5 +39,5 @@ if (!profile.authenticated || !profile.fullName) {
 
 document.getElementById('sign-out').addEventListener('click', () => {
   localStorage.removeItem('mehryar-profile');
-  window.location.href = 'profile.html';
+  window.location.href = 'register.html#login';
 });

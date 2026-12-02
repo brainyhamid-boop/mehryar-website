@@ -504,3 +504,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (hover: none) {
   .tilt::after { display: none; }
 }
+
+
+/* ---------- product photography ---------- */
+.pimg { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--cream); }
+.pcard__art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
+.pcard:hover .pcard__art img { transform: scale(1.06); }
+.lx-line__art img { width: 100%; aspect-ratio: 1; object-fit: cover; }

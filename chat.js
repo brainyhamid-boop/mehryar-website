@@ -24,7 +24,7 @@ const routes = {
     note: 'ثبت نهایی پس از بررسی مشخصات مراجعه‌کننده انجام می‌شود.',
     link: 'clinics.html',
     linkText: 'دیدن زمان‌های نوبت',
-    image: 'public/figma-assets/figma-Doctor-portrait-4.png',
+    image: 'public/photos/doctor-f2.jpg',
     imageAlt: 'پزشک همکار مهریار'
   },
   learning: {
@@ -46,7 +46,7 @@ const routes = {
     note: 'راهنمای مهریار تشخیص یا تجویز پزشکی ارائه نمی‌کند.',
     link: 'clinics.html',
     linkText: 'در صورت نیاز، یافتن پزشک',
-    image: 'public/figma-assets/figma-Doctor-portrait-5.png',
+    image: 'public/photos/doctor-m2.jpg',
     imageAlt: 'نماد راهنمای مهریار'
   }
 };

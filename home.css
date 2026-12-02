@@ -221,3 +221,9 @@
   .boundary strong { padding-inline-end: 0; border-inline-end: 0; }
   .sec-sub { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
+
+
+/* ---------- product photography ---------- */
+.stack__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cat__art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+.cat:hover .cat__art img { transform: scale(1.06); }

@@ -36,10 +36,10 @@ document.getElementById('lesson-list').replaceChildren(...course.lessons.map((le
 document.getElementById('enroll-button').addEventListener('click', () => {
   if (storedCourse.status === 'enrolled' && storedCourse.key === activeKey) {
     const profile = (() => { try { return JSON.parse(localStorage.getItem('mehryar-profile') || '{}'); } catch { return {}; } })();
-    window.location.href = profile.authenticated ? `lesson.html?course=${activeKey}&lesson=1` : 'profile.html';
+    window.location.href = profile.authenticated ? `lesson.html?course=${activeKey}&lesson=1` : 'register.html?next=dashboard.html';
     return;
   }
   localStorage.setItem('mehryar-course', JSON.stringify({ key: activeKey, title: course.title, status: 'enrolled' }));
   const profile = (() => { try { return JSON.parse(localStorage.getItem('mehryar-profile') || '{}'); } catch { return {}; } })();
-  window.location.href = profile.authenticated ? 'dashboard.html' : 'profile.html';
+  window.location.href = profile.authenticated ? 'dashboard.html' : 'register.html?next=dashboard.html';
 });

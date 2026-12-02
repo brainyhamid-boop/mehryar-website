@@ -62,7 +62,6 @@ body input:focus, body select:focus, body textarea:focus { outline: 0; border-co
 body .slot-list button { border-color: var(--hairline-gold); color: var(--pine); border-radius: 999px; background: transparent; }
 body .slot-list button:hover, body .slot-list button.active { background: var(--pine); color: var(--gold-light); border-color: var(--pine); }
 body .clinic-info > span { color: var(--gold); }
-body .clinic-card > img { border-radius: 50%; }
 
 /* ---------- chat ---------- */
 body .assistant-message .bot-avatar, body .bot-avatar { background: var(--pine); color: var(--gold-light); }
