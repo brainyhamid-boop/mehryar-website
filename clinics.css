@@ -114,3 +114,6 @@
   .filters { position: static; }
   .clinic-grid, .center-row { grid-template-columns: 1fr; }
 }
+
+
+.clinic-hero__photo--portrait{aspect-ratio:4/5;max-height:680px}.clinic-hero__photo--portrait img{object-position:50% 12%}.clinic-hero__tagline{font-weight:600;color:var(--pine)!important}.clinic-hero .btn{margin-top:14px}.appointment-contact{padding-block:clamp(28px,4vw,52px)}.appointment-contact__card{padding:clamp(22px,4vw,38px);border:1px solid var(--hairline);border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-sm)}.appointment-contact__card h2{margin:6px 0 10px;color:var(--pine);font-size:clamp(1.2rem,2vw,1.6rem)}.appointment-contact__card p{margin:0 0 18px;color:var(--muted);font-size:13px}.appointment-contact__card .btn{display:inline-flex;align-items:center;gap:14px}.appointment-contact__card small{display:block;margin-top:12px;color:var(--muted);font-size:11px}.appointment-contact>.lx-note{margin-top:20px}

@@ -23,9 +23,26 @@
 }
 .hero__grid {
   position: relative; z-index: 1;
-  display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1.05fr); align-items: center;
   gap: clamp(28px, 5vw, 72px); padding: clamp(40px, 6vw, 80px) 0 clamp(44px, 6vw, 84px);
 }
+.hero__note { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.hero__services { display: grid; gap: 12px; align-content: center; }
+.hero-service {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; align-items: center; gap: 14px;
+  min-height: 92px; padding: 16px 18px; background: rgba(255, 253, 250, 0.92);
+  border: 1px solid var(--hairline); border-radius: 18px; box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.hero-service:hover { transform: translateX(-4px); border-color: var(--hairline-gold); box-shadow: var(--shadow-md); }
+.hero-service__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: rgba(31, 83, 65, 0.08); color: var(--pine); }
+.hero-service__icon svg { width: 22px; height: 22px; }
+.hero-service__copy { display: grid; gap: 1px; min-width: 0; }
+.hero-service__label { color: var(--gold); font-size: 10.5px; font-weight: 600; }
+.hero-service__copy strong { color: var(--pine); font-size: 14px; font-weight: 600; }
+.hero-service__copy > span:last-child { color: var(--muted); font-size: 11.5px; }
+.hero-service__arrow { width: 18px; height: 18px; color: var(--gold); transition: transform 0.3s var(--ease); }
+.hero-service:hover .hero-service__arrow { transform: translateX(-3px); }
 .hero h1 {
   font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 700; line-height: 1.4;
   color: var(--pine); margin: 16px 0 18px; max-width: 20ch;
@@ -152,6 +169,9 @@
 
 /* ---------- guide ---------- */
 .guide { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.guide--simple { grid-template-columns: minmax(0, 760px); justify-content: center; text-align: center; }
+.guide--simple .guide__copy { display: grid; justify-items: center; }
+.guide--simple h2 { max-width: none; }
 .guide h2 { margin: 12px 0 14px; max-width: 16ch; }
 .guide__cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 24px 0 16px; }
 .guide__note { font-size: 11.5px; color: var(--muted); }
@@ -200,7 +220,10 @@
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
   .hero__grid { grid-template-columns: 1fr; }
-  .stack { max-width: 460px; }
+  .hero__services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-service { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .hero-service__icon { width: 40px; height: 40px; border-radius: 13px; }
+  .hero-service__arrow { display: none; }
   .cats { grid-template-columns: repeat(3, 1fr); }
   .strip__grid { grid-template-columns: 1fr 1fr; }
   .strip__grid > div:nth-child(3) { border-inline-start: 0; }
@@ -210,9 +233,14 @@
   .steps { grid-template-columns: 1fr; gap: 12px; }
   .guide { grid-template-columns: 1fr; }
 }
+@media (max-width: 760px) {
+  .hero__services { grid-template-columns: 1fr; }
+  .hero-service { grid-template-columns: 44px minmax(0, 1fr) 18px; }
+  .hero-service__icon { width: 44px; height: 44px; }
+  .hero-service__arrow { display: block; }
+}
 @media (max-width: 640px) {
   .hero__cta .btn { flex: 1 1 100%; }
-  .stack-card:nth-child(1), .stack-card:nth-child(2), .stack-card:nth-child(3) { margin-inline: 0; }
   .cats { grid-template-columns: 1fr 1fr; gap: 10px; }
   .clinics, .courses-row { grid-template-columns: 1fr; }
   .cta__form { width: 100%; }
@@ -227,3 +255,6 @@
 .stack__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cat__art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
 .cat:hover .cat__art img { transform: scale(1.06); }
+
+
+.stack-card--doctor{grid-template-columns:64px 1fr;align-items:center;gap:14px}.stack-card--doctor>img{display:block;width:64px;height:78px;object-fit:cover;object-position:50% 12%;border-radius:12px}.doctor-appointment-card{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,56px);padding:clamp(20px,4vw,40px);border:1px solid var(--hairline);border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-sm)}.doctor-appointment-card>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:var(--radius)}.doctor-appointment-card__body{display:grid;justify-items:start;gap:10px}.doctor-appointment-card__body h3{margin:0;color:var(--pine);font-size:clamp(1.3rem,2vw,1.8rem)}.doctor-appointment-card__body p{margin:0;color:var(--muted);font-size:13px;line-height:2}.doctor-appointment-card__body small{color:var(--muted);font-size:11px}@media(max-width:680px){.doctor-appointment-card{grid-template-columns:1fr}.doctor-appointment-card>img{width:min(100%,320px);margin-inline:auto}}

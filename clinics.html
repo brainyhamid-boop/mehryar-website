@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#16382c" />
-  <meta name="description" content="نوبت‌دهی آنلاین کلینیک‌های مهریار در تهران و اصفهان؛ پزشک، مرکز و زمان مناسب را انتخاب کنید." />
+  <meta name="description" content="مطب حکیم اکبر کتابی؛ طب سنتی، مشاوره سلامت و اصلاح سبک زندگی. برای هماهنگی نوبت با پذیرش تماس بگیرید." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="مهریار" />
   <meta property="og:locale" content="fa_IR" />
-  <meta property="og:title" content="پذیرش و نوبت‌دهی | مهریار" />
-  <title>پذیرش و نوبت‌دهی | مهریار</title>
+  <meta property="og:title" content="مطب حکیم اکبر کتابی | پذیرش و نوبت‌دهی" />
+  <title>مطب حکیم اکبر کتابی | پذیرش و نوبت‌دهی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,129 +18,32 @@
 </head>
 <body data-lx="page">
   <header></header>
-
   <main id="main">
-    <section class="clinic-hero">
+    <section class="clinic-hero" id="doctor">
       <div class="shell clinic-hero__grid">
         <div>
           <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><b>پذیرش و نوبت‌دهی</b></nav>
-          <span class="eyebrow">پذیرش و نوبت‌دهی</span>
-          <h1>پزشک مناسب، بدون معطلی</h1>
-          <p>شهر و مرکز را انتخاب کنید، زمان آزاد پزشک را ببینید و درخواست نوبت را ثبت کنید. واحد پذیرش پیش از ویزیت آن را تأیید می‌کند.</p>
-          <ul class="clinic-hero__facts">
-            <li><b>۳</b><span>مرکز فعال</span></li>
-            <li><b>۴</b><span>پزشک همکار</span></li>
-            <li><b>۸–۲۰</b><span>ساعت پذیرش</span></li>
-          </ul>
+          <span class="eyebrow">پزشک و پذیرش مطب</span>
+          <h1>مطب حکیم اکبر کتابی</h1>
+          <p>طب سنتی | مشاوره سلامت | اصلاح سبک زندگی</p>
+          <p class="clinic-hero__tagline">آگاهی بیشتر، انتخاب آگاهانه‌تر، سبک زندگی سالم‌تر</p>
+          <a class="btn btn--gold" href="#appointment">هماهنگی نوبت</a>
         </div>
-        <figure class="clinic-hero__photo"><img src="public/photos/clinic-room.jpg" alt="اتاق مشاوره روشن و آرام کلینیک" fetchpriority="high" /></figure>
+        <figure class="clinic-hero__photo clinic-hero__photo--portrait"><img src="public/photos/hakim-akbar-ketabi.jpeg" alt="حکیم اکبر کتابی" width="3024" height="4032" decoding="async" fetchpriority="high" /></figure>
       </div>
     </section>
-
-    <section class="shell booking-layout">
-      <aside class="filters" aria-label="فیلتر پزشکان">
-        <div class="filter-head"><h2>فیلتر پزشکان</h2><button type="button" id="clear-filters">پاک‌کردن</button></div>
-        <label>شهر
-          <select id="city-filter"><option value="all">همه شهرها</option><option value="tehran">تهران</option><option value="isfahan">اصفهان</option></select>
-        </label>
-        <label>مرکز
-          <select id="center-filter"><option value="all">همه مراکز</option><option value="vanak">مرکز ونک</option><option value="niavaran">مرکز نیاوران</option><option value="isfahan">مرکز اصفهان</option></select>
-        </label>
-        <fieldset><legend>روز پذیرش</legend>
-          <label class="check"><input type="checkbox" data-day-filter="today" /> امروز</label>
-          <label class="check"><input type="checkbox" data-day-filter="tomorrow" /> فردا</label>
-          <label class="check"><input type="checkbox" data-day-filter="week" /> این هفته</label>
-        </fieldset>
-        <fieldset><legend>نوع پذیرش</legend>
-          <label class="check"><input type="checkbox" data-type-filter="in-person" /> حضوری</label>
-          <label class="check"><input type="checkbox" data-type-filter="initial" /> مشاوره اولیه</label>
-        </fieldset>
-      </aside>
-
-      <section class="results" aria-label="پزشکان">
-        <div class="results-top"><span id="result-count">۴ پزشک همکار</span><button type="button" class="sort" id="sort-results" aria-pressed="false">نزدیک‌ترین زمان ↕</button></div>
-        <div class="clinic-grid" id="clinic-grid">
-          <article class="clinic-card" data-city="tehran" data-center="vanak" data-day="today week" data-type="in-person initial">
-            <img loading="lazy" decoding="async" src="public/photos/doctor-f1.jpg" alt="دکتر الهام راد، متخصص طب ایرانی" style="object-position:50% 28%" />
-            <div class="clinic-info">
-              <span class="verified">تأییدشده ✓</span>
-              <h2>دکتر الهام راد</h2>
-              <small class="role">متخصص طب ایرانی</small>
-              <p>مرکز ونک، تهران</p>
-              <small>امروز · ۱۶:۳۰ تا ۲۰:۰۰</small>
-              <div class="slot-list"><button type="button" data-slot="۱۶:۳۰">۱۶:۳۰</button><button type="button" data-slot="۱۷:۰۰">۱۷:۰۰</button><button type="button" data-slot="۱۷:۳۰">۱۷:۳۰</button></div>
-              <button class="book" type="button" data-book>انتخاب نوبت</button>
-            </div>
-          </article>
-
-          <article class="clinic-card" data-city="tehran" data-center="niavaran" data-day="tomorrow week" data-type="in-person initial">
-            <img loading="lazy" decoding="async" src="public/photos/doctor-m2.jpg" alt="دکتر آرش مقدم، متخصص طب ایرانی" style="object-position:50% 22%" />
-            <div class="clinic-info">
-              <span class="verified">تأییدشده ✓</span>
-              <h2>دکتر آرش مقدم</h2>
-              <small class="role">پزشک عمومی، طب سنتی</small>
-              <p>مرکز نیاوران، تهران</p>
-              <small>فردا · ۰۹:۳۰ تا ۱۳:۰۰</small>
-              <div class="slot-list"><button type="button" data-slot="۰۹:۳۰">۰۹:۳۰</button><button type="button" data-slot="۱۰:۰۰">۱۰:۰۰</button><button type="button" data-slot="۱۰:۳۰">۱۰:۳۰</button></div>
-              <button class="book" type="button" data-book>انتخاب نوبت</button>
-            </div>
-          </article>
-
-          <article class="clinic-card" data-city="isfahan" data-center="isfahan" data-day="week" data-type="in-person initial">
-            <img loading="lazy" decoding="async" src="public/photos/doctor-f3.jpg" alt="دکتر سارا نیک‌نام، متخصص تغذیه و طب ایرانی" style="object-position:50% 20%" />
-            <div class="clinic-info">
-              <span class="verified">تأییدشده ✓</span>
-              <h2>دکتر سارا نیک‌نام</h2>
-              <small class="role">تغذیه و طب ایرانی</small>
-              <p>مرکز اصفهان</p>
-              <small>شنبه · ۱۵:۰۰ تا ۱۹:۰۰</small>
-              <div class="slot-list"><button type="button" data-slot="۱۵:۰۰">۱۵:۰۰</button><button type="button" data-slot="۱۵:۳۰">۱۵:۳۰</button><button type="button" data-slot="۱۶:۰۰">۱۶:۰۰</button></div>
-              <button class="book" type="button" data-book>انتخاب نوبت</button>
-            </div>
-          </article>
-
-          <article class="clinic-card" data-city="tehran" data-center="vanak" data-day="week" data-type="initial">
-            <img loading="lazy" decoding="async" src="public/photos/doctor-m1.jpg" alt="دکتر پویا کیانی، پزشک عمومی" style="object-position:88% 20%" />
-            <div class="clinic-info">
-              <span class="verified">تأییدشده ✓</span>
-              <h2>دکتر پویا کیانی</h2>
-              <small class="role">پزشک عمومی</small>
-              <p>مرکز ونک، تهران</p>
-              <small>یکشنبه · ۱۰:۰۰ تا ۱۴:۰۰</small>
-              <div class="slot-list"><button type="button" data-slot="۱۰:۰۰">۱۰:۰۰</button><button type="button" data-slot="۱۰:۳۰">۱۰:۳۰</button><button type="button" data-slot="۱۱:۰۰">۱۱:۰۰</button></div>
-              <button class="book" type="button" data-book>انتخاب نوبت</button>
-            </div>
-          </article>
-        </div>
-        <p class="results-note">نام و تصویر پزشکان در این نسخه نمایشی است و با اطلاعات واقعی تیم درمان جایگزین می‌شود.</p>
-      </section>
-
-      <aside class="summary" aria-live="polite">
-        <span class="summary-icon">✦</span>
-        <p>نوبت انتخاب‌شده</p>
-        <h2 id="summary-title">هنوز زمانی انتخاب نشده</h2>
-        <div class="summary-line"><span>مرکز</span><strong id="summary-clinic">—</strong></div>
-        <div class="summary-line"><span>زمان</span><strong id="summary-time">—</strong></div>
-        <p class="summary-note">با انتخاب زمان، نوبت تا ۱۰ دقیقه برای تکمیل ثبت نگه داشته می‌شود.</p>
-        <button id="continue-booking" type="button" disabled>ثبت درخواست نوبت</button>
-        <p class="booking-status" id="booking-status" role="status"></p>
-      </aside>
-    </section>
-
-    <section class="shell centers" aria-label="مراکز">
-      <div class="sec-head"><div><span class="eyebrow">مراکز ما</span><h2>نشانی کلینیک‌ها</h2></div><a class="link-arrow" href="contact.html">تماس با ما</a></div>
-      <div class="center-row">
-        <article><span>تهران</span><h3>مرکز ونک</h3><p>میدان ونک، ابتدای خیابان ملاصدرا، پلاک ۲۴</p></article>
-        <article><span>تهران</span><h3>مرکز نیاوران</h3><p>خیابان باهنر، مجتمع سلامت ایرانیان</p></article>
-        <article><span>اصفهان</span><h3>مرکز اصفهان</h3><p>پل فردوسی، خیابان کمال اسماعیل</p></article>
+    <section class="shell appointment-contact" id="appointment" aria-labelledby="appointment-heading">
+      <div class="appointment-contact__card">
+        <span class="eyebrow">پذیرش و نوبت‌دهی</span>
+        <h2 id="appointment-heading">برای هماهنگی نوبت با پذیرش تماس بگیرید</h2>
+        <p>زمان‌های مراجعه و جزئیات حضور را هنگام تماس با پذیرش مطب تأیید کنید.</p>
+        <a class="btn btn--gold" href="tel:+989120382886"><span>تماس با پذیرش</span><b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
+        <small>در حال حاضر زمان‌های نوبت آنلاین در سایت نمایش داده نمی‌شوند.</small>
       </div>
+      <p class="lx-note"><strong>یادآوری</strong><span>محتوای سایت جایگزین تشخیص یا درمان پزشکی نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید.</span></p>
     </section>
-
-    <section class="shell notice-wrap"><p class="lx-note"><strong>توجه</strong><span>نوبت‌گیری فقط برای مراجعهٔ حضوری است و جایگزین اورژانس نیست. در وضعیت‌های حاد با ۱۱۵ تماس بگیرید.</span></p></section>
   </main>
-
   <footer></footer>
   <script src="luxe.js"></script>
-  <script src="clinics.js"></script>
 </body>
 </html>

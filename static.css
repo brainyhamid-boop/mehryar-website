@@ -113,3 +113,6 @@
   .value-grid, .center-list { grid-template-columns: 1fr; }
   .cform .halves { grid-template-columns: 1fr; }
 }
+
+
+.center-list--single{grid-template-columns:minmax(0,1fr);max-width:640px}
