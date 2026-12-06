@@ -4,26 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#16382c" />
-  <meta name="description" content="سبد خرید مهریار؛ بازبینی کالاها، اطلاعات ارسال و ثبت سفارش." />
-  <title>سبد خرید و تسویه | مهریار</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="سبد خرید مهریار در این نسخه غیرفعال است؛ کالا یا سفارش اینترنتی ثبت نمی‌شود." />
+  <title>سبد خرید غیرفعال | مهریار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="luxe.css" />
-  <link rel="stylesheet" href="shop.css" />
+  <link rel="stylesheet" href="static.css" />
 </head>
-<body data-lx="page">
+<body class="store-state-page" data-lx="page">
+  <a class="sr-only" href="#main">رفتن به محتوای اصلی</a>
   <header></header>
   <main id="main">
-    <section class="shell lx-pagehead">
-      <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><a href="shop.html">فروشگاه</a><span>/</span><b>سبد خرید</b></nav>
-      <h1>سبد خرید</h1>
+    <section class="journey-hero store-state-hero">
+      <div class="shell journey-hero__grid">
+        <div class="journey-hero__copy">
+          <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><a href="shop.html">بازار سلامت</a><span>/</span><b>سبد خرید</b></nav>
+          <p class="eyebrow eyebrow--light">بازار سلامت · وضعیت سفارش</p>
+          <h1>سبد خرید هنوز فعال نیست</h1>
+          <p class="journey-lead">در این نسخه کالای تأییدشده‌ای برای خرید نداریم. این صفحه هیچ سفارش، اطلاعات تماس یا دادهٔ پرداختی دریافت نمی‌کند.</p>
+        </div>
+        <aside class="store-empty-illustration" aria-label="سبد خرید خالی و غیرفعال">
+          <span class="store-empty-illustration__orbit store-empty-illustration__orbit--outer"></span>
+          <span class="store-empty-illustration__orbit store-empty-illustration__orbit--inner"></span>
+          <svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M13 20h46l-4 37H17l-4-37Z" stroke="currentColor" stroke-width="1.5"/><path d="M25 20v-5a11 11 0 0 1 22 0v5M27 34h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M30 46h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <strong>بدون کالا و سفارش</strong>
+          <small>فروش اینترنتی غیرفعال</small>
+        </aside>
+      </div>
     </section>
-
-    <section class="shell" id="cart-root"></section>
+    <section class="journey-section">
+      <div class="shell">
+        <div class="journey-section__heading"><div><p class="eyebrow">پیش از فعال‌شدن خرید</p><h2>اطلاعات بازار باید کامل و تأییدشده باشد</h2></div><p>هیچ محصول، قیمت یا شرایط ساختگی برای پرکردن سبد نشان داده نمی‌شود.</p></div>
+        <div class="store-readiness">
+          <article><span>۱</span><div><strong>مشخصات کالا</strong><p>نام، جزئیات و اطلاعات معتبر</p></div></article>
+          <article><span>۲</span><div><strong>قیمت و موجودی</strong><p>اطلاعات جاری و قابل اتکا</p></div></article>
+          <article><span>۳</span><div><strong>پرداخت و ارسال</strong><p>روش‌ها و شرایط شفاف پیش از خرید</p></div></article>
+        </div>
+        <div class="journey-actions"><a class="btn" href="shop.html">دیدن وضعیت بازار سلامت</a><a class="btn btn--ghost" href="index.html">بازگشت به صفحهٔ اصلی</a></div>
+      </div>
+    </section>
   </main>
   <footer></footer>
-  <script src="luxe.js"></script>
-  <script src="cart.js"></script>
+  <script src="luxe.js?v=20260604-4" defer></script>
 </body>
 </html>

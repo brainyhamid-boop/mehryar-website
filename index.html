@@ -3,134 +3,318 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#16382c" />
-  <meta name="description" content="مطب حکیم اکبر کتابی؛ طب سنتی، مشاوره سلامت و اصلاح سبک زندگی. هماهنگی نوبت از طریق پذیرش مهریار." />
+  <meta name="theme-color" content="#16382C" />
+  <meta name="description" content="مهریار؛ آشنایی با حکیم اکبر کتابی، برنامهٔ پذیرش مطب و راه‌های آگاهی و آموزش سلامت." />
+  <link rel="canonical" href="https://brainyhamid-boop.github.io/mehryar-website/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="مهریار" />
+  <meta property="og:site_name" content="مهریار | MEHRYAR" />
   <meta property="og:locale" content="fa_IR" />
-  <meta property="og:title" content="مهریار | پذیرش، آکادمی و فروشگاه طب ایرانی" />
-  <meta property="og:description" content="مطب حکیم اکبر کتابی؛ طب سنتی، مشاوره سلامت و اصلاح سبک زندگی. برای هماهنگی نوبت با پذیرش تماس بگیرید." />
+  <meta property="og:url" content="https://brainyhamid-boop.github.io/mehryar-website/" />
+  <meta property="og:title" content="مهریار؛ پلتفرم هوشمند سلامت" />
+  <meta property="og:description" content="معرفی حکیم اکبر کتابی، ساعت پذیرش مطب و مسیرهای مهریار برای آگاهی و آموزش سلامت." />
+  <meta property="og:image" content="https://brainyhamid-boop.github.io/mehryar-website/public/photos/hakim-akbar-ketabi.jpeg" />
+  <meta property="og:image:alt" content="حکیم اکبر کتابی" />
   <meta name="twitter:card" content="summary_large_image" />
-  <title>مهریار | پذیرش، آکادمی و فروشگاه طب ایرانی</title>
+  <meta name="twitter:image" content="https://brainyhamid-boop.github.io/mehryar-website/public/photos/hakim-akbar-ketabi.jpeg" />
+  <title>مهریار؛ پلتفرم هوشمند سلامت</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"  />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="luxe.css" />
-  <link rel="stylesheet" href="home.css" />
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="home.css?v=20260618-3" />
+  <link rel="icon" type="image/png" href="public/favicon.png" />
+  <link rel="apple-touch-icon" href="public/apple-touch-icon.png" />
 </head>
-<body data-lx="page">
+<body class="home-page" data-lx="page">
+  <a class="sr-only home-skip-link" href="#main">رفتن به محتوای اصلی</a>
   <header></header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="shell hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow">خانهٔ طب ایرانی</span>
-          <h1>پذیرش، آموزش و فروشگاه؛ <em>یک‌جا و روشن</em></h1>
-          <p class="lead">برای هماهنگی نوبت مطب، آشنایی با موضوع‌های آموزشی و دیدن محصولات منتخب، از مسیر مناسب شروع کنید.</p>
-          <div class="hero__cta">
-            <a class="btn" href="tel:+989120382886">تماس با پذیرش</a>
-            <a class="btn btn--ghost" href="#services">انتخاب بخش موردنظر</a>
+  <main id="main" class="home-main">
+    <section class="home-hero" id="top" aria-labelledby="home-hero-title" data-home-section>
+      <div class="shell home-hero__layout">
+        <div class="home-hero__copy">
+          <p class="home-eyebrow">معرفی حکیم اکبر کتابی · پذیرش مطب · آگاهی سلامت</p>
+          <h1 id="home-hero-title">مهریار؛ پلتفرمی برای شناخت و دسترسی روشن‌تر</h1>
+          <p class="home-hero__tagline">دانش سلامت، انتخاب آگاهانه، زندگی سالم‌تر</p>
+          <p class="home-hero__description">با حکیم اکبر کتابی و مسیرهای مهریار آشنا شوید؛ ثبت آنلاین نوبت فعلاً غیرفعال است و برای هماهنگی باید با پذیرش تماس بگیرید.</p>
+          <div class="home-hero__actions">
+            <a class="btn" href="#appointment">دیدن برنامهٔ پذیرش</a>
+            <a class="btn btn--ghost" href="#ecosystem">کاوش مسیرهای مهریار</a>
           </div>
-          <p class="hero__note">مطب حکیم اکبر کتابی · طب سنتی، مشاوره سلامت و اصلاح سبک زندگی</p>
+          <p class="home-hero__note">تقویم و جدول ساعت‌های صفحهٔ مطب فقط پیش‌نمایش طراحی‌اند و ظرفیت واقعی یا رزرو را نشان نمی‌دهند.</p>
         </div>
+        <figure class="home-hero__visual" data-reveal>
+          <img src="public/photos/hakim-akbar-ketabi.jpeg" alt="حکیم اکبر کتابی" width="3024" height="4032" fetchpriority="high" decoding="async" />
+          <figcaption class="home-hero__caption"><span>MEHRYAR · PRACTITIONER</span><strong>معرفی حکیم اکبر کتابی</strong></figcaption>
+        </figure>
+      </div>
+      <div class="home-hero__bottom-rule" aria-hidden="true"></div>
+    </section>
 
-        <nav class="hero__services" id="services" aria-label="بخش‌های مهریار">
-          <a class="hero-service" href="clinics.html#appointment">
-            <span class="hero-service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v4M16 3v4M4 9h16v11H4z"/><path d="M8 13h3M8 17h6"/></svg></span>
-            <span class="hero-service__copy"><span class="hero-service__label">پذیرش مطب</span><strong>هماهنگی نوبت</strong><span>مطب حکیم اکبر کتابی</span></span>
-            <svg class="hero-service__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          </a>
-          <a class="hero-service" href="courses.html">
-            <span class="hero-service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13M8 7h8M8 11h7"/></svg></span>
-            <span class="hero-service__copy"><span class="hero-service__label">آکادمی مهریار</span><strong>یادگیری آگاهانه</strong><span>موضوع‌ها در حال آماده‌سازی‌اند</span></span>
-            <svg class="hero-service__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          </a>
-          <a class="hero-service" href="shop.html">
-            <span class="hero-service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
-            <span class="hero-service__copy"><span class="hero-service__label">فروشگاه مهریار</span><strong>محصولات منتخب</strong><span>دمنوش، عرقیات، روغن و بیشتر</span></span>
-            <svg class="hero-service__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          </a>
-        </nav>
+    <section class="home-section home-appointment" id="appointment" aria-labelledby="home-appointment-title" data-home-section>
+      <div class="shell home-appointment__panel" data-reveal>
+        <div class="home-appointment__copy">
+          <p class="home-eyebrow">مطب و برنامهٔ پذیرش</p>
+          <h2 id="home-appointment-title">برای هماهنگی مراجعه با پذیرش تماس بگیرید</h2>
+          <p>ثبت آنلاین نوبت فعلاً غیرفعال است. برنامهٔ اعلام‌شدهٔ پذیرش یکشنبه تا پنجشنبه است؛ برای بررسی زمان و ظرفیت واقعی تلفنی هماهنگ کنید.</p>
+          <div class="home-appointment__hours" aria-label="برنامهٔ اعلام‌شدهٔ پذیرش؛ ظرفیت واقعی را تلفنی بررسی کنید">
+            <div><span>روزهای پذیرش</span><strong>یکشنبه تا پنجشنبه</strong></div>
+            <div><span>ساعت</span><strong dir="ltr">۱۲:۰۰ تا ۱۹:۰۰</strong></div>
+            <div><span>فاصلهٔ نمایشی ساعت‌ها</span><strong>۱۵ دقیقه</strong></div>
+          </div>
+          <div class="home-appointment__actions">
+            <a class="btn" href="clinics.html#appointment">دیدن پیش‌نمایش تقویم</a>
+            <a class="text-link" href="tel:+989120382886">تماس با پذیرش · <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
+          </div>
+          <p class="home-appointment__note">تقویم و فاصلهٔ زمانی فقط پیش‌نمایش طراحی‌اند؛ تعطیلات و ظرفیت واقعی را هنگام تماس با پذیرش بررسی کنید.</p>
+        </div>
+        <aside class="home-appointment__profile" aria-label="دربارهٔ حکیم اکبر کتابی">
+          <span class="home-appointment__profile-mark" aria-hidden="true">م</span>
+          <p>سوابق حرفه‌ای اعلام‌شده</p>
+          <strong>آموزش، فعالیت در طب سنتی و مدیریت آموزشی</strong>
+          <span>جزئیات سوابق و منبع معرفی را در صفحهٔ مطب بخوانید.</span>
+          <a class="text-link" href="clinics.html#profile">مشاهدهٔ معرفی و سوابق <span aria-hidden="true">←</span></a>
+        </aside>
       </div>
     </section>
 
-    <!-- CLINICS / پذیرش -->
-    <section class="sec" id="clinics">
+    <section class="home-section home-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" data-home-section>
       <div class="shell">
-        <div class="sec-head" data-reveal>
-          <div><span class="eyebrow">پذیرش و نوبت‌دهی</span><h2>مطب حکیم اکبر کتابی</h2><p class="sec-head__lead">طب سنتی، مشاوره سلامت و اصلاح سبک زندگی؛ زمان و شرایط مراجعه را از پذیرش مطب بپرسید.</p></div>
-          <a class="btn btn--ghost btn--sm" href="clinics.html#appointment">هماهنگی نوبت</a>
+        <div class="home-section__heading home-section__heading--split" data-reveal>
+          <div>
+            <p class="home-eyebrow">اکوسیستم مهریار</p>
+            <h2 id="ecosystem-title">یک نقطهٔ شروع برای چند مسیر سلامت</h2>
+          </div>
+          <p>از آگاهی و یادگیری تا راهنمای هوشمند و اطلاعات مطب؛ وضعیت هر بخش را روشن می‌بینید.</p>
         </div>
-        <div class="doctor-appointment-card" data-reveal>
-          <img loading="lazy" decoding="async" src="public/photos/hakim-akbar-ketabi.jpeg" alt="حکیم اکبر کتابی" width="3024" height="4032" />
-          <div class="doctor-appointment-card__body">
-            <span class="eyebrow">پزشک مطب</span>
-            <h3>حکیم اکبر کتابی</h3>
-            <p>طب سنتی | مشاوره سلامت | اصلاح سبک زندگی</p>
-            <p>آگاهی بیشتر، انتخاب آگاهانه‌تر، سبک زندگی سالم‌تر</p>
-            <a class="btn btn--gold" href="tel:+989120382886">تماس با پذیرش · <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
-            <small>برای هماهنگی زمان و محل مراجعه، با پذیرش تماس بگیرید.</small>
+        <div class="home-platform-grid home-platform-grid--editorial">
+          <a class="home-platform-card home-platform-card--knowledge" href="#knowledge" data-home-nav="knowledge" data-reveal>
+            <span class="home-platform-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13M8 7h8M8 11h7"/></svg></span>
+            <span class="home-platform-card__meta">دانش و آگاهی</span>
+            <strong>محتوای سلامت</strong>
+            <span class="home-platform-card__description">مقالهٔ سلامتِ دارای نویسنده و منبع تأییدشده هنوز برای انتشار آماده نیست؛ محتوای تأییدنشده به‌جای مقاله نمایش داده نمی‌شود.</span>
+            <span class="home-platform-card__link">وضعیت محتوا <span aria-hidden="true">←</span></span>
+          </a>
+          <a class="home-platform-card" href="#ai-assistant" data-home-assistant-open data-reveal>
+            <span class="home-platform-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span>
+            <span class="home-platform-card__meta">دستیار هوش مصنوعی</span>
+            <strong>پرسش دربارهٔ مسیرهای مهریار</strong>
+            <span class="home-platform-card__description">پاسخ‌یار برای اطلاعات سایت، پذیرش و راه‌یابی؛ نه ابزار تشخیص یا تجویز پزشکی.</span>
+            <span class="home-platform-card__link">باز کردن دستیار <span aria-hidden="true">←</span></span>
+          </a>
+          <a class="home-platform-card" href="#academy" data-home-nav="academy" data-reveal>
+            <span class="home-platform-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.2v4.3c2.8 2.1 7.2 2.1 10 0v-4.3M21 9v6"/></svg></span>
+            <span class="home-platform-card__meta">یادگیری</span>
+            <strong>آکادمی مهریار</strong>
+            <span class="home-platform-card__description">آکادمی برای آموزش عمومی در نظر گرفته شده؛ دورهٔ تأییدشده با مدرس و سرفصل نهایی هنوز منتشر نشده است.</span>
+            <span class="home-platform-card__link">مشاهدهٔ وضعیت آکادمی <span aria-hidden="true">←</span></span>
+          </a>
+          <a class="home-platform-card" href="clinics.html#appointment" data-home-nav="appointment" data-reveal>
+            <span class="home-platform-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5.5A2.5 2.5 0 0 1 6.5 3H14v17H4Z"/><path d="M14 8h4.5A1.5 1.5 0 0 1 20 9.5V20h-6M8 8h2M8 12h2M8 16h2"/></svg></span>
+            <span class="home-platform-card__meta">مطب و پذیرش</span>
+            <strong>مطب حکیم اکبر کتابی</strong>
+            <span class="home-platform-card__description">ثبت آنلاین نوبت غیرفعال است؛ برای بررسی زمان واقعی با پذیرش تماس بگیرید. تقویم سایت فقط پیش‌نمایش است.</span>
+            <span class="home-platform-card__link">دیدن پیش‌نمایش و راه تماس <span aria-hidden="true">←</span></span>
+          </a>
+          <a class="home-platform-card" href="#marketplace" data-home-nav="marketplace" data-reveal>
+            <span class="home-platform-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 12h-13L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2M9 12h6"/></svg></span>
+            <span class="home-platform-card__meta">بازار سلامت</span>
+            <strong>سفارش محصولات</strong>
+            <span class="home-platform-card__description">فهرست، قیمت و موجودی باید پیش از فعال‌شدن سفارش‌ها تأیید شوند؛ اطلاعات نمونه به‌عنوان کالای قابل خرید نمایش داده نمی‌شود.</span>
+            <span class="home-platform-card__link">وضعیت بازار <span aria-hidden="true">←</span></span>
+          </a>
+        </div>
+        <div class="home-inline-actions" aria-label="پیش‌نمایش پنل‌های مهریار">
+          <span>پیش‌نمایش پنل‌ها · بدون ورود یا ثبت اطلاعات</span>
+          <a class="text-link" href="admin.html">مدیریت</a>
+          <a class="text-link" href="secretary.html">منشی</a>
+          <a class="text-link" href="dashboard.html">کاربر</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-knowledge" id="knowledge" aria-labelledby="knowledge-title" data-home-section>
+      <div class="shell">
+        <div class="home-section__heading" data-reveal>
+          <p class="home-eyebrow">دانش سلامت</p>
+          <h2 id="knowledge-title">آگاهی، پیش از انتخاب</h2>
+          <p>محتوای سلامت وقتی منتشر می‌شود که نویسنده، منبع و محدودهٔ کاربرد آن روشن باشد.</p>
+        </div>
+        <div class="home-knowledge-panel" data-reveal>
+          <div class="home-knowledge-panel__art" aria-hidden="true">
+            <span class="home-knowledge-panel__orbit home-knowledge-panel__orbit--one"></span>
+            <span class="home-knowledge-panel__orbit home-knowledge-panel__orbit--two"></span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a7 7 0 0 1 7-7h33v42H19a7 7 0 0 0-7 7V15Z"/><path d="M12 16v41M24 19h18M24 27h18M24 35h12"/></svg>
+          </div>
+          <div class="home-knowledge-panel__copy">
+            <span class="home-status"><i aria-hidden="true"></i> وضعیت انتشار محتوا</span>
+            <h3>مقالهٔ تأییدشده‌ای برای نمایش عمومی نداریم.</h3>
+            <p>چارچوب پژوهش و انتشار برای بازبینی آماده شده است؛ تا تأیید منابع و متن، هیچ مقاله یا ادعای تازه‌ای منتشر نمی‌شود. دستیار هوشمند هم جای منبع پزشکی یا نظر متخصص را نمی‌گیرد.</p>
+            <div class="home-inline-actions">
+              <a class="text-link" href="admin.html#articles-research">وضعیت طراحی بخش مقالات <span aria-hidden="true">←</span></a>
+              <a class="text-link" href="#academy">وضعیت آموزش <span aria-hidden="true">←</span></a>
+              <a class="text-link" href="about.html">دربارهٔ رویکرد مهریار <span aria-hidden="true">←</span></a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ACADEMY -->
-    <section class="sec sec--soft">
-      <div class="shell">
-        <div class="sec-head" data-reveal>
-          <div><span class="eyebrow">آکادمی مهریار</span><h2>یادگیری، پیش از درمان</h2><p>موضوع‌های آموزشی در حال تدوین‌اند؛ جزئیات پس از تأیید نهایی منتشر می‌شود.</p></div>
-          <a class="link-arrow" href="courses.html">کاتالوگ دوره‌ها<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-        </div>
-        <div class="courses-row">
-          <a class="course-item" href="course.html?course=lifestyle" data-reveal><img loading="lazy" decoding="async" src="public/figma-assets/figma-Course-artwork-17.png" alt="" /><div><span class="tag">موضوع پیشنهادی</span><h3>مقدمات سبک زندگی سالم</h3><p>محتوا و جزئیات دوره پس از تأیید نهایی اعلام می‌شود.</p><b>در حال آماده‌سازی</b></div></a>
-          <a class="course-item" href="course.html?course=seasonal" data-reveal><img loading="lazy" decoding="async" src="public/figma-assets/figma-Course-artwork-18.png" alt="" /><div><span class="tag">موضوع پیشنهادی</span><h3>تدابیر فصلی در طب ایرانی</h3><p>محتوا و جزئیات دوره پس از تأیید نهایی اعلام می‌شود.</p><b>در حال آماده‌سازی</b></div></a>
-          <a class="course-item" href="course.html?course=temperament" data-reveal><img loading="lazy" decoding="async" src="public/figma-assets/figma-Course-artwork-19.png" alt="" /><div><span class="tag">موضوع پیشنهادی</span><h3>شناخت مزاج، بدون خودتشخیصی</h3><p>محتوا و جزئیات دوره پس از تأیید نهایی اعلام می‌شود.</p><b>در حال آماده‌سازی</b></div></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SHOP -->
-    <section class="sec" id="shop">
-      <div class="shell">
-        <div class="sec-head" data-reveal>
-          <div><span class="eyebrow">فروشگاه مهریار</span><h2>محصولات طبیعی منتخب</h2><p class="sec-head__lead">دمنوش، عرقيات، روغن‌های پرس سرد، عسل و زعفران؛ با گزینش دقیق و بسته‌بندی شایسته.</p></div>
-          <a class="btn btn--ghost btn--sm" href="shop.html">ورود به فروشگاه</a>
-        </div>
-        <div class="cats" id="home-cats"></div>
-        <div class="sec-sub" data-reveal><h3>پرفروش‌های این فصل</h3><a class="link-arrow" href="shop.html">همهٔ محصولات<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
-        <div class="pgrid" id="home-featured"></div>
-      </div>
-    </section>
-
-    <!-- GUIDE -->
-    <section class="sec sec--soft">
-      <div class="shell guide guide--simple">
-        <div class="guide__copy" data-reveal>
-          <span class="eyebrow">راهنمای مهریار</span>
-          <h2>برای شروع، راهنمایی می‌خواهید؟</h2>
-          <p class="lead">برای پیدا کردن مسیر مناسب در سایت از راهنمای مهریار کمک بگیرید؛ برای هماهنگی مراجعهٔ حضوری با پذیرش تماس بگیرید.</p>
-          <div class="guide__cta">
-            <a class="btn" href="chat.html">گفت‌وگو با راهنمای مهریار</a>
-            <a class="btn btn--ghost" href="tel:+989120382886">تماس با پذیرش</a>
+        <section class="home-knowledge-standards" aria-labelledby="knowledge-standards-title" data-reveal>
+          <div class="home-knowledge-standards__heading">
+            <div><p class="home-eyebrow">چارچوب تحریریه</p><h3 id="knowledge-standards-title">چه چیزی پیش از انتشار بررسی می‌شود؟</h3></div>
+            <p>این معیارها برای طراحی بخش آینده‌اند؛ هنوز مقاله‌ای با این عنوان‌ها منتشر نشده است.</p>
           </div>
-          <p class="guide__note">راهنما تشخیص یا تجویز نمی‌کند؛ در موارد حاد با اورژانس ۱۱۵ تماس بگیرید.</p>
+          <div class="home-knowledge-standards__grid">
+            <article class="home-knowledge-standard">
+              <span class="home-knowledge-standard__number" aria-hidden="true">۰۱</span>
+              <div><h4>منبع و نوع شواهد</h4><p>منبع اصلی، نوع مطالعه و جمعیتی که نتیجه دربارهٔ آن گزارش شده روشن باشد.</p></div>
+            </article>
+            <article class="home-knowledge-standard">
+              <span class="home-knowledge-standard__number" aria-hidden="true">۰۲</span>
+              <div><h4>محدودیت و ایمنی</h4><p>عدم‌قطعیت، محدودیت‌ها و ملاحظات ایمنی در کنار یافته‌ها دیده شوند.</p></div>
+            </article>
+            <article class="home-knowledge-standard">
+              <span class="home-knowledge-standard__number" aria-hidden="true">۰۳</span>
+              <div><h4>نویسنده و بازبینی</h4><p>نویسنده، بازبین و تاریخ انتشار یا بازبینی با اطلاعات تأییدشده معرفی شوند.</p></div>
+            </article>
+          </div>
+          <p class="home-knowledge-standards__note">این چارچوب محتوای درمانی یا توصیهٔ پزشکی نیست. انتشار مطالب سلامت پس از بررسی منابع و تأیید نهایی انجام می‌شود.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="home-section home-academy" id="academy" aria-labelledby="academy-title" data-home-section>
+      <div class="shell">
+        <div class="home-academy__heading" data-reveal>
+          <div>
+            <p class="home-eyebrow">آموزش سلامت · پیش‌نمایش طراحی</p>
+            <h2 id="academy-title">مسیر دوره‌ها، پله‌پله</h2>
+            <p>سه نمونهٔ چیدمان برای دیدن فرم مسیر آموزشی؛ نام دوره، مدرس و سرفصل واقعی هنوز تأیید نشده‌اند.</p>
+          </div>
+          <span class="home-academy__badge">فقط نمونهٔ طراحی</span>
+        </div>
+
+        <div class="home-academy__ladder" role="group" aria-label="انتخاب یکی از سه نمونهٔ نمایشی مسیر دوره‌ها" data-reveal>
+          <button class="home-academy__step" type="button" aria-pressed="true" data-academy-step="۱">
+            <span class="home-academy__step-number">۰۱</span>
+            <strong>نمونهٔ نمایشی ۱</strong>
+            <span class="home-academy__step-copy">عنوان و محتوای دوره پس از تأیید درج می‌شود.</span>
+            <small>فقط پیش‌نمایش</small>
+          </button>
+          <button class="home-academy__step" type="button" aria-pressed="false" data-academy-step="۲">
+            <span class="home-academy__step-number">۰۲</span>
+            <strong>نمونهٔ نمایشی ۲</strong>
+            <span class="home-academy__step-copy">مدرس، سرفصل و مدت هنوز مشخص نشده‌اند.</span>
+            <small>فقط پیش‌نمایش</small>
+          </button>
+          <button class="home-academy__step" type="button" aria-pressed="false" data-academy-step="۳">
+            <span class="home-academy__step-number">۰۳</span>
+            <strong>نمونهٔ نمایشی ۳</strong>
+            <span class="home-academy__step-copy">اطلاعات نهایی پس از بازبینی اضافه می‌شود.</span>
+            <small>فقط پیش‌نمایش</small>
+          </button>
+        </div>
+        <p class="home-academy__selection" id="academy-preview-status" role="status" aria-live="polite">نمونهٔ نمایشی ۱ انتخاب شده؛ این انتخاب فقط پیش‌نمایش است و ثبت‌نامی انجام نمی‌دهد.</p>
+        <div class="home-academy__actions">
+          <a class="text-link" href="courses.html">مشاهدهٔ وضعیت آکادمی <span aria-hidden="true">←</span></a>
+          <span>هنوز دورهٔ واقعی برای ثبت‌نام منتشر نشده است.</span>
         </div>
       </div>
     </section>
 
-    <section class="shell boundary" data-reveal>
+    <section class="home-section home-marketplace" id="marketplace" aria-labelledby="marketplace-title" data-home-section>
+      <div class="shell home-marketplace__layout" data-reveal>
+        <div class="home-marketplace__copy">
+          <p class="home-eyebrow">بازار سلامت مهریار</p>
+          <h2 id="marketplace-title">بخشی مستقل، برای زمانی که اطلاعات کامل شد</h2>
+          <p>این بخش از مسیرهای آموزشی و محتوایی جدا طراحی شده است. تا زمانی که مشخصات، قیمت، موجودی، ارسال و پرداخت تأیید نشوند، کالا یا امکان سفارش نمایش داده نمی‌شود.</p>
+          <div class="home-marketplace__status"><i aria-hidden="true"></i><span>بازار در حال آماده‌سازی · بدون فروش آنلاین</span></div>
+          <a class="btn btn--light" href="shop.html">دیدن وضعیت بازار سلامت <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="home-marketplace__visual" aria-hidden="true">
+          <span class="home-marketplace__orbit home-marketplace__orbit--outer"></span>
+          <span class="home-marketplace__orbit home-marketplace__orbit--inner"></span>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16h34l-3 26H10L7 16Z"/><path d="M16 17v-5a8 8 0 0 1 16 0v5M17 27h14"/></svg>
+          <span class="home-marketplace__visual-label">بازار سلامت</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-about" id="about" aria-labelledby="about-title" data-home-section>
+      <div class="shell home-about__layout">
+        <div class="home-about__signal" aria-hidden="true"><span>دانش</span><i></i><span>انتخاب</span><i></i><span>مسیر</span></div>
+        <div class="home-about__copy" data-reveal>
+          <p class="home-eyebrow">دربارهٔ مهریار</p>
+          <h2 id="about-title">اطلاعات روشن، پیش از هر انتخاب</h2>
+          <p>مهریار مسیرهای آگاهی سلامت، آموزش، معرفی مطب و دسترسی به اطلاعات بازار را کنار هم می‌آورد. وضعیت هر خدمت را شفاف می‌گوییم؛ ثبت آنلاین نوبت فعلاً غیرفعال است و هماهنگی با پذیرش تلفنی انجام می‌شود.</p>
+          <a class="text-link" href="about.html">آشنایی با مهریار و سوابق اعلام‌شده <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-final-cta" aria-labelledby="final-cta-title">
+      <div class="shell home-final-cta__inner" data-reveal>
+        <p class="home-eyebrow home-eyebrow--light">مطب حکیم اکبر کتابی</p>
+        <h2 id="final-cta-title">برای هماهنگی مراجعه با پذیرش تماس بگیرید</h2>
+        <p>ثبت آنلاین نوبت فعلاً غیرفعال است. برنامهٔ اعلام‌شدهٔ پذیرش یکشنبه تا پنجشنبه، ساعت ۱۲ تا ۱۹ است؛ زمان واقعی را تلفنی بررسی کنید.</p>
+        <div class="home-final-cta__actions">
+          <a class="btn btn--light" href="tel:+989120382886">تماس با پذیرش · ۰۹۱۲۰۳۸۲۸۸۶</a>
+          <a class="home-final-cta__link" href="clinics.html#appointment">دیدن پیش‌نمایش تقویم</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="shell home-medical-note" aria-label="حدود راهنمایی سلامت">
       <strong>راهنمایی، نه تشخیص یا تجویز</strong>
-      <span>خدمات مشاوره‌ای مهریار صرفاً برای ناوبری و انتخاب مسیر مناسب است. در موارد حاد، فوراً با اورژانس ۱۱۵ تماس بگیرید.</span>
-    </section>
+      <span>محتوای سایت و دستیار هوشمند جایگزین تشخیص یا درمان پزشکی نیستند. در شرایط اورژانسی با ۱۱۵ تماس بگیرید.</span>
+    </aside>
   </main>
 
+  <div class="home-search" id="home-search" hidden>
+    <button class="home-search__scrim" type="button" data-home-search-close aria-label="بستن جست‌وجو"></button>
+    <section class="home-search__panel" role="dialog" aria-modal="true" aria-labelledby="home-search-title">
+      <div class="home-search__heading">
+        <div><p class="home-eyebrow">جست‌وجوی مهریار</p><h2 id="home-search-title">در مسیرهای مهریار جست‌وجو کنید</h2></div>
+        <button class="lx-icon-btn" type="button" data-home-search-close aria-label="بستن پنجرهٔ جست‌وجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <form id="site-search-form" role="search">
+        <label class="sr-only" for="site-search-input">عبارت جست‌وجو</label>
+        <input id="site-search-input" type="search" autocomplete="off" placeholder="مثلاً مطب، آکادمی یا دانش" aria-describedby="site-search-status" />
+        <button class="btn" type="submit">جست‌وجو</button>
+      </form>
+      <p class="home-search__status" id="site-search-status" role="status" aria-live="polite">جست‌وجو میان مسیرها و صفحه‌های موجود انجام می‌شود.</p>
+      <ul class="home-search__results" id="site-search-results"></ul>
+    </section>
+  </div>
+
+  <aside class="home-assistant" aria-label="دستیار هوشمند مهریار">
+    <section class="home-assistant__panel" id="home-assistant-panel" role="dialog" aria-modal="false" aria-labelledby="home-assistant-title" hidden>
+      <header class="home-assistant__header">
+        <div><span class="home-assistant__status"><i aria-hidden="true"></i> دستیار هوشمند</span><h2 id="home-assistant-title">چطور راهنمایی‌تان کنم؟</h2></div>
+        <button class="home-assistant__close" type="button" data-ai-close aria-label="بستن دستیار">×</button>
+      </header>
+      <div class="home-assistant__messages" id="home-assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <p class="home-assistant__message home-assistant__message--assistant">سلام، دربارهٔ مسیرهای مهریار یا ساعت پذیرش بپرسید. ثبت آنلاین نوبت فعلاً غیرفعال است؛ برای هماهنگی با پذیرش تماس بگیرید. من تشخیص یا درمان پزشکی ارائه نمی‌کنم.</p>
+      </div>
+      <div class="home-assistant__prompts" aria-label="پرسش‌های پیشنهادی">
+        <button type="button" data-ai-prompt="ساعت و روزهای پذیرش مطب چیست؟">ساعت پذیرش</button>
+        <button type="button" data-ai-prompt="چطور با پذیرش برای هماهنگی نوبت تماس بگیرم؟">هماهنگی نوبت</button>
+      </div>
+      <form class="home-assistant__form" id="home-assistant-form">
+        <label class="sr-only" for="home-assistant-input">پیام برای دستیار</label>
+        <input id="home-assistant-input" maxlength="1200" autocomplete="off" placeholder="پرسشتان را بنویسید…" required />
+        <button type="submit" aria-label="ارسال پیام">ارسال</button>
+      </form>
+      <p class="home-assistant__notice">پیام برای پاسخ‌گویی به سرویس هوش مصنوعی فرستاده می‌شود؛ اطلاعات هویتی یا پزشکی حساس ننویسید. پاسخ‌ها جایگزین نظر پزشک نیستند.</p>
+    </section>
+    <button class="home-assistant__launcher" id="ai-assistant" type="button" data-ai-toggle aria-controls="home-assistant-panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+      <span>دستیار هوشمند</span><b>AI</b>
+    </button>
+  </aside>
+
   <footer></footer>
-  <script src="luxe.js"></script>
-  <script src="home.js"></script>
+  <script src="luxe.js?v=20260604-4" defer></script>
+  <script src="home.js?v=20260618-2" defer></script>
+  <script src="assistant.js?v=20260604-3" defer></script>
 </body>
 </html>

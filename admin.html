@@ -4,36 +4,103 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1b4332" />
-  <meta name="description" content="پنل مدیریت آزمایشی مهریار" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="پیش‌نمایش پنل مدیریت و فروشگاه مهریار؛ ورود و داده‌های عملیاتی غیرفعال است." />
   <title>پنل مدیریت | مهریار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css" />
-  <link rel="stylesheet" href="luxe.css" />
-  <link rel="stylesheet" href="pages.css" />
-  <script src="luxe.js" defer></script>
 </head>
-<body data-lx="page">
+<body>
   <header class="admin-header">
-    <a class="brand" href="index.html"><span>⌁</span><strong>مهریار<small>پنل مدیریت آزمایشی</small></strong></a>
-    <nav aria-label="ناوبری پنل"><a class="active" href="admin.html">نمای کلی</a><a href="dashboard.html">پنل کاربری</a><a href="clinics.html">نوبت‌ها</a><a href="courses.html">دوره‌ها</a></nav>
-    <a class="back-link" href="index.html">مشاهده سایت <b>←</b></a>
+    <a class="brand" href="index.html" aria-label="بازگشت به مهریار"><span>⌁</span><strong>مهریار<small>مدیریت سایت</small></strong></a>
+    <a class="back-link" href="index.html">مشاهدهٔ سایت <b>←</b></a>
   </header>
   <main>
-    <section class="intro"><div><p>مدیریت محتوا و درخواست‌ها</p><h1>نمای کلی مهریار</h1><span>این پنل با داده‌های آزمایشی ذخیره‌شده در همین مرورگر کار می‌کند.</span></div><span class="mode">حالت آزمایشی</span></section>
-    <section class="metrics" aria-label="آمار پنل">
-      <article><span>دوره‌های فعال</span><strong id="course-count">۰</strong><small>کاتالوگ آموزشی</small></article>
-      <article><span>ثبت‌نام محلی</span><strong id="enrollment-count">۰</strong><small>در این مرورگر</small></article>
-      <article><span>درخواست نوبت</span><strong id="appointment-count">۰</strong><small>ثبت‌شده در مرورگر</small></article>
-      <article><span>پیشرفت یادگیری</span><strong id="progress-count">۰٪</strong><small>دورهٔ ثبت‌نام‌شده</small></article>
+    <section class="intro">
+      <div><p class="eyebrow">پیش‌نمایش طراحی پنل‌ها</p><h1>پنل مدیریت</h1><p>پیش‌نمایش نقش‌های مدیر، منشی و کاربر در سایت آماده است؛ ورود، فرم و دادهٔ عملیاتی تا تعیین نیازها و سرویس امن غیرفعال می‌مانند.</p></div>
+      <span class="secure-badge">اتصال داده فعلاً غیرفعال</span>
     </section>
-    <section class="admin-grid">
-      <article class="panel requests"><div class="panel-heading"><div><p>پیگیری درخواست</p><h2>آخرین نوبت</h2></div><span class="status" id="appointment-status">بدون درخواست</span></div><div class="detail-state" id="appointment-detail"><span>◌</span><p>هنوز درخواست نوبتی در این مرورگر ثبت نشده است.</p></div><a href="clinics.html">مدیریت زمان‌های نوبت <b>←</b></a></article>
-      <article class="panel learning"><div class="panel-heading"><div><p>محتوای آموزشی</p><h2>دورهٔ ثبت‌نام‌شده</h2></div><span class="status" id="course-status">بدون ثبت‌نام</span></div><div class="detail-state" id="course-detail"><span>▣</span><p>برای مشاهدهٔ جزئیات، یک دوره از کاتالوگ انتخاب کنید.</p></div><a href="courses.html">مدیریت کاتالوگ دوره‌ها <b>←</b></a></article>
+    <section class="login-card" aria-labelledby="panel-paused-title">
+      <p class="eyebrow">مرحلهٔ طراحی</p>
+      <h2 id="panel-paused-title">پنل هنوز فعال نیست</h2>
+      <p class="muted">برای جلوگیری از اختلال، اتصال پایگاه داده و ورود به پنل موقتاً خاموش است. این صفحه اطلاعاتی دریافت، ذخیره یا تغییر نمی‌دهد.</p>
+      <p class="setup-note">ابتدا طراحی صفحهٔ اصلی و تجربهٔ موبایل را کامل می‌کنیم؛ سپس پنل‌های مدیر، منشی و کاربر را جداگانه طراحی و بعد از انتخاب سرویس مناسب وصل می‌کنیم.</p>
+      <a class="back-link" href="index.html">بازگشت به صفحهٔ اصلی</a>
+      <a class="back-link store-admin-jump" href="#articles-research">وضعیت پژوهش مقالات</a>
+      <a class="back-link store-admin-jump" href="#store-panel">دیدن پیش‌نمایش پنل فروشگاه</a>
+      <a class="back-link" href="secretary.html">پیش‌نمایش پنل منشی</a>
+      <a class="back-link" href="dashboard.html">پیش‌نمایش پنل کاربر</a>
     </section>
-    <section class="panel tools"><div class="panel-heading"><div><p>ابزارهای محلی</p><h2>مدیریت دادهٔ آزمایشی</h2></div></div><p>تنها داده‌های دمو در همین مرورگر حذف می‌شوند؛ این عملیات روی اطلاعات واقعی سرور اثری ندارد.</p><div class="tool-actions"><button type="button" id="clear-booking">پاک‌کردن درخواست نوبت</button><button type="button" id="clear-learning">پاک‌کردن ثبت‌نام دوره</button><button type="button" class="danger" id="clear-all">پاک‌کردن همه داده‌های دمو</button></div><p class="status-message" id="status-message" role="status"></p></section>
+
+    <section class="store-admin" id="articles-research" aria-labelledby="articles-research-title">
+      <div class="store-admin__heading">
+        <div>
+          <p class="eyebrow">طراحی بخش دانش سلامت</p>
+          <h2 id="articles-research-title">پژوهش و آمادگی انتشار مقاله‌ها</h2>
+          <p class="muted">گزارش پژوهش مقدماتی، مستند داخلی پروژه و در انتظار بازبینی است؛ محتوای آن به‌عنوان مقالهٔ عمومی منتشر نشده است.</p>
+        </div>
+        <span class="store-admin__badge">پیش‌نویس · نیازمند تأیید</span>
+      </div>
+
+      <div class="store-admin__summary" aria-label="وضعیت پژوهش و انتشار مقاله‌ها">
+        <article><span>پژوهش مقدماتی</span><strong>آمادهٔ بازبینی</strong><small>مقایسهٔ الگوها و معیارهای منبع‌سنجی در مستند پروژه ثبت شده است.</small></article>
+        <article><span>محتوای عمومی</span><strong>منتشر نشده</strong><small>هیچ مقاله یا ادعای تازه‌ای از گزارش به سایت منتقل نشده است.</small></article>
+        <article><span>گام بعدی</span><strong>تأیید محتوا</strong><small>موضوع، منابع و متن باید پیش از طراحی صفحهٔ مقاله تأیید شوند.</small></article>
+      </div>
+
+      <div class="store-admin__actions">
+        <a class="back-link" href="index.html#knowledge">بازگشت به بخش دانش سلامت</a>
+        <a class="back-link" href="index.html">بازگشت به صفحهٔ اصلی</a>
+      </div>
+    </section>
+
+    <section class="store-admin" id="store-panel" aria-labelledby="store-admin-title">
+      <div class="store-admin__heading">
+        <div>
+          <p class="eyebrow">طراحی پنل فروشگاه</p>
+          <h2 id="store-admin-title">مدیریت بازار سلامت</h2>
+          <p class="muted">این صفحه فقط پیش‌نمایش رابط است؛ هیچ محصول، سفارش یا اطلاعاتی ثبت و ذخیره نمی‌شود.</p>
+        </div>
+        <span class="store-admin__badge">پیش‌نمایش · بدون اتصال</span>
+      </div>
+
+      <div class="store-admin__summary" aria-label="وضعیت فعلی بازار">
+        <article><span>کاتالوگ عمومی</span><strong>خالی</strong><small>محصول تأییدشده‌ای برای نمایش نداریم.</small></article>
+        <article><span>ثبت سفارش</span><strong>غیرفعال</strong><small>خرید و پرداخت اینترنتی انجام نمی‌شود.</small></article>
+        <article><span>اطلاعات فروش</span><strong>نیازمند تأیید</strong><small>قیمت، موجودی و شیوهٔ ارسال نهایی نشده‌اند.</small></article>
+      </div>
+
+      <div class="store-admin__grid">
+        <section class="editor-card store-admin__catalog" aria-labelledby="store-catalog-title">
+          <div class="store-admin__cardhead">
+            <div><p class="eyebrow">فهرست کالاها</p><h3 id="store-catalog-title">محصولات آمادهٔ انتشار</h3></div>
+            <span class="store-admin__count">بدون مورد تأییدشده</span>
+          </div>
+          <div class="store-admin__empty" role="status">
+            <span class="store-admin__empty-mark" aria-hidden="true">۰</span>
+            <div><strong>هنوز محصولی برای انتشار تأیید نشده است.</strong><p>برای جلوگیری از نمایش اطلاعات نادرست، نام، تصویر، مشخصات یا قیمت نمونه در این فهرست قرار نگرفته است.</p></div>
+          </div>
+        </section>
+
+        <aside class="editor-card store-admin__readiness" aria-labelledby="store-readiness-title">
+          <p class="eyebrow">پیش از فعال‌شدن فروش</p>
+          <h3 id="store-readiness-title">موارد لازم برای بررسی</h3>
+          <ol>
+            <li><span>۰۱</span><div><strong>مشخصات هر محصول</strong><small>منبع و جزئیات نهایی باید تأیید شوند.</small></div></li>
+            <li><span>۰۲</span><div><strong>قیمت و موجودی</strong><small>اطلاعات جاری و قابل اتکا لازم است.</small></div></li>
+            <li><span>۰۳</span><div><strong>پرداخت و ارسال</strong><small>روش‌ها و شرایط هنوز تعیین نشده‌اند.</small></div></li>
+          </ol>
+          <p class="store-admin__note">این موارد فقط یادآور طراحی‌اند؛ هیچ اقدام مدیریتی یا انتشار واقعی در این صفحه انجام نمی‌شود.</p>
+        </aside>
+      </div>
+
+      <div class="store-admin__actions">
+        <a class="back-link" href="shop.html">مشاهدهٔ صفحهٔ عمومی بازار</a>
+        <a class="back-link" href="index.html">بازگشت به صفحهٔ اصلی</a>
+      </div>
+    </section>
   </main>
-  <script src="admin.js" defer></script>
 </body>
 </html>

@@ -4,59 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#16382c" />
-  <meta name="description" content="ثبت‌نام یا ورود به مهریار؛ برای پیگیری نوبت‌ها، دوره‌ها و سفارش‌های خود در یک پنل." />
-  <title>ثبت‌نام و ورود | مهریار</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="ثبت‌نام و ورود مهریار فعلاً غیرفعال است؛ این صفحه هیچ اطلاعات شخصی دریافت یا ذخیره نمی‌کند." />
+  <title>ثبت‌نام و ورود غیرفعال | مهریار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="luxe.css" />
-  <link rel="stylesheet" href="register.css" />
+  <link rel="stylesheet" href="static.css" />
 </head>
 <body data-lx="page">
   <header></header>
-
   <main id="main">
-    <section class="shell auth">
-      <aside class="auth__side">
-        <span class="eyebrow eyebrow--light">حساب مهریار</span>
-        <h1>یک حساب، برای همهٔ خدمات</h1>
-        <ul class="auth__perks">
-          <li><b>نوبت‌ها</b><span>درخواست‌های نوبت و وضعیت تأیید را در یک جا ببینید.</span></li>
-          <li><b>دوره‌ها</b><span>پیشرفت جلسه‌ها از همان‌جا که مانده‌اید ادامه پیدا می‌کند.</span></li>
-          <li><b>سفارش‌ها</b><span>اطلاعات ارسال یک بار ذخیره می‌شود و دفعهٔ بعد خودکار پر می‌شود.</span></li>
-        </ul>
-        <p class="auth__fine">اطلاعات شما در همین مرورگر می‌ماند. <a href="privacy.html">حریم خصوصی</a></p>
-      </aside>
-
-      <div class="auth__card">
-        <div class="tabs" role="tablist" aria-label="ثبت‌نام یا ورود">
-          <button class="tab" type="button" role="tab" id="tab-register" aria-selected="true" aria-controls="panel-register">ثبت‌نام</button>
-          <button class="tab" type="button" role="tab" id="tab-login" aria-selected="false" aria-controls="panel-login">ورود</button>
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><b>ثبت‌نام و ورود</b></nav>
+        <span class="eyebrow">حساب کاربری · پیش‌نمایش</span>
+        <h1>ثبت‌نام و ورود فعلاً غیرفعال است</h1>
+        <p>تا انتخاب و راه‌اندازی سرویس امن، این سایت نام، شمارهٔ همراه یا ایمیل برای ساخت حساب دریافت نمی‌کند. هیچ فرمی در این صفحه وجود ندارد و پنل کاربری فقط پیش‌نمایش طراحی است.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="shell">
+        <div class="cta">
+          <div><h2>پنل کاربری هنوز به حساب واقعی وصل نیست</h2><p>برای مشاهدهٔ چیدمان مفهومی پنل، بدون ورود یا ثبت اطلاعات، به پیش‌نمایش بروید.</p></div>
+          <div class="cta__actions">
+            <a class="btn btn--gold" href="dashboard.html">دیدن پیش‌نمایش پنل کاربری</a>
+            <a class="btn btn--ghost" href="privacy.html">خواندن حریم خصوصی</a>
+          </div>
         </div>
-
-        <form class="aform" id="panel-register" role="tabpanel" aria-labelledby="tab-register" novalidate>
-          <h2>ساخت حساب تازه</h2>
-          <label>نام و نام خانوادگی<input name="fullName" autocomplete="name" placeholder="نام کامل" required /><span class="err" data-err="fullName"></span></label>
-          <label>شمارهٔ همراه<input name="mobile" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" required /><span class="err" data-err="mobile"></span></label>
-          <label>ایمیل (اختیاری)<input name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" /><span class="err" data-err="email"></span></label>
-          <label class="agree"><input type="checkbox" name="agree" /> <span><a href="privacy.html" target="_blank" rel="noopener">قوانین و حریم خصوصی</a> را می‌پذیرم.</span></label>
-          <span class="err" data-err="agree"></span>
-          <button class="btn btn--gold btn--block" type="submit">ساخت حساب</button>
-          <p class="aform__hint">پس از ثبت‌نام وارد پنل کاربری می‌شوید.</p>
-        </form>
-
-        <form class="aform" id="panel-login" role="tabpanel" aria-labelledby="tab-login" hidden novalidate>
-          <h2>ورود به حساب</h2>
-          <label>شمارهٔ همراه<input name="mobile" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" required /><span class="err" data-err="mobile"></span></label>
-          <button class="btn btn--block" type="submit">ورود</button>
-          <p class="aform__hint" id="login-hint">در نسخهٔ نمایشی، ورود فقط برای حساب ساخته‌شده در همین مرورگر کار می‌کند.</p>
-        </form>
       </div>
     </section>
   </main>
-
   <footer></footer>
-  <script src="luxe.js"></script>
-  <script src="register.js"></script>
+  <script src="luxe.js?v=20260604-4" defer></script>
 </body>
 </html>

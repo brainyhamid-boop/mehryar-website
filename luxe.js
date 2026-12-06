@@ -6,6 +6,8 @@
 (function () {
   'use strict';
 
+  try { localStorage.removeItem('mehryar-profile'); } catch (e) { /* remove the retired local account demo */ }
+
   var FA = 'fa-IR';
   var FREE_SHIPPING_OVER = 1500000;
   var SHIPPING_FEE = 90000;
@@ -21,97 +23,10 @@
 
   /* ---------------- catalog ---------------- */
 
-  var CATS = [
-    { id: 'all', label: 'همه محصولات' },
-    { id: 'tea', label: 'دمنوش‌ها' },
-    { id: 'aragh', label: 'عرقیات' },
-    { id: 'oil', label: 'روغن‌ها' },
-    { id: 'pantry', label: 'عسل و زعفران' },
-    { id: 'gift', label: 'بسته‌های هدیه' }
-  ];
-
-  var PRODUCTS = [
-    {
-      id: 'tea-night', name: 'دمنوش آرامش شبانه', en: 'Evening Calm Blend', cat: 'tea',
-      price: 385000, size: '۲۰ ساشه', badge: 'پرفروش', featured: true,
-      desc: 'ترکیبی از بهارنارنج، بابونه و گل‌گاوزبان برای پایان آرام یک روز شلوغ؛ طعمی ملایم و معطر.',
-      use: 'یک ساشه در ۲۰۰ میلی‌لیتر آب نزدیک به جوش، ۵ تا ۷ دقیقه دم کنید.',
-      art: { type: 'box', bg1: '#eef2e8', bg2: '#d3dfcc', c1: '#6f8f6e', c2: '#456350' }
-    },
-    {
-      id: 'tea-borage', name: 'دمنوش گل‌گاوزبان و لیمو عمانی', en: 'Borage & Dried Lime', cat: 'tea',
-      price: 340000, size: '۲۰ ساشه',
-      desc: 'دمنوشی سنتی با رایحه‌ای گرم و ترش‌مزه؛ مناسب عصرهای پاییزی و دورهمی‌های خانگی.',
-      use: 'یک ساشه را ۶ دقیقه در آب داغ دم کنید؛ با عسل میل شود.',
-      art: { type: 'box', bg1: '#f1ecf3', bg2: '#d9cde0', c1: '#8a6f9a', c2: '#5e4a70' }
-    },
-    {
-      id: 'aragh-bahar', name: 'عرق بهارنارنج', en: 'Orange Blossom Water', cat: 'aragh',
-      price: 290000, size: '۵۰۰ میلی‌لیتر', featured: true,
-      desc: 'عرق تازه و تقطیر سنتی از شکوفهٔ بهارنارنج؛ عطر ملایم برای نوشیدنی و آشپزی ایرانی.',
-      use: 'یک تا دو قاشق غذاخوری در یک لیوان آب سرد یا گرم.',
-      art: { type: 'bottle', bg1: '#f7f0da', bg2: '#ead9a5', c1: '#e7d49a', c2: '#c3a95f' }
-    },
-    {
-      id: 'aragh-mint', name: 'عرق نعناع', en: 'Mint Distillate', cat: 'aragh',
-      price: 260000, size: '۵۰۰ میلی‌لیتر',
-      desc: 'عرق نعناع خنک و خوش‌عطر، به روش سنتی تقطیر شده و در بطری شیشه‌ای بسته‌بندی می‌شود.',
-      use: 'مناسب نوشیدن با آب خنک یا افزودن به شربت‌های خانگی.',
-      art: { type: 'bottle', bg1: '#e9f1ec', bg2: '#c9ddd0', c1: '#a2c6aa', c2: '#6f9c7a' }
-    },
-    {
-      id: 'oil-almond', name: 'روغن بادام شیرین', en: 'Sweet Almond Oil', cat: 'oil',
-      price: 420000, size: '۶۰ میلی‌لیتر', badge: 'جدید', featured: true,
-      desc: 'روغن بادام شیرین پرس سرد با بافتی سبک؛ همراه همیشگی ماساژ و مراقبت روزانه از پوست.',
-      use: 'مقدار کمی روی پوست تمیز ماساژ دهید. پیش از مصرف، آزمایش حساسیت انجام شود.',
-      art: { type: 'dropper', bg1: '#f6eadb', bg2: '#e6c99b', c1: '#c88a3a', c2: '#8f5a1e' }
-    },
-    {
-      id: 'oil-sesame', name: 'روغن کنجد پرس سرد', en: 'Cold-Pressed Sesame Oil', cat: 'oil',
-      price: 340000, size: '۲۵۰ میلی‌لیتر',
-      desc: 'روغن کنجد بو‌داده نشده و پرس سرد؛ عطر ملایم و رنگ طلایی، برای آشپزی و ماساژ.',
-      use: 'در آشپزی سرد یا به‌عنوان روغن ماساژ استفاده می‌شود.',
-      art: { type: 'bottle', bg1: '#f8eed7', bg2: '#ecd09b', c1: '#d8a64c', c2: '#a87423' }
-    },
-    {
-      id: 'honey-gown', name: 'عسل گون درجه‌یک', en: 'Astragalus Honey', cat: 'pantry',
-      price: 980000, old: 1100000, size: '۹۰۰ گرم', badge: 'تخفیف', featured: true,
-      desc: 'عسل طبیعی گون از زنبورستان‌های کوهستانی؛ غلیظ، خوش‌عطر و بدون هیچ افزودنی.',
-      use: 'صبحانه، شیرین‌کنندهٔ دمنوش یا همراه مغزها.',
-      art: { type: 'jar', bg1: '#fbefd2', bg2: '#f0d28a', c1: '#e0a73a', c2: '#b97d12' }
-    },
-    {
-      id: 'saffron', name: 'زعفران سرگل ممتاز', en: 'Saffron, Sargol Grade', cat: 'pantry',
-      price: 1250000, size: '۴ گرم',
-      desc: 'رشته‌های قرمز و یکدست زعفران سرگل قائنات با رنگ‌دهی و عطر بالا، در جعبهٔ شیشه‌ای.',
-      use: 'پودر کنید، با آب داغ یا یخ دم کنید و به غذا یا دسر اضافه کنید.',
-      art: { type: 'jar', bg1: '#f6e3dd', bg2: '#e3b3a5', c1: '#b3402f', c2: '#7d241b' }
-    },
-    {
-      id: 'gift-signature', name: 'بستهٔ هدیه مهریار', en: 'The Mehryar Gift Set', cat: 'gift',
-      price: 2450000, size: '۵ قلم', badge: 'ویژهٔ هدیه', featured: true,
-      desc: 'دمنوش آرامش شبانه، عرق بهارنارنج، روغن بادام، عسل گون و کارت دست‌نویس در جعبهٔ چوبی.',
-      use: 'آمادهٔ هدیه؛ با کارت و بسته‌بندی لوکس ارسال می‌شود.',
-      art: { type: 'box', bg1: '#dde7e1', bg2: '#a9c0b3', c1: '#16382c', c2: '#0b211a' }
-    }
-  ];
-
-  /* عکس محصول‌ها (نمونه‌های موقت؛ با عکس واقعی محصولات جایگزین می‌شوند) */
-  var PHOTOS = {
-    'tea-night': ['public/photos/tea-night.jpg', '50% 80%'],
-    'tea-borage': ['public/photos/tea-herbs.jpg', '50% 88%'],
-    'aragh-bahar': ['public/photos/aragh-rose.jpg', '50% 45%'],
-    'aragh-mint': ['public/photos/aragh-mint.jpg', '50% 22%'],
-    'oil-almond': ['public/photos/oil-almond.jpg', '50% 50%'],
-    'oil-sesame': ['public/photos/oil-sesame.jpg', '50% 42%'],
-    'honey-gown': ['public/photos/honey.jpg', '50% 50%'],
-    'saffron': ['public/photos/saffron.jpg', '50% 50%'],
-    'gift-signature': ['public/photos/gift-box.jpg', '50% 42%']
-  };
-  PRODUCTS.forEach(function (p) {
-    var ph = PHOTOS[p.id];
-    if (ph) { p.photo = ph[0]; p.pos = ph[1]; }
-  });
+  /* The public marketplace is not active; do not expose demo listings or prices. */
+  var CATS = [];
+  var PRODUCTS = [];
+  var PHOTOS = {};
 
   function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
 
@@ -234,7 +149,7 @@
     ['index.html', 'خانه', 'home'],
     ['clinics.html', 'پذیرش', 'clinics'],
     ['courses.html', 'آکادمی', 'courses'],
-    ['shop.html', 'فروشگاه', 'shop'],
+    ['shop.html', 'بازار سلامت', 'shop'],
     ['chat.html', 'راهنما', 'chat']
   ];
   var SECTION = {
@@ -253,13 +168,51 @@
 
   var BRAND = '<a class="lx-nav__brand" href="index.html" aria-label="مهریار؛ صفحهٔ اصلی">' +
     '<img class="lx-nav__mark" src="public/media/mehryar-logo.png" alt="" width="104" height="70" />' +
-    '<span><span class="lx-nav__word">مهریار</span><span class="lx-nav__tag">پذیرش · آکادمی · فروشگاه</span></span></a>';
+    '<span><span class="lx-nav__word">مهریار</span><span class="lx-nav__tag">پذیرش · آکادمی · بازار سلامت</span></span></a>';
+
+  function buildHomeChrome() {
+    var accountHref = 'dashboard.html';
+    var homeBrand = BRAND.replace('پذیرش · آکادمی · بازار سلامت', 'پلتفرم هوشمند سلامت');
+    var links = [
+      { href: 'index.html', label: 'خانه' },
+      { href: '#ecosystem', label: 'اکوسیستم', section: 'ecosystem' },
+      { href: '#knowledge', label: 'دانش سلامت', section: 'knowledge' },
+      { href: '#ai-assistant', label: 'دستیار هوشمند', assistant: true },
+      { href: '#academy', label: 'آکادمی', section: 'academy' },
+      { href: '#appointment', label: 'پذیرش', section: 'appointment' },
+      { href: '#marketplace', label: 'بازار سلامت', section: 'marketplace' },
+      { href: '#about', label: 'درباره', section: 'about' }
+    ];
+    var nav = links.map(function (item) {
+      var section = item.section ? ' data-home-nav="' + item.section + '"' : '';
+      var assistant = item.assistant ? ' data-home-assistant-open' : '';
+      var currentPage = item.section === 'ecosystem' ? ' aria-current="location"' : '';
+      return '<a href="' + item.href + '"' + section + assistant + currentPage + '>' + item.label + '</a>';
+    }).join('');
+    var top = document.createElement('div');
+    top.className = 'lx-chrome lx-home-chrome';
+    top.innerHTML =
+      '<div class="lx-nav" role="banner"><div class="shell lx-nav__inner">' +
+      homeBrand +
+      '<nav class="lx-nav__links" aria-label="ناوبری اصلی">' + nav + '</nav>' +
+      '<div class="lx-nav__actions">' +
+      '<button class="lx-icon-btn lx-home-search-trigger" type="button" data-home-search-open aria-controls="home-search" aria-expanded="false" aria-label="جست‌وجو در مسیرهای مهریار">' + ICON.search + '</button>' +
+      '<a class="lx-home-account" href="' + accountHref + '" aria-label="پیش‌نمایش پنل کاربری؛ ثبت‌نام غیرفعال">' + ICON.user + '<span>پنل کاربری</span></a>' +
+      '<button class="lx-icon-btn lx-burger" type="button" data-panel-open aria-controls="lx-panel" aria-expanded="false" aria-label="باز کردن منو">' + ICON.menu + '</button>' +
+      '</div></div></div>' +
+      '<div class="lx-panel" id="lx-panel" data-open="false"><div class="lx-panel__scrim" data-panel-close></div>' +
+      '<div class="lx-panel__sheet" role="dialog" aria-modal="true" aria-label="منوی مهریار">' +
+      '<div class="lx-panel__head">' + homeBrand + '<button class="lx-icon-btn" type="button" data-panel-close aria-label="بستن منو">' + ICON.close + '</button></div>' +
+      '<nav class="lx-home-mobile-links" aria-label="ناوبری موبایل">' + nav + '<a href="' + accountHref + '">پنل کاربری · پیش‌نمایش</a></nav>' +
+      '<div class="lx-panel__foot"><a class="btn" href="#ai-assistant" data-home-assistant-open>باز کردن دستیار هوشمند</a><a class="home-panel__phone" href="tel:+989120382886">تماس با پذیرش · ۰۹۱۲۰۳۸۲۸۸۶</a></div>' +
+      '</div></div>';
+    return top;
+  }
 
   function buildChrome() {
-    var signedIn = false;
-    try { signedIn = !!JSON.parse(localStorage.getItem('mehryar-profile') || '{}').authenticated; } catch (e) { /* ignore */ }
-    var accountHref = signedIn ? 'dashboard.html' : 'register.html';
-    var accountLabel = signedIn ? 'پنل کاربری' : 'ثبت‌نام و ورود';
+    if (current === 'home') return buildHomeChrome();
+    var accountHref = 'dashboard.html';
+    var accountLabel = 'پنل کاربری · پیش‌نمایش';
     var top = document.createElement('div');
     top.className = 'lx-chrome';
     top.innerHTML =
@@ -268,15 +221,14 @@
       '<nav class="lx-nav__links" aria-label="ناوبری اصلی">' + navLinks() + '</nav>' +
       '<div class="lx-nav__actions">' +
       '<button class="lx-icon-btn lx-burger" type="button" data-panel-open aria-label="باز کردن منو" aria-expanded="false">' + ICON.menu + '</button>' +
-      '<button class="lx-icon-btn" type="button" data-cart-open aria-label="سبد خرید">' + ICON.bag + '<span class="lx-cart-count" data-cart-count hidden>۰</span></button>' +
-      '<a class="btn btn--sm lx-nav__cta" href="clinics.html#appointment">هماهنگی نوبت</a>' +
+      '<a class="btn btn--sm lx-nav__cta" href="tel:+989120382886">تماس با پذیرش</a>' +
       '</div></div></div>' +
       '<div class="lx-progress" id="lx-progress" aria-hidden="true"></div>' +
       '<div class="lx-panel" id="lx-panel" data-open="false"><div class="lx-panel__scrim" data-panel-close></div>' +
       '<div class="lx-panel__sheet" role="dialog" aria-modal="true" aria-label="منوی سایت">' +
       '<div class="lx-panel__head">' + BRAND + '<button class="lx-icon-btn" type="button" data-panel-close aria-label="بستن منو">' + ICON.close + '</button></div>' +
       '<nav>' + navLinks(true) + '<a href="' + accountHref + '">' + accountLabel + '</a></nav>' +
-      '<div class="lx-panel__foot"><a class="btn btn--gold" href="clinics.html#appointment">هماهنگی نوبت مطب</a><a class="btn btn--ghost" href="shop.html">ورود به فروشگاه</a></div>' +
+      '<div class="lx-panel__foot"><a class="btn btn--gold" href="clinics.html#appointment">دیدن پیش‌نمایش تقویم پذیرش</a><a class="btn btn--ghost" href="shop.html">مشاهدهٔ وضعیت بازار سلامت</a></div>' +
       '</div></div>' +
       '<div class="lx-drawer" id="lx-drawer" data-open="false"><div class="lx-drawer__scrim" data-cart-close></div>' +
       '<aside class="lx-drawer__sheet" role="dialog" aria-modal="true" aria-label="سبد خرید">' +
@@ -288,21 +240,35 @@
   }
 
   function buildFooter() {
+    if (current === 'home') {
+      var homeFooter = document.createElement('footer');
+      homeFooter.className = 'lx-footer home-footer';
+      homeFooter.setAttribute('role', 'contentinfo');
+      homeFooter.innerHTML =
+        '<div class="shell"><div class="home-footer__grid">' +
+        '<section class="home-footer__identity"><a class="home-footer__brand" href="index.html"><strong>مهریار</strong><small>پلتفرم هوشمند سلامت</small></a>' +
+        '<p class="home-footer__intro">مهریار، پلتفرمی برای دسترسی به دانش سلامت، راهنمای مسیر، آموزش و اطلاعات خدمات و بازار سلامت است. محتوای سایت جایگزین تشخیص یا درمان پزشکی نیست.</p></section>' +
+        '<nav aria-label="پیوندهای اصلی"><h2>مسیرهای مهریار</h2><ul class="home-footer__links">' +
+        '<li><a href="index.html#ecosystem">اکوسیستم مهریار</a></li><li><a href="index.html#knowledge">دانش سلامت</a></li><li><a href="chat.html">راهنمای مسیر</a></li><li><a href="index.html#academy">آکادمی</a></li><li><a href="index.html#marketplace">بازار سلامت</a></li><li><a href="clinics.html#appointment">پذیرش مطب</a></li></ul></nav>' +
+        '<section class="home-footer__contact"><h2>درباره و تماس</h2><a href="about.html">دربارهٔ مهریار</a><a href="contact.html">تماس با ما</a><a href="privacy.html">حریم خصوصی</a><a class="home-footer__phone" href="tel:+989120382886">۰۹۱۲۰۳۸۲۸۸۶</a><p>برای هماهنگی زمان مراجعه، با پذیرش تماس بگیرید.</p></section>' +
+        '</div><div class="home-footer__bottom"><span>© مهریار. حقوق محتوای منتشرشده محفوظ است.</span><span>راهنمایی، نه تشخیص یا تجویز · در شرایط اورژانسی با ۱۱۵ تماس بگیرید.</span></div></div>';
+      return homeFooter;
+    }
+
     var f = document.createElement('div');
     f.className = 'lx-footer';
     f.setAttribute('role', 'contentinfo');
     f.innerHTML =
       '<div class="shell"><div class="lx-footer__top">' +
       '<section class="lx-footer__brand">' + BRAND +
-      '<p>خانهٔ طب ایرانی؛ پیوند دانش اصیل، آموزش مسئولانه، محصولات منتخب و دسترسی روشن به پزشک.</p>' +
-      '<div class="lx-footer__badges"><span>نماد اعتماد<br>الکترونیکی</span><span>پرداخت امن<br>شاپرک</span></div></section>' +
+      '<p>معرفی مطب، برنامهٔ پذیرش و مسیرهای آگاهی سلامت مهریار؛ اطلاعات بازار و آموزش پس از تأیید نهایی منتشر می‌شوند.</p></section>' +
       '<section><h3>مهریار</h3><ul>' +
-      '<li><a href="shop.html">فروشگاه</a></li><li><a href="courses.html">آکادمی</a></li><li><a href="clinics.html">کلینیک‌ها و نوبت</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="register.html">ثبت‌نام و ورود</a></li><li><a href="about.html">دربارهٔ ما</a></li><li><a href="contact.html">تماس با ما</a></li><li><a href="privacy.html">حریم خصوصی</a></li></ul></section>' +
+      '<li><a href="shop.html">بازار سلامت</a></li><li><a href="courses.html">آکادمی</a></li><li><a href="clinics.html">معرفی مطب و برنامهٔ پذیرش</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="dashboard.html">پنل کاربری · پیش‌نمایش</a></li><li><a href="about.html">دربارهٔ ما</a></li><li><a href="contact.html">تماس با ما</a></li><li><a href="privacy.html">حریم خصوصی</a></li></ul></section>' +
       '<section><h3>مطب</h3><ul>' +
       '<li><span><b>مطب حکیم اکبر کتابی</b><br>طب سنتی · مشاوره سلامت · اصلاح سبک زندگی</span></li></ul></section>' +
       '<section class="lx-footer__contact"><h3>ارتباط با ما</h3>' +
       '<a class="lx-phone" href="tel:+989120382886">۰۹۱۲۰۳۸۲۸۸۶</a>' +
-      '<a href="mailto:support@mehryar.ir">support@mehryar.ir</a><a href="clinics.html">پذیرش و نوبت‌دهی</a>' +
+      '<a href="mailto:support@mehryar.ir">support@mehryar.ir</a><a href="clinics.html#appointment">برنامهٔ پذیرش و پیش‌نمایش تقویم</a>' +
       '<p style="font-size:12px;margin-top:6px">برای هماهنگی نوبت با پذیرش تماس بگیرید.</p></section>' +
       '</div><div class="lx-footer__bottom"><span>© ۱۴۰۵ مهریار. تمامی حقوق محفوظ است.</span>' +
       '<span>راهنمایی، نه تشخیص یا تجویز <b>·</b> در شرایط حاد با ۱۱۵ تماس بگیرید</span></div></div>';
@@ -324,7 +290,7 @@
     if (!body || !foot) return;
     var lines = Cart.lines();
     if (!lines.length) {
-      body.innerHTML = '<div class="lx-empty">' + ICON.bag + '<p>سبد خرید شما خالی است.</p><a class="btn btn--sm" href="shop.html">ورود به فروشگاه</a></div>';
+      body.innerHTML = '<div class="lx-empty">' + ICON.bag + '<p>سبد خرید شما خالی است.</p><a class="btn btn--sm" href="shop.html">مشاهدهٔ وضعیت بازار سلامت</a></div>';
       foot.hidden = true; return;
     }
     foot.hidden = false;
@@ -401,35 +367,7 @@
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 4) * 70 + 'ms';
-      io.observe(el);
-    });
-    tilt();
-  }
-
-  function tilt() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(hover: none)').matches) return;
-    document.querySelectorAll('.pcard, .mini, .cat').forEach(function (el) {
-      if (el.dataset.tilt) return;
-      el.dataset.tilt = '1';
-      el.classList.add('tilt');
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--tilt-y', (px * 11).toFixed(2) + 'deg');
-        el.style.setProperty('--tilt-x', (-py * 9).toFixed(2) + 'deg');
-        el.style.setProperty('--mx', ((px + 0.5) * 100).toFixed(1) + '%');
-        el.style.setProperty('--my', ((py + 0.5) * 100).toFixed(1) + '%');
-      });
-      el.addEventListener('pointerleave', function () {
-        el.style.setProperty('--tilt-y', '0deg');
-        el.style.setProperty('--tilt-x', '0deg');
-      });
-    });
+    els.forEach(function (el) { io.observe(el); });
   }
 
   function scrollUi() {
@@ -453,7 +391,7 @@
 
   function init() {
     document.documentElement.classList.add('js');
-    if (!document.querySelector('link[href*="Cormorant"]')) {
+    if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
       var font = document.createElement('link');
       font.rel = 'stylesheet';
       font.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap';
@@ -467,7 +405,6 @@
     }
     bind();
     reveal();
-    tilt();
     scrollUi();
   }
 

@@ -3,85 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b211a" />
-  <meta name="description" content="فروشگاه مهریار؛ دمنوش، عرقیات، روغن‌های گیاهی، عسل و زعفران منتخب و بسته‌های هدیه." />
+  <meta name="theme-color" content="#0d2a21" />
+  <meta name="description" content="وضعیت بازار سلامت مهریار؛ کالا، قیمت و شرایط سفارش پس از تأیید رسمی منتشر می‌شوند." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="مهریار" />
   <meta property="og:locale" content="fa_IR" />
-  <meta property="og:title" content="فروشگاه مهریار" />
-  <meta property="og:description" content="محصولات منتخب طب ایرانی؛ با گزینش دقیق و بسته‌بندی شایستهٔ هدیه." />
-  <title>فروشگاه | مهریار</title>
+  <meta property="og:title" content="بازار سلامت مهریار" />
+  <meta property="og:description" content="اطلاعات محصولات و سفارش اینترنتی تا زمان تأیید نهایی منتشر نمی‌شوند." />
+  <title>بازار سلامت | مهریار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="luxe.css" />
   <link rel="stylesheet" href="shop.css" />
 </head>
 <body data-lx="page">
   <header></header>
-  <main id="main">
-    <section class="shop-hero">
+  <main id="main" class="market-page">
+    <section class="market-hero" aria-labelledby="market-title">
+      <div class="shell market-hero__grid">
+        <div class="market-hero__copy">
+          <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><b>بازار سلامت</b></nav>
+          <p class="market-eyebrow">بازار سلامت مهریار</p>
+          <h1 id="market-title">پیش از انتخاب، اطلاعات روشن</h1>
+          <p class="market-hero__lead">بازار در حال حاضر کاتالوگ عمومی ندارد. نام، مشخصات، قیمت و وضعیت موجودی هیچ کالایی تا زمان بررسی و تأیید نهایی منتشر نمی‌شود.</p>
+          <a class="market-hero__link" href="#market-details">دیدن وضعیت فعلی <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="market-status-card" aria-label="وضعیت فعلی بازار سلامت">
+          <div class="market-status-card__top"><span>MEHRYAR · MARKET</span><span class="market-status-card__index">۰۱</span></div>
+          <div class="market-status-card__art" aria-hidden="true">
+            <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="70" cy="70" r="54" stroke="currentColor" stroke-opacity=".22" />
+              <circle cx="70" cy="70" r="39" stroke="currentColor" stroke-opacity=".38" />
+              <path d="M48 82V57.5L70 43l22 14.5V82H48Z" stroke="currentColor" stroke-width="1.5" />
+              <path d="M62 82V67h16v15M42 91h56M53 57h34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="95" cy="45" r="11" fill="#b08837" />
+              <path d="m91 45 3 3 6-7" stroke="#fffdfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="market-status-card__body">
+            <span class="market-status-card__label"><i aria-hidden="true"></i> وضعیت انتشار</span>
+            <h2>در حال بررسی</h2>
+            <p>فروش و ثبت سفارش اینترنتی هنوز فعال نیست.</p>
+          </div>
+          <div class="market-status-card__foot"><span>گام بعدی</span><strong>تأیید اطلاعات کالا</strong></div>
+        </aside>
+      </div>
+      <div class="market-hero__ornament" aria-hidden="true"></div>
+    </section>
+
+    <section class="market-details" id="market-details" aria-labelledby="market-details-title">
       <div class="shell">
-        <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><b>فروشگاه</b></nav>
-        <span class="eyebrow eyebrow--light">The Mehryar Boutique</span>
-        <h1>فروشگاه مهریار</h1>
-        <p>محصولات منتخب طب ایرانی؛ با گزینش دقیق و بسته‌بندی شایستهٔ هدیه.</p>
-      </div>
-    </section>
+        <div class="market-section-heading">
+          <div>
+            <p class="eyebrow">وضعیت بازار</p>
+            <h2 id="market-details-title">هنوز کالایی برای سفارش فهرست نشده است</h2>
+          </div>
+          <p>به‌جای تصویر یا قیمت نمونه، وضعیت واقعی را می‌بینید. پس از تأیید مجموعه، اطلاعات هر کالا در همین صفحه به‌روزرسانی می‌شود.</p>
+        </div>
 
-    <section class="shell shop-tools" aria-label="ابزار فروشگاه">
-      <div class="chips" id="shop-chips" role="tablist" aria-label="دسته‌بندی"></div>
-      <div class="shop-tools__right">
-        <label class="search" for="shop-search"><span class="sr-only">جست‌وجو</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-          <input id="shop-search" type="search" placeholder="جست‌وجوی محصول" autocomplete="off" />
-        </label>
-        <label class="sort" for="shop-sort"><span class="sr-only">مرتب‌سازی</span>
-          <select id="shop-sort"><option value="featured">منتخب مهریار</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select>
-        </label>
-      </div>
-    </section>
+        <div class="market-detail-grid">
+          <article class="market-empty-card">
+            <div class="market-empty-card__symbol" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 12h32l-3 27H11L8 12Z" />
+                <path d="M17 12V9a7 7 0 0 1 14 0v3M17 22h14M20 29h8" />
+              </svg>
+            </div>
+            <div class="market-empty-card__copy">
+              <span class="market-state"><i aria-hidden="true"></i> فهرست عمومی خالی است</span>
+              <h3>هیچ محصول یا قیمتی نمایش داده نمی‌شود.</h3>
+              <p>مشخصات، موجودی، شرایط پرداخت و ارسال باید پیش از معرفی و سفارش بررسی شوند. تا آن زمان، این بخش فقط وضعیت بازار را اطلاع می‌دهد.</p>
+            </div>
+            <span class="market-empty-card__number" aria-hidden="true">۰</span>
+          </article>
 
-    <section class="shell shop-body">
-      <p class="shop-count" id="shop-count" aria-live="polite"></p>
-      <div class="pgrid" id="shop-grid"></div>
-      <div class="shop-empty" id="shop-empty" hidden>
-        <p>محصولی با این جست‌وجو پیدا نشد.</p>
-        <button class="btn btn--ghost btn--sm" type="button" id="shop-reset">پاک کردن فیلترها</button>
-      </div>
-    </section>
-
-    <section class="shell shop-promises">
-      <div><b>ارسال رایگان</b><span>برای خرید بالای ۱٬۵۰۰٬۰۰۰ تومان</span></div>
-      <div><b>بسته‌بندی هدیه</b><span>با کارت دست‌نویس، رایگان</span></div>
-      <div><b>پرداخت امن</b><span>درگاه معتبر بانکی</span></div>
-    </section>
-
-    <section class="shell"><p class="lx-note"><strong>توجه</strong><span>محصولات این فروشگاه مکمل سبک زندگی‌اند و جایگزین درمان پزشکی نیستند. در صورت بیماری، بارداری یا مصرف دارو پیش از مصرف با پزشک مشورت کنید.</span></p></section>
-  </main>
-
-  <div class="qv" id="qv" data-open="false" hidden>
-    <div class="qv__scrim" data-qv-close></div>
-    <div class="qv__sheet" role="dialog" aria-modal="true" aria-labelledby="qv-title">
-      <button class="lx-icon-btn qv__close" type="button" data-qv-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="qv__art" id="qv-art"></div>
-      <div class="qv__info">
-        <span class="pcard__en" id="qv-en"></span>
-        <h2 id="qv-title"></h2>
-        <p class="qv__size" id="qv-size"></p>
-        <div class="qv__price" id="qv-price"></div>
-        <p id="qv-desc"></p>
-        <dl><dt>روش مصرف</dt><dd id="qv-use"></dd></dl>
-        <div class="qv__buy">
-          <div class="qty"><button type="button" id="qv-inc" aria-label="افزایش">+</button><output id="qv-qty">۱</output><button type="button" id="qv-dec" aria-label="کاهش">−</button></div>
-          <button class="btn btn--gold" type="button" id="qv-add">افزودن به سبد</button>
+          <aside class="market-checklist" aria-labelledby="market-checklist-title">
+            <p class="market-checklist__eyebrow">پیش از فعال‌شدن سفارش</p>
+            <h3 id="market-checklist-title">اطلاعات هر کالا باید کامل باشد</h3>
+            <ol>
+              <li><span>۰۱</span><div><strong>مشخصات</strong><small>نام و جزئیات تأییدشدهٔ محصول</small></div></li>
+              <li><span>۰۲</span><div><strong>قیمت و موجودی</strong><small>اطلاعات جاری و قابل اتکا</small></div></li>
+              <li><span>۰۳</span><div><strong>شرایط سفارش</strong><small>روش پرداخت و ارسال، پیش از خرید</small></div></li>
+            </ol>
+            <p class="market-checklist__note">این اطلاعات هنوز برای انتشار نهایی آماده نیستند.</p>
+          </aside>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
+    <section class="market-contact" aria-labelledby="market-contact-title">
+      <div class="shell market-contact__inner">
+        <div><p class="market-eyebrow">راه ارتباطی</p><h2 id="market-contact-title">برای هماهنگی مطب، با پذیرش تماس بگیرید</h2><p>تماس با پذیرش برای نوبت مطب است؛ سفارش محصولات از این صفحه انجام نمی‌شود.</p></div>
+        <div class="market-contact__actions">
+          <a class="btn btn--gold" href="tel:+989120382886">تماس با پذیرش <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
+          <a class="market-contact__secondary" href="clinics.html#appointment">دیدن پیش‌نمایش تقویم پذیرش <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
   <footer></footer>
-  <script src="luxe.js"></script>
-  <script src="shop.js"></script>
+  <script src="luxe.js?v=20260604-4" defer></script>
 </body>
 </html>

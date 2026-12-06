@@ -1,1 +1,48 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="theme-color" content="#1b4332" /><title>تأیید نوبت | مهریار</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="checkout.css" /><link rel="stylesheet" href="luxe.css" /><link rel="stylesheet" href="pages.css" /><script src="luxe.js" defer></script></head><body data-lx="page"><header><a href="index.html">⌁ <strong>مهریار</strong></a><span>تأیید درخواست نوبت</span><a href="dashboard.html">ورود / پروفایل</a><a href="clinics.html">بازگشت به کلینیک‌ها</a></header><main><section class="heading"><p>مهریار / رزرو نوبت</p><h1>درخواست نوبت را تأیید کنید.</h1><span>اطلاعات زیر در همین مرورگر نمایش داده می‌شود؛ پرداخت واقعی در این نسخه انجام نمی‌شود.</span></section><div class="checkout-grid"><section class="form-card"><h2>اطلاعات مراجعه‌کننده</h2><form id="checkout-form"><label>نام و نام خانوادگی<input id="patient-name" name="fullName" required placeholder="نام کامل" /></label><label>شماره همراه<input id="patient-mobile" name="mobile" required type="tel" inputmode="tel" pattern="09[0-9]{9}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" /></label><label>کد ملی<input id="patient-national-id" name="nationalId" required inputmode="numeric" pattern="[0-9]{10}" placeholder="۱۰ رقم کد ملی" /></label><label>تاریخ تولد<input id="patient-birth-date" name="birthDate" required type="text" placeholder="مثلاً ۱۳۷۰/۰۴/۲۱" /></label><label>توضیح کوتاه <textarea name="note" placeholder="در صورت تمایل، توضیح کوتاهی برای پذیرش بنویسید."></textarea></label><h2>انتخاب درگاه</h2><div class="gateways"><button type="button" class="gateway active" data-gateway="پرداخت امن شاپرک">پرداخت امن شاپرک <b>✓</b></button><button type="button" class="gateway" data-gateway="درگاه ملت">درگاه ملت</button><button type="button" class="gateway" data-gateway="درگاه سامان">درگاه سامان</button></div><button class="pay-button" type="submit">ثبت درخواست و ادامه <b>←</b></button><p class="form-note">با ثبت درخواست، نوبت شما به‌صورت آزمایشی در این مرورگر نگه‌داری می‌شود.</p></form></section><aside class="invoice"><p>پیش‌فاکتور نوبت</p><h2 id="clinic-name">کلینیک انتخاب نشده</h2><div><span>زمان مراجعه</span><strong id="booking-time">—</strong></div><div><span>هزینه ویزیت</span><strong>۵۸۰٬۰۰۰ تومان</strong></div><div><span>هزینه خدمات</span><strong>۰ تومان</strong></div><div class="total"><span>مبلغ قابل پرداخت</span><strong>۵۸۰٬۰۰۰ تومان</strong></div><small>● اتصال امن پرداخت در نسخهٔ نهایی فعال می‌شود.</small></aside></div><section class="medical-note"><strong>توجه پزشکی:</strong> نوبت‌دهی آنلاین جایگزین خدمات اورژانس نیست. در وضعیت‌های حاد با ۱۱۵ تماس بگیرید.</section></main><div class="success" id="success" hidden><div><span>✓</span><h2>درخواست نوبت ثبت شد</h2><p id="success-summary"></p><a href="index.html">بازگشت به خانه</a></div></div><script src="checkout.js" defer></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#16382c" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="ثبت آنلاین نوبت مهریار غیرفعال است؛ این صفحه هیچ اطلاعاتی برای رزرو دریافت نمی‌کند." />
+  <title>ثبت آنلاین نوبت غیرفعال | مهریار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="luxe.css" />
+  <link rel="stylesheet" href="static.css" />
+</head>
+<body class="booking-state-page" data-lx="page">
+  <a class="sr-only" href="#main">رفتن به محتوای اصلی</a>
+  <header></header>
+  <main id="main">
+    <section class="journey-hero booking-state-hero">
+      <div class="shell journey-hero__grid">
+        <div class="journey-hero__copy">
+          <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><a href="clinics.html">مطب</a><span>/</span><b>هماهنگی نوبت</b></nav>
+          <p class="eyebrow eyebrow--light">پذیرش مطب · بدون رزرو آنلاین</p>
+          <h1>برای هماهنگی، مستقیماً با پذیرش تماس بگیرید</h1>
+          <p class="journey-lead">ثبت اینترنتی نوبت در حال حاضر غیرفعال است. این صفحه درخواست، نام، شمارهٔ تماس، روز یا ساعت دریافت نمی‌کند.</p>
+          <div class="journey-actions"><a class="btn btn--gold" href="tel:+989120382886">تماس با پذیرش · <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a><a class="btn btn--light" href="clinics.html#appointment">دیدن پیش‌نمایش تقویم</a></div>
+        </div>
+        <aside class="booking-status-card" aria-label="وضعیت هماهنگی مراجعه">
+          <span class="booking-status-card__label"><i aria-hidden="true"></i> وضعیت فعلی</span>
+          <strong>هماهنگی تلفنی</strong>
+          <p>برنامهٔ اعلام‌شدهٔ پذیرش</p>
+          <div><span>روزها</span><b>یکشنبه تا پنجشنبه</b></div>
+          <div><span>ساعت</span><b dir="ltr">۱۲:۰۰ تا ۱۹:۰۰</b></div>
+          <small>ظرفیت و تعطیلات را هنگام تماس بررسی کنید.</small>
+        </aside>
+      </div>
+    </section>
+    <section class="shell journey-boundary" aria-label="توضیح دربارهٔ تقویم">
+      <span class="journey-boundary__mark" aria-hidden="true">i</span>
+      <div><strong>تقویم سایت فقط نمونهٔ طراحی است.</strong><p>انتخاب روز یا ساعت در آن هیچ نوبت یا درخواستی ثبت نمی‌کند.</p></div>
+      <a class="link-arrow" href="privacy.html#booking">حریم خصوصی و نوبت <span aria-hidden="true">←</span></a>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="luxe.js?v=20260604-4" defer></script>
+</body>
+</html>

@@ -29,7 +29,15 @@ body .history-panel, body .recommendation-panel, body .panel, body .metrics arti
 }
 body .course-card, body .clinic-card { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s var(--ease), opacity 0.9s var(--ease); }
 body .course-card:hover, body .clinic-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--hairline-gold); }
-body .course-card > img { background: var(--cream); }
+body .course-card > img {
+  width: 100%; height: clamp(110px, 20vw, 168px); aspect-ratio: 16 / 5;
+  object-fit: cover; object-position: center; background: var(--cream);
+}
+body .course-hero > img {
+  width: 100%; height: clamp(110px, 20vw, 168px); min-height: 0;
+  aspect-ratio: 16 / 5; object-fit: cover; object-position: center;
+}
+
 
 /* small eyebrow lines in cards */
 body .course-card p, body .panel-heading p, body .profile-panel > p, body .appointment-panel p,
