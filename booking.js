@@ -150,13 +150,18 @@
     for (var minutes = 12 * 60; minutes < 19 * 60; minutes += 15) {
       var hour = Math.floor(minutes / 60);
       var minute = minutes % 60;
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'appointment-time-slot';
-      button.disabled = true;
-      button.textContent = persianDigits(String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0'));
-      button.setAttribute('aria-label', button.textContent + '، نمونهٔ طراحی، رزرو غیرفعال');
-      fragment.append(button);
+      var slot = document.createElement('div');
+      var time = document.createElement('span');
+      var previewLabel = document.createElement('span');
+      slot.className = 'appointment-time-slot';
+      slot.setAttribute('role', 'listitem');
+      time.className = 'appointment-time-slot__time';
+      time.dir = 'ltr';
+      time.textContent = persianDigits(String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0'));
+      previewLabel.className = 'appointment-time-slot__preview';
+      previewLabel.textContent = 'پیش‌نمایش · غیرقابل رزرو';
+      slot.append(time, previewLabel);
+      fragment.append(slot);
     }
     timeOptions.replaceChildren(fragment);
   }
