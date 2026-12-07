@@ -17,7 +17,8 @@ const ROOT_STATIC_FILES = new Set([
   'content-data.js', 'course.html', 'dashboard.css', 'dashboard.html', 'demo-products.js', 'detail.js',
   'home.css', 'home.js', 'index.html', 'lesson.css', 'lesson.html', 'luxe.css', 'luxe.js',
   'pages.css', 'privacy.html', 'register.css', 'register.html', 'robots.txt',
-  'secretary.html', 'sections.css', 'shop.css', 'shop.js', 'sitemap.xml', 'static.css'
+  'secretary.html', 'sections.css', 'shop.css', 'shop.js', 'sitemap.xml', 'static.css',
+  'store-checkout.css', 'store-checkout.js'
 ]);
 const SECTION_PAGES = new Set(['about', 'academy', 'announcements', 'appointments', 'knowledge', 'shop']);
 const DETAIL_SECTIONS = new Set(['academy', 'announcements', 'knowledge', 'shop']);

@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../luxe.css" />
   <link rel="stylesheet" href="../shop.css?v=demo-catalog-1" />
+  <link rel="stylesheet" href="../store-checkout.css?v=checkout-demo-1" />
 </head>
 <body data-lx="page" data-section="shop" data-root="../">
   <header></header>
@@ -27,7 +28,10 @@
           <p class="market-eyebrow">پیش‌نمایش رابط · بازار سلامت</p>
           <h1 id="market-title">بازاری در حال آماده‌سازی</h1>
           <p class="market-hero__lead">سه نمونهٔ نمایشی برای بررسی چیدمان محصول و صفحهٔ جزئیات. این‌ها فهرست کالاهای واقعی مهریار نیستند.</p>
-          <a class="market-hero__link" href="#market-products">دیدن نمونه‌های رابط <span aria-hidden="true">↓</span></a>
+          <div class="market-hero__actions">
+            <a class="market-hero__link" href="#market-products">دیدن نمونه‌های رابط <span aria-hidden="true">↓</span></a>
+            <a class="market-cart-link" href="../cart.html">سبد آزمایشی <b data-demo-cart-count hidden>۰</b></a>
+          </div>
         </div>
         <aside class="market-status-card" aria-label="وضعیت بازار سلامت">
           <div class="market-status-card__top"><span>MEHRYAR · MARKET</span><span class="market-status-card__index">۰۱</span></div>
@@ -83,5 +87,6 @@
   <script src="../luxe.js?v=mobile-dock-1" defer></script>
   <script src="../demo-products.js?v=demo-catalog-1" defer></script>
   <script src="../shop.js?v=demo-catalog-1" defer></script>
+  <script src="../store-checkout.js?v=checkout-demo-1" defer></script>
 </body>
 </html>

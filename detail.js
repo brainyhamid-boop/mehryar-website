@@ -89,6 +89,13 @@
 
     var disclosure = document.querySelector('[data-entry-demo]');
     if (disclosure) disclosure.hidden = false;
+    var cartActions = document.querySelector('[data-entry-cart-actions]');
+    var cartAdd = cartActions && cartActions.querySelector('[data-demo-cart-add]');
+    if (cartActions && cartAdd) {
+      cartAdd.setAttribute('data-demo-cart-add', demoProduct.slug);
+      cartAdd.setAttribute('aria-label', 'افزودن نمونهٔ نمایشی ' + demoProduct.name + ' به سبد آزمایشی');
+      cartActions.hidden = false;
+    }
     var body = document.querySelector('[data-entry-body]');
     if (body) {
       body.replaceChildren();

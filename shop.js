@@ -58,7 +58,17 @@
     details.href = detailBase + product.slug + '/';
     details.textContent = 'جزئیات نمونهٔ رابط';
     details.setAttribute('aria-label', 'جزئیات نمونهٔ رابط ' + product.name);
-    body.append(category, title, summary, status, details);
+    var actions = document.createElement('div');
+    actions.className = 'market-product__actions';
+    actions.append(details);
+    var add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'market-product__add';
+    add.setAttribute('data-demo-cart-add', product.slug);
+    add.textContent = 'افزودن نمونه به سبد';
+    add.setAttribute('aria-label', 'افزودن نمونهٔ نمایشی ' + product.name + ' به سبد آزمایشی');
+    actions.append(add);
+    body.append(category, title, summary, status, actions);
     article.append(visual, body);
     item.append(article);
     return item;

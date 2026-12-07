@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../luxe.css" />
   <link rel="stylesheet" href="../../static.css" />
   <link rel="stylesheet" href="../../sections.css?v=routes-1" />
+  <link rel="stylesheet" href="../../store-checkout.css?v=checkout-demo-1" />
 </head>
 <body data-lx="page" data-section="detail" data-root="../../">
   <a class="sr-only" href="#main">رفتن به محتوای اصلی</a>
@@ -40,7 +41,13 @@
       <aside class="mh-entry__demo-disclosure" data-entry-demo hidden role="note"><strong>نمونهٔ طراحی؛ نه کالای قابل سفارش</strong><p>این محتوا فقط برای نمایش رابط است. قیمت، مشخصات، منشأ، ترکیبات و موجودی واقعی تأیید نشده‌اند؛ پرداخت و ثبت سفارش فعال نیست.</p></aside>
       <p class="mh-entry__summary" data-entry-summary></p>
       <div class="mh-entry__body" data-entry-body></div>
-      <div class="mh-entry__actions"><a class="btn btn--ghost" href="../">بازگشت به بخش</a></div>
+      <div class="mh-entry__actions">
+        <a class="btn btn--ghost" href="../">بازگشت به بخش</a>
+        <div class="mh-entry__demo-actions" data-entry-cart-actions hidden>
+          <button class="btn btn--gold" type="button" data-demo-cart-add>افزودن نمونه به سبد آزمایشی</button>
+          <a class="btn btn--ghost" href="../../cart.html">دیدن سبد آزمایشی <b data-demo-cart-count hidden>۰</b></a>
+        </div>
+      </div>
     </article>
   </main>
   <footer></footer>
@@ -49,5 +56,6 @@
   <script src="../../announcements-data.js?v=routes-1" defer></script>
   <script src="../../content-data.js?v=routes-1" defer></script>
   <script src="../../detail.js?v=routes-1" defer></script>
+  <script src="../../store-checkout.js?v=checkout-demo-1" defer></script>
 </body>
 </html>
