@@ -5,48 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#16382c" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="سبد خرید مهریار در این نسخه غیرفعال است؛ کالا یا سفارش اینترنتی ثبت نمی‌شود." />
-  <title>سبد خرید غیرفعال | مهریار</title>
+  <meta name="description" content="پیش‌نمایش سبد نمونه، نشانی، پرداخت نمایشی و بازبینی؛ سفارش یا پرداخت واقعی انجام نمی‌شود." />
+  <title>سبد و مراحل خرید · پیش‌نمایش | مهریار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="luxe.css" />
   <link rel="stylesheet" href="static.css" />
+  <link rel="stylesheet" href="store-checkout.css?v=checkout-demo-1" />
 </head>
-<body class="store-state-page" data-lx="page">
+<body class="store-checkout-page" data-lx="page" data-section="shop">
   <a class="sr-only" href="#main">رفتن به محتوای اصلی</a>
   <header></header>
   <main id="main">
-    <section class="journey-hero store-state-hero">
-      <div class="shell journey-hero__grid">
-        <div class="journey-hero__copy">
-          <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><a href="shop.html">بازار سلامت</a><span>/</span><b>سبد خرید</b></nav>
-          <p class="eyebrow eyebrow--light">بازار سلامت · وضعیت سفارش</p>
-          <h1>سبد خرید هنوز فعال نیست</h1>
-          <p class="journey-lead">در این نسخه کالای تأییدشده‌ای برای خرید نداریم. این صفحه هیچ سفارش، اطلاعات تماس یا دادهٔ پرداختی دریافت نمی‌کند.</p>
-        </div>
-        <aside class="store-empty-illustration" aria-label="سبد خرید خالی و غیرفعال">
-          <span class="store-empty-illustration__orbit store-empty-illustration__orbit--outer"></span>
-          <span class="store-empty-illustration__orbit store-empty-illustration__orbit--inner"></span>
-          <svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M13 20h46l-4 37H17l-4-37Z" stroke="currentColor" stroke-width="1.5"/><path d="M25 20v-5a11 11 0 0 1 22 0v5M27 34h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M30 46h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <strong>بدون کالا و سفارش</strong>
-          <small>فروش اینترنتی غیرفعال</small>
+    <section class="store-checkout-hero">
+      <div class="shell">
+        <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><a href="shop/">بازار سلامت</a><span>/</span><b>سبد آزمایشی</b></nav>
+        <p class="eyebrow">بازار سلامت · نمونهٔ رابط</p>
+        <h1>سبد و مراحل خرید</h1>
+        <p class="store-checkout-hero__lead">این مسیر برای بررسی طراحی سبد، نشانی، پرداخت و بازبینی ساخته شده است؛ فروشگاه هنوز آمادهٔ سفارش واقعی نیست.</p>
+        <aside class="checkout-prototype-banner" role="note">
+          <span class="checkout-prototype-banner__mark" aria-hidden="true">i</span>
+          <div><strong>پیش‌نمایش تعاملی؛ نه خرید واقعی</strong><p>کالاها، قیمت و شیوهٔ ارسال تأیید نشده‌اند. هیچ سفارش، تراکنش یا نشانی به سرور فرستاده یا ذخیره نمی‌شود؛ برای آزمودن فرم فقط دادهٔ ساختگی وارد کنید.</p></div>
         </aside>
+        <ol class="checkout-steps" aria-label="مراحل پیش‌نمایش خرید">
+          <li class="is-active" data-checkout-step="cart" aria-current="step"><span>۱</span>سبد نمونه</li>
+          <li data-checkout-step="address"><span>۲</span>نشانی</li>
+          <li data-checkout-step="payment"><span>۳</span>پرداخت</li>
+          <li data-checkout-step="review"><span>۴</span>بازبینی</li>
+        </ol>
       </div>
     </section>
-    <section class="journey-section">
-      <div class="shell">
-        <div class="journey-section__heading"><div><p class="eyebrow">پیش از فعال‌شدن خرید</p><h2>اطلاعات بازار باید کامل و تأییدشده باشد</h2></div><p>هیچ محصول، قیمت یا شرایط ساختگی برای پرکردن سبد نشان داده نمی‌شود.</p></div>
-        <div class="store-readiness">
-          <article><span>۱</span><div><strong>مشخصات کالا</strong><p>نام، جزئیات و اطلاعات معتبر</p></div></article>
-          <article><span>۲</span><div><strong>قیمت و موجودی</strong><p>اطلاعات جاری و قابل اتکا</p></div></article>
-          <article><span>۳</span><div><strong>پرداخت و ارسال</strong><p>روش‌ها و شرایط شفاف پیش از خرید</p></div></article>
+
+    <section class="shell checkout-layout" aria-label="مراحل سبد آزمایشی">
+      <div class="checkout-main-card">
+        <div id="checkout-content" data-checkout-content>
+          <p>برای نمایش مسیر تعاملی، جاوااسکریپت را فعال کنید یا به <a href="shop/">کاتالوگ نمایشی</a> برگردید.</p>
         </div>
-        <div class="journey-actions"><a class="btn" href="shop.html">دیدن وضعیت بازار سلامت</a><a class="btn btn--ghost" href="index.html">بازگشت به صفحهٔ اصلی</a></div>
+        <p class="checkout-status" data-checkout-status role="status" aria-live="polite"></p>
+        <noscript><p class="checkout-notice">این صفحه برای نمایش مراحل سبد آزمایشی به جاوااسکریپت نیاز دارد. هیچ سفارش یا پرداخت واقعی در دسترس نیست.</p></noscript>
       </div>
+      <aside class="checkout-summary-card" aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">خلاصهٔ پیش‌نمایش</h2>
+        <p class="checkout-summary-card__count">تعداد نمونه‌ها: <b data-checkout-count>۰</b></p>
+        <div class="checkout-summary__lines" data-checkout-summary-lines><p class="checkout-summary__empty">هنوز نمونه‌ای در سبد نیست.</p></div>
+        <div class="checkout-summary__totals">
+          <div><span>قیمت نمونه‌ها</span><strong data-checkout-subtotal>قیمت‌ها اعلام نشده‌اند</strong></div>
+          <div><span>ارسال</span><strong data-checkout-delivery>هنوز مشخص نشده</strong></div>
+          <div class="checkout-summary__total"><span>جمع نهایی</span><strong data-checkout-total>پس از تأیید قیمت</strong></div>
+          <div><span>روش پرداخت</span><strong data-checkout-payment-summary>هنوز انتخاب نشده</strong></div>
+        </div>
+        <p class="checkout-summary-card__note">این خلاصه قیمت، موجودی، سفارش یا پرداخت واقعی را نشان نمی‌دهد.</p>
+      </aside>
     </section>
   </main>
   <footer></footer>
   <script src="luxe.js?v=20260604-4" defer></script>
+  <script src="demo-products.js?v=demo-catalog-1" defer></script>
+  <script src="store-checkout.js?v=checkout-demo-1" defer></script>
 </body>
 </html>

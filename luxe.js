@@ -21,6 +21,19 @@
     });
   }
 
+  /* Shared chrome uses root-relative paths; pages in folders set data-root to reach the site root. */
+  function rebase(el) {
+    var base = document.body.getAttribute('data-root') || '';
+    if (!base) return el;
+    el.querySelectorAll('a[href], img[src]').forEach(function (node) {
+      var attr = node.hasAttribute('href') ? 'href' : 'src';
+      var value = node.getAttribute(attr);
+      if (/^(#|\/|https?:|tel:|mailto:)/.test(value)) return;
+      node.setAttribute(attr, base + value);
+    });
+    return el;
+  }
+
   /* ---------------- catalog ---------------- */
 
   /* The public marketplace is not active; do not expose demo listings or prices. */
@@ -93,11 +106,11 @@
   function card(p) {
     var price = '<strong>' + money(p.price) + '</strong>' + (p.old ? '<s>' + money(p.old) + '</s>' : '');
     return '<article class="pcard" data-reveal>' +
-      '<a class="pcard__art" href="shop.html#' + esc(p.id) + '" data-quick="' + esc(p.id) + '" aria-label="مشاهدهٔ ' + esc(p.name) + '">' + art(p) +
+      '<a class="pcard__art" href="shop/#' + esc(p.id) + '" data-quick="' + esc(p.id) + '" aria-label="مشاهدهٔ ' + esc(p.name) + '">' + art(p) +
       (p.badge ? '<span class="pcard__badge">' + esc(p.badge) + '</span>' : '') + '</a>' +
       '<div class="pcard__body">' +
       '<span class="pcard__en">' + esc(p.en) + '</span>' +
-      '<h3><a href="shop.html#' + esc(p.id) + '" data-quick="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
+      '<h3><a href="shop/#' + esc(p.id) + '" data-quick="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
       '<span class="pcard__size">' + esc(p.size) + '</span>' +
       '<div class="pcard__foot"><div class="pcard__price">' + price + '</div>' +
       '<button class="pcard__add" type="button" data-add="' + esc(p.id) + '" aria-label="افزودن ' + esc(p.name) + ' به سبد">' + ICON.plus + '</button></div>' +
@@ -147,18 +160,24 @@
 
   var NAV = [
     ['index.html', 'خانه', 'home'],
-    ['clinics.html', 'پذیرش', 'clinics'],
-    ['courses.html', 'آکادمی', 'courses'],
-    ['shop.html', 'بازار سلامت', 'shop'],
-    ['chat.html', 'راهنما', 'chat']
+    ['appointments/', 'پذیرش', 'appointments'],
+    ['announcements/', 'اطلاعیه‌ها', 'announcements'],
+    ['knowledge/', 'دانش سلامت', 'knowledge'],
+    ['academy/', 'آکادمی', 'academy'],
+    ['shop/', 'بازار سلامت', 'shop'],
+    ['about/', 'درباره', 'about']
   ];
   var SECTION = {
-    'index.html': 'home', '': 'home', 'shop.html': 'shop', 'cart.html': 'shop',
-    'courses.html': 'courses', 'course.html': 'courses', 'lesson.html': 'courses',
-    'clinics.html': 'clinics', 'checkout.html': 'clinics', 'chat.html': 'chat'
+    'index.html': 'home', '': 'home', 'cart.html': 'shop',
+    'course.html': 'academy', 'lesson.html': 'academy',
+    'checkout.html': 'appointments', 'chat.html': 'chat'
   };
   var page = (location.pathname.split('/').pop() || '');
-  var current = SECTION[page] || '';
+  var current = document.body.getAttribute('data-section') || SECTION[page] || '';
+  if (current === 'detail') {
+    var routeSection = location.pathname.split('/').filter(Boolean)[0] || '';
+    if (NAV.some(function (item) { return item[2] === routeSection; })) current = routeSection;
+  }
 
   function navLinks(extra) {
     return NAV.map(function (n) {
@@ -175,13 +194,13 @@
     var homeBrand = BRAND.replace('پذیرش · آکادمی · بازار سلامت', 'پلتفرم هوشمند سلامت');
     var links = [
       { href: 'index.html', label: 'خانه' },
-      { href: '#ecosystem', label: 'اکوسیستم', section: 'ecosystem' },
-      { href: '#knowledge', label: 'دانش سلامت', section: 'knowledge' },
+      { href: 'appointments/', label: 'پذیرش' },
+      { href: 'announcements/', label: 'اطلاعیه‌ها' },
+      { href: 'knowledge/', label: 'دانش سلامت' },
       { href: '#ai-assistant', label: 'دستیار هوشمند', assistant: true },
-      { href: '#academy', label: 'آکادمی', section: 'academy' },
-      { href: '#appointment', label: 'پذیرش', section: 'appointment' },
-      { href: '#marketplace', label: 'بازار سلامت', section: 'marketplace' },
-      { href: '#about', label: 'درباره', section: 'about' }
+      { href: 'academy/', label: 'آکادمی' },
+      { href: 'shop/', label: 'بازار سلامت' },
+      { href: 'about/', label: 'درباره' }
     ];
     var nav = links.map(function (item) {
       var section = item.section ? ' data-home-nav="' + item.section + '"' : '';
@@ -228,7 +247,7 @@
       '<div class="lx-panel__sheet" role="dialog" aria-modal="true" aria-label="منوی سایت">' +
       '<div class="lx-panel__head">' + BRAND + '<button class="lx-icon-btn" type="button" data-panel-close aria-label="بستن منو">' + ICON.close + '</button></div>' +
       '<nav>' + navLinks(true) + '<a href="' + accountHref + '">' + accountLabel + '</a></nav>' +
-      '<div class="lx-panel__foot"><a class="btn btn--gold" href="clinics.html#appointment">دیدن پیش‌نمایش تقویم پذیرش</a><a class="btn btn--ghost" href="shop.html">مشاهدهٔ وضعیت بازار سلامت</a></div>' +
+      '<div class="lx-panel__foot"><a class="btn btn--gold" href="appointments/#appointment">دیدن پیش‌نمایش تقویم پذیرش</a><a class="btn btn--ghost" href="shop/">مشاهدهٔ وضعیت بازار سلامت</a></div>' +
       '</div></div>' +
       '<div class="lx-drawer" id="lx-drawer" data-open="false"><div class="lx-drawer__scrim" data-cart-close></div>' +
       '<aside class="lx-drawer__sheet" role="dialog" aria-modal="true" aria-label="سبد خرید">' +
@@ -237,6 +256,25 @@
       '<div class="lx-drawer__foot" id="lx-drawer-foot"></div></aside></div>' +
       '<div class="lx-toast" id="lx-toast" role="status" aria-live="polite"><div class="lx-toast__body">' + ICON.check + '<span></span></div></div>';
     return top;
+  }
+
+  function buildMobileDock() {
+    var links = [
+      { href: 'index.html', label: 'خانه', section: 'home', path: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/>' },
+      { href: 'appointments/', label: 'پذیرش', section: 'appointments', path: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+      { href: 'knowledge/', label: 'دانش', section: 'knowledge', path: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13M8 7h8M8 11h7"/>' },
+      { href: 'academy/', label: 'آکادمی', section: 'academy', path: '<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11v4c3 2 7 2 10 0v-4M21 9v6"/>' },
+      { href: 'shop/', label: 'بازار', section: 'shop', path: '<path d="M4 8h16l-1 12H5L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>' }
+    ];
+    var dock = document.createElement('nav');
+    dock.className = 'lx-mobile-dock';
+    dock.setAttribute('aria-label', 'ناوبری سریع');
+    dock.innerHTML = links.map(function (item) {
+      return '<a class="lx-mobile-dock__link" href="' + item.href + '"' + (item.section === current ? ' aria-current="page"' : '') + '>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + item.path + '</svg>' +
+        '<span>' + item.label + '</span></a>';
+    }).join('');
+    return rebase(dock);
   }
 
   function buildFooter() {
@@ -249,8 +287,8 @@
         '<section class="home-footer__identity"><a class="home-footer__brand" href="index.html"><strong>مهریار</strong><small>پلتفرم هوشمند سلامت</small></a>' +
         '<p class="home-footer__intro">مهریار، پلتفرمی برای دسترسی به دانش سلامت، راهنمای مسیر، آموزش و اطلاعات خدمات و بازار سلامت است. محتوای سایت جایگزین تشخیص یا درمان پزشکی نیست.</p></section>' +
         '<nav aria-label="پیوندهای اصلی"><h2>مسیرهای مهریار</h2><ul class="home-footer__links">' +
-        '<li><a href="index.html#ecosystem">اکوسیستم مهریار</a></li><li><a href="index.html#knowledge">دانش سلامت</a></li><li><a href="chat.html">راهنمای مسیر</a></li><li><a href="index.html#academy">آکادمی</a></li><li><a href="index.html#marketplace">بازار سلامت</a></li><li><a href="clinics.html#appointment">پذیرش مطب</a></li></ul></nav>' +
-        '<section class="home-footer__contact"><h2>درباره و تماس</h2><a href="about.html">دربارهٔ مهریار</a><a href="contact.html">تماس با ما</a><a href="privacy.html">حریم خصوصی</a><a class="home-footer__phone" href="tel:+989120382886">۰۹۱۲۰۳۸۲۸۸۶</a><p>برای هماهنگی زمان مراجعه، با پذیرش تماس بگیرید.</p></section>' +
+        '<li><a href="appointments/">پذیرش مطب</a></li><li><a href="announcements/">اطلاعیه‌ها</a></li><li><a href="knowledge/">دانش سلامت</a></li><li><a href="academy/">آکادمی</a></li><li><a href="shop/">بازار سلامت</a></li><li><a href="chat.html">راهنمای مسیر</a></li></ul></nav>' +
+        '<section class="home-footer__contact"><h2>درباره و تماس</h2><a href="about/">دربارهٔ مهریار</a><a href="contact.html">تماس با ما</a><a href="privacy.html">حریم خصوصی</a><a class="home-footer__phone" href="tel:+989120382886">۰۹۱۲۰۳۸۲۸۸۶</a><p>برای هماهنگی زمان مراجعه، با پذیرش تماس بگیرید.</p></section>' +
         '</div><div class="home-footer__bottom"><span>© مهریار. حقوق محتوای منتشرشده محفوظ است.</span><span>راهنمایی، نه تشخیص یا تجویز · در شرایط اورژانسی با ۱۱۵ تماس بگیرید.</span></div></div>';
       return homeFooter;
     }
@@ -263,12 +301,12 @@
       '<section class="lx-footer__brand">' + BRAND +
       '<p>معرفی مطب، برنامهٔ پذیرش و مسیرهای آگاهی سلامت مهریار؛ اطلاعات بازار و آموزش پس از تأیید نهایی منتشر می‌شوند.</p></section>' +
       '<section><h3>مهریار</h3><ul>' +
-      '<li><a href="shop.html">بازار سلامت</a></li><li><a href="courses.html">آکادمی</a></li><li><a href="clinics.html">معرفی مطب و برنامهٔ پذیرش</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="dashboard.html">پنل کاربری · پیش‌نمایش</a></li><li><a href="about.html">دربارهٔ ما</a></li><li><a href="contact.html">تماس با ما</a></li><li><a href="privacy.html">حریم خصوصی</a></li></ul></section>' +
+      '<li><a href="announcements/">اطلاعیه‌ها</a></li><li><a href="knowledge/">دانش سلامت</a></li><li><a href="academy/">آکادمی</a></li><li><a href="shop/">بازار سلامت</a></li><li><a href="appointments/">معرفی مطب و برنامهٔ پذیرش</a></li><li><a href="chat.html">راهنمای مهریار</a></li><li><a href="dashboard.html">پنل کاربری · پیش‌نمایش</a></li><li><a href="about/">دربارهٔ ما</a></li><li><a href="contact.html">تماس با ما</a></li><li><a href="privacy.html">حریم خصوصی</a></li></ul></section>' +
       '<section><h3>مطب</h3><ul>' +
       '<li><span><b>مطب حکیم اکبر کتابی</b><br>طب سنتی · مشاوره سلامت · اصلاح سبک زندگی</span></li></ul></section>' +
       '<section class="lx-footer__contact"><h3>ارتباط با ما</h3>' +
       '<a class="lx-phone" href="tel:+989120382886">۰۹۱۲۰۳۸۲۸۸۶</a>' +
-      '<a href="mailto:support@mehryar.ir">support@mehryar.ir</a><a href="clinics.html#appointment">برنامهٔ پذیرش و پیش‌نمایش تقویم</a>' +
+      '<a href="mailto:support@mehryar.ir">support@mehryar.ir</a><a href="appointments/#appointment">برنامهٔ پذیرش و پیش‌نمایش تقویم</a>' +
       '<p style="font-size:12px;margin-top:6px">برای هماهنگی نوبت با پذیرش تماس بگیرید.</p></section>' +
       '</div><div class="lx-footer__bottom"><span>© ۱۴۰۵ مهریار. تمامی حقوق محفوظ است.</span>' +
       '<span>راهنمایی، نه تشخیص یا تجویز <b>·</b> در شرایط حاد با ۱۱۵ تماس بگیرید</span></div></div>';
@@ -290,7 +328,7 @@
     if (!body || !foot) return;
     var lines = Cart.lines();
     if (!lines.length) {
-      body.innerHTML = '<div class="lx-empty">' + ICON.bag + '<p>سبد خرید شما خالی است.</p><a class="btn btn--sm" href="shop.html">مشاهدهٔ وضعیت بازار سلامت</a></div>';
+      body.innerHTML = '<div class="lx-empty">' + ICON.bag + '<p>سبد خرید شما خالی است.</p><a class="btn btn--sm" href="shop/">مشاهدهٔ وضعیت بازار سلامت</a></div>'; rebase(body);
       foot.hidden = true; return;
     }
     foot.hidden = false;
@@ -307,15 +345,56 @@
       '<div class="lx-total"><span>جمع کالاها</span><strong>' + money(Cart.subtotal()) + '</strong></div>' +
       '<p class="lx-drawer__note">' + (ship === 0 ? 'ارسال این سفارش رایگان است.' : 'هزینهٔ ارسال در مرحلهٔ بعد محاسبه می‌شود.') + '</p>' +
       '<a class="btn btn--gold btn--block" href="cart.html">تکمیل خرید ' + ICON.arrow.replace('<svg', '<svg width="16" height="16"') + '</a>';
+    rebase(foot);
   }
 
   /* ---------------- ui plumbing ---------------- */
+
+  var scrollLockState = null;
+  function syncScrollLock() {
+    var shouldLock = !!document.querySelector('[data-open="true"], .home-search:not([hidden])');
+    if (shouldLock && !scrollLockState) {
+      var body = document.body;
+      scrollLockState = {
+        scrollY: window.scrollY,
+        fixedBody: !!(window.matchMedia && window.matchMedia('(max-width: 760px)').matches),
+        rootOverflow: document.documentElement.style.overflow,
+        bodyPosition: body.style.position,
+        bodyTop: body.style.top,
+        bodyLeft: body.style.left,
+        bodyRight: body.style.right,
+        bodyWidth: body.style.width,
+        bodyOverflow: body.style.overflow
+      };
+      document.documentElement.style.overflow = 'hidden';
+      if (scrollLockState.fixedBody) {
+        body.style.position = 'fixed';
+        body.style.top = '-' + scrollLockState.scrollY + 'px';
+        body.style.left = '0';
+        body.style.right = '0';
+        body.style.width = 'auto';
+        body.style.overflow = 'hidden';
+      }
+    } else if (!shouldLock && scrollLockState) {
+      var previous = scrollLockState;
+      scrollLockState = null;
+      document.documentElement.style.overflow = previous.rootOverflow;
+      var pageBody = document.body;
+      pageBody.style.position = previous.bodyPosition;
+      pageBody.style.top = previous.bodyTop;
+      pageBody.style.left = previous.bodyLeft;
+      pageBody.style.right = previous.bodyRight;
+      pageBody.style.width = previous.bodyWidth;
+      pageBody.style.overflow = previous.bodyOverflow;
+      if (previous.fixedBody) window.scrollTo(0, previous.scrollY);
+    }
+  }
 
   function setOpen(id, open) {
     var el = document.getElementById(id);
     if (!el) return;
     el.setAttribute('data-open', String(open));
-    document.documentElement.style.overflow = open ? 'hidden' : '';
+    syncScrollLock();
     var burger = document.querySelector('[data-panel-open]');
     if (id === 'lx-panel' && burger) burger.setAttribute('aria-expanded', String(open));
   }
@@ -399,8 +478,10 @@
     }
     if (document.body.getAttribute('data-lx') === 'page') {
       document.querySelectorAll('body > header, body > footer').forEach(function (el) { el.remove(); });
-      document.body.prepend(buildChrome());
-      document.body.append(buildFooter());
+      document.body.prepend(rebase(buildChrome()));
+      document.body.append(rebase(buildFooter()));
+      document.body.append(buildMobileDock());
+      document.body.classList.add('has-mobile-dock');
       renderBadge(); renderDrawer();
     }
     bind();
@@ -411,7 +492,8 @@
   window.MH = {
     products: PRODUCTS, categories: CATS, byId: byId, cart: Cart, art: art, card: card,
     fmt: fmt, money: money, esc: esc, toast: toast, reveal: reveal, icon: ICON,
-    FREE_SHIPPING_OVER: FREE_SHIPPING_OVER, SHIPPING_FEE: SHIPPING_FEE
+    FREE_SHIPPING_OVER: FREE_SHIPPING_OVER, SHIPPING_FEE: SHIPPING_FEE,
+    syncScrollLock: syncScrollLock
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

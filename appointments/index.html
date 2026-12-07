@@ -14,23 +14,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"  />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="luxe.css" />
-  <link rel="stylesheet" href="clinics.css?v=history-faq-1" />
+  <link rel="stylesheet" href="../luxe.css" />
+  <link rel="stylesheet" href="../clinics.css?v=mobile-a11y-1" />
 </head>
-<body data-lx="page">
+<body data-lx="page" data-section="appointments" data-root="../">
   <header></header>
   <main id="main">
     <section class="clinic-hero" id="doctor">
       <div class="shell clinic-hero__grid">
         <div>
-          <nav class="lx-crumbs" aria-label="مسیر"><a href="index.html">خانه</a><span>/</span><b>معرفی و پذیرش مطب</b></nav>
+          <nav class="lx-crumbs" aria-label="مسیر"><a href="../index.html">خانه</a><span>/</span><b>معرفی و پذیرش مطب</b></nav>
           <span class="eyebrow">معرفی حکیم اکبر کتابی</span>
           <h1>مطب و پذیرش</h1>
           <p>حوزه‌های معرفی‌شده از سوی مجموعه: طب سنتی و مکمل، مشاورهٔ سلامت، آموزش و اصلاح سبک زندگی.</p>
           <p class="clinic-hero__tagline">ثبت آنلاین نوبت فعلاً غیرفعال است؛ برای هماهنگی زمان مراجعه با پذیرش تماس بگیرید.</p>
-          <a class="btn btn--gold" href="#appointment">دیدن پیش‌نمایش تقویم پذیرش</a>
+          <a class="btn btn--gold" href="tel:+989120382886">تماس با پذیرش · <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
+          <a class="clinic-hero__secondary-link" href="#appointment">دیدن پیش‌نمایش تقویم پذیرش</a>
         </div>
-        <figure class="clinic-hero__photo clinic-hero__photo--portrait"><img src="public/photos/hakim-akbar-ketabi.jpeg" alt="حکیم اکبر کتابی" width="3024" height="4032" decoding="async" fetchpriority="high" /></figure>
+        <figure class="clinic-hero__photo clinic-hero__photo--portrait"><img src="../public/photos/hakim-akbar-ketabi.jpeg" alt="حکیم اکبر کتابی" width="3024" height="4032" decoding="async" fetchpriority="high" /></figure>
       </div>
     </section>
 
@@ -142,7 +143,7 @@
             <div class="appointment-form__field appointment-form__field--wide">
               <span class="appointment-form__label" id="booking-time-label">پیش‌نمایش جدول ساعت‌ها</span>
               <p class="appointment-slot-status" id="visit-time-status">این بازه‌ها فقط نمونهٔ چیدمان‌اند؛ ساعت‌های آزاد واقعی را نشان نمی‌دهند و قابل رزرو نیستند.</p>
-              <div class="appointment-time-grid" id="visit-time-options" role="group" aria-labelledby="booking-time-label"></div>
+              <div class="appointment-time-grid" id="visit-time-options" role="list" aria-labelledby="booking-time-label"></div>
             </div>
           </div>
         </div>
@@ -155,7 +156,7 @@
     </section>
   </main>
   <footer></footer>
-  <script src="luxe.js?v=20260604-4" defer></script>
-  <script src="booking.js?v=booking-3" defer></script>
+  <script src="../luxe.js?v=mobile-a11y-1" defer></script>
+  <script src="../booking.js?v=mobile-a11y-1" defer></script>
 </body>
 </html>

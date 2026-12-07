@@ -12,13 +12,19 @@ const RATE_LIMIT = 12;
 const MAX_RATE_ENTRIES = 5000;
 const assistantRate = new Map();
 const ROOT_STATIC_FILES = new Set([
-  'about.html', 'admin.css', 'admin.html', 'assistant.js', 'booking.js',
-  'cart.html', 'chat.html', 'checkout.html', 'clinics.css',
-  'clinics.html', 'contact.html', 'course.html', 'courses.html',
-  'dashboard.css', 'dashboard.html', 'home.css', 'home.js',
-  'index.html', 'lesson.css', 'lesson.html', 'luxe.css', 'luxe.js', 'pages.css',
-  'privacy.html', 'register.css', 'register.html', 'robots.txt', 'secretary.html',
-  'shop.css', 'shop.html', 'sitemap.xml', 'static.css'
+  'admin.css', 'admin.html', 'announcements-data.js', 'assistant.js', 'booking.js',
+  'cart.html', 'chat.html', 'checkout.html', 'clinics.css', 'contact.html',
+  'content-data.js', 'course.html', 'dashboard.css', 'dashboard.html', 'demo-products.js', 'detail.js',
+  'home.css', 'home.js', 'index.html', 'lesson.css', 'lesson.html', 'luxe.css', 'luxe.js',
+  'pages.css', 'privacy.html', 'register.css', 'register.html', 'robots.txt',
+  'secretary.html', 'sections.css', 'shop.css', 'shop.js', 'sitemap.xml', 'static.css',
+  'store-checkout.css', 'store-checkout.js'
+]);
+const SECTION_PAGES = new Set(['about', 'academy', 'announcements', 'appointments', 'knowledge', 'shop']);
+const DETAIL_SECTIONS = new Set(['academy', 'announcements', 'knowledge', 'shop']);
+const ROUTED_FILES = new Set([
+  ...Array.from(SECTION_PAGES, (name) => `/${name}/index.html`),
+  '/detail/index.html'
 ]);
 const PUBLIC_ASSET_EXTENSIONS = new Set([
   '.avif', '.gif', '.ico', '.jpeg', '.jpg', '.png', '.svg', '.webp', '.woff', '.woff2'
@@ -119,6 +125,55 @@ function clientAddress(req) {
   return req.socket.remoteAddress || 'unknown';
 }
 
+const DEFAULT_ALLOWED_ASSISTANT_ORIGINS = new Set([
+  'https://mehryar-website-7bfj--preview.freemilk.app'
+]);
+
+function normalizedHost(value) {
+  if (typeof value !== 'string' || !value.trim() || value.includes(',')) return '';
+  try { return new URL(`http://${value.trim()}`).host.toLowerCase(); } catch { return ''; }
+}
+
+function configuredAssistantOrigins() {
+  const origins = new Set(DEFAULT_ALLOWED_ASSISTANT_ORIGINS);
+  const configured = [process.env.PUBLIC_ORIGIN, process.env.ALLOWED_ORIGINS]
+    .filter(Boolean)
+    .join(',')
+    .split(',');
+  configured.forEach((value) => {
+    try {
+      const parsed = new URL(value.trim());
+      if (['http:', 'https:'].includes(parsed.protocol) && parsed.origin === value.trim()) origins.add(parsed.origin);
+    } catch { /* ignore malformed configuration; request checks remain fail-closed */ }
+  });
+  return origins;
+}
+
+function isAllowedAssistantOrigin(req) {
+  const originHeader = req.headers.origin;
+  if (typeof originHeader !== 'string' || !originHeader) return false;
+  const fetchSite = req.headers['sec-fetch-site'];
+  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none') return false;
+
+  let origin;
+  try {
+    origin = new URL(originHeader);
+    if (!['http:', 'https:'].includes(origin.protocol) || origin.origin !== originHeader || origin.username || origin.password) return false;
+    if (process.env.NODE_ENV === 'production' && origin.protocol !== 'https:') return false;
+  } catch { return false; }
+
+  if (configuredAssistantOrigins().has(origin.origin)) return true;
+  if (normalizedHost(req.headers.host) === origin.host.toLowerCase()) return true;
+
+  if (process.env.TRUST_PROXY_ORIGIN === 'true') {
+    const forwardedHost = normalizedHost(req.headers['x-forwarded-host']);
+    const forwardedProto = req.headers['x-forwarded-proto'];
+    if (forwardedHost && typeof forwardedProto === 'string' && !forwardedProto.includes(',') &&
+        `${forwardedProto.trim()}:` === origin.protocol && forwardedHost === origin.host.toLowerCase()) return true;
+  }
+  return false;
+}
+
 function isAssistantRateLimited(req) {
   const ip = clientAddress(req);
   const now = Date.now();
@@ -141,16 +196,8 @@ function isAssistantRateLimited(req) {
 
 async function handleAssistant(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'این مسیر فقط درخواست POST می‌پذیرد.' });
-  const origin = req.headers.origin;
-  if (origin) {
-    try {
-      const parsedOrigin = new URL(origin);
-      if (!req.headers.host || parsedOrigin.host !== req.headers.host || !['http:', 'https:'].includes(parsedOrigin.protocol)) {
-        return sendJson(res, 403, { error: 'درخواست از مبدأ مجاز ارسال نشده است.' });
-      }
-    } catch {
-      return sendJson(res, 403, { error: 'مبدأ درخواست معتبر نیست.' });
-    }
+  if (!isAllowedAssistantOrigin(req)) {
+    return sendJson(res, 403, { error: 'درخواست از مبدأ مجاز ارسال نشده است.' });
   }
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
     return sendJson(res, 415, { error: 'نوع محتوای درخواست باید JSON باشد.' });
@@ -243,7 +290,20 @@ function optimizedImagePath(pathname) {
   return path.resolve(ROOT, 'public', 'optimized', match[1], `${match[2]}.webp`);
 }
 
+function resolveRoute(pathname) {
+  const folder = pathname.match(/^\/([a-z-]+)$/);
+  if (folder && SECTION_PAGES.has(folder[1])) return { redirect: `${pathname}/` };
+  const page = pathname.match(/^\/([a-z-]+)\/$/);
+  if (page && SECTION_PAGES.has(page[1])) return { file: `/${page[1]}/index.html` };
+  const entry = pathname.match(/^\/([a-z-]+)\/([a-z0-9][a-z0-9-]{0,80})(\/?)$/);
+  if (entry && DETAIL_SECTIONS.has(entry[1])) {
+    return entry[3] ? { file: '/detail/index.html' } : { redirect: `${pathname}/` };
+  }
+  return null;
+}
+
 function isAllowedStaticPath(pathname) {
+  if (ROUTED_FILES.has(pathname)) return true;
   if (pathname === '/robots.txt' || pathname === '/sitemap.xml') return true;
   if (pathname.startsWith('/public/')) {
     const segments = pathname.split('/').slice(1);
@@ -265,6 +325,12 @@ const server = http.createServer(async (req, res) => {
   if (pathname === '/api/assistant') return handleAssistant(req, res);
 
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
+  const route = resolveRoute(pathname);
+  if (route && route.redirect) {
+    res.writeHead(301, { Location: route.redirect, 'Cache-Control': 'no-store', ...SECURITY_HEADERS });
+    return res.end();
+  }
+  if (route) pathname = route.file;
   if (pathname === '/') pathname = '/index.html';
   if (pathname.includes('\0') || pathname.includes('\\') || pathname.split('/').some((part) => part.startsWith('.')) ||
       pathname.split('/').some((part) => PRIVATE_DIRECTORIES.has(part))) {

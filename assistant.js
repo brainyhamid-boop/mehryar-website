@@ -10,6 +10,7 @@
 
   var history = [];
   var busy = false;
+  var returnFocus = null;
 
   function addMessage(role, text) {
     var message = document.createElement('p');
@@ -20,17 +21,26 @@
     return message;
   }
 
-  function openAssistant() {
+  function openAssistant(trigger) {
+    if (panel.hidden) returnFocus = trigger || document.activeElement;
     panel.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
     window.requestAnimationFrame(function () { input.focus(); });
+  }
+
+  function isVisible(element) {
+    return !!element && element.isConnected && element.getClientRects().length > 0 &&
+      window.getComputedStyle(element).visibility !== 'hidden' && !element.closest('[inert]');
   }
 
   function closeAssistant() {
     if (panel.hidden) return;
     panel.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
-    launcher.focus();
+    var footerPhone = document.querySelector('.home-footer__phone');
+    var target = isVisible(returnFocus) ? returnFocus : isVisible(launcher) ? launcher : footerPhone;
+    if (isVisible(target)) target.focus();
+    returnFocus = null;
   }
 
   function sendMessage(value) {
@@ -71,7 +81,7 @@
   }
 
   launcher.addEventListener('click', function () {
-    if (panel.hidden) openAssistant();
+    if (panel.hidden) openAssistant(launcher);
     else closeAssistant();
   });
 
@@ -82,7 +92,7 @@
     var trigger = target.closest('[data-home-assistant-open]');
     if (!trigger) return;
     event.preventDefault();
-    openAssistant();
+    openAssistant(trigger);
   });
 
   document.addEventListener('keydown', function (event) {
@@ -97,4 +107,26 @@
     event.preventDefault();
     sendMessage(input.value);
   });
+
+  function observePageEnd() {
+    var landmarks = document.querySelectorAll('.home-medical-note, .home-footer');
+    var heroVisual = document.querySelector('.home-hero__visual');
+    if ((!landmarks.length && !heroVisual) || !('IntersectionObserver' in window)) return;
+    var visibleLandmarks = new Set();
+    var heroVisible = false;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target === heroVisual) heroVisible = entry.isIntersecting;
+        else if (entry.isIntersecting) visibleLandmarks.add(entry.target);
+        else visibleLandmarks.delete(entry.target);
+      });
+      launcher.parentElement.setAttribute('data-near-footer', String(visibleLandmarks.size > 0));
+      launcher.parentElement.setAttribute('data-near-hero', String(heroVisible));
+    }, { rootMargin: '0px 0px 0px 0px', threshold: 0 });
+    if (heroVisual) observer.observe(heroVisual);
+    landmarks.forEach(function (landmark) { observer.observe(landmark); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observePageEnd, { once: true });
+  else observePageEnd();
 })();
