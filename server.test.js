@@ -64,6 +64,13 @@ test('serves the homepage and primary section pages', async () => {
   }
 });
 
+test('loads article validation before the homepage content renderer', async () => {
+  const response = await fetch(new URL('/', serverUrl));
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.ok(html.indexOf('article-content.js?v=knowledge-publication-1') < html.indexOf('home.js?v=knowledge-publication-1'));
+});
+
 test('serves the detail template for detail routes', async () => {
   for (const route of ['/detail/index.html', '/knowledge/example-entry/']) {
     const response = await fetch(new URL(route, serverUrl));
@@ -71,6 +78,28 @@ test('serves the detail template for detail routes', async () => {
     assert.match(response.headers.get('content-type') || '', /^text\/html/);
     await response.body?.cancel();
   }
+});
+
+test('serves the article runtime and keeps unavailable article routes on the fallback template', async () => {
+  for (const route of ['/article-content.js', '/content-data.js']) {
+    const response = await fetch(new URL(route, serverUrl));
+    assert.equal(response.status, 200, `${route} should be allowlisted`);
+    assert.match(response.headers.get('content-type') || '', /^text\/javascript/);
+    await response.body?.cancel();
+  }
+
+  const response = await fetch(new URL('/knowledge/unpublished-test-entry/', serverUrl));
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /data-entry-missing/);
+  assert.match(html, /data-entry-found hidden/);
+  assert.doesNotMatch(html, /unpublished-test-entry/);
+});
+
+test('rejects malformed article slugs at the route boundary', async () => {
+  const response = await fetch(new URL('/knowledge/not%20a%20slug/', serverUrl));
+  assert.equal(response.status, 404);
+  assert.equal(await response.text(), 'Not found');
 });
 
 test('redirects section paths to their canonical trailing-slash URL', async () => {

@@ -33,6 +33,13 @@
       <span class="eyebrow" data-entry-section></span>
       <h1 data-entry-title></h1>
       <div class="mh-entry__meta"><span data-entry-category></span><time data-entry-date hidden></time></div>
+      <div class="mh-entry__article-dates" data-entry-article-dates hidden>
+        <time data-entry-published-date></time>
+        <time data-entry-reviewed-date></time>
+      </div>
+      <figure class="mh-entry__article-visual" data-entry-article-visual hidden>
+        <img data-entry-article-image alt="" />
+      </figure>
       <figure class="mh-entry__product-visual" data-entry-product-visual hidden>
         <img data-entry-product-image alt="" hidden />
         <div class="mh-entry__product-art" data-entry-product-art hidden></div>
@@ -41,6 +48,10 @@
       <aside class="mh-entry__demo-disclosure" data-entry-demo hidden role="note"><strong>نمونهٔ طراحی؛ نه کالای قابل سفارش</strong><p>این محتوا فقط برای نمایش رابط است. قیمت، مشخصات، منشأ، ترکیبات و موجودی واقعی تأیید نشده‌اند؛ پرداخت و ثبت سفارش فعال نیست.</p></aside>
       <p class="mh-entry__summary" data-entry-summary></p>
       <div class="mh-entry__body" data-entry-body></div>
+      <section class="mh-entry__article-sources" data-entry-article-sources hidden aria-labelledby="entry-sources-title">
+        <h2 id="entry-sources-title">منابع</h2>
+        <ol data-entry-sources-list></ol>
+      </section>
       <div class="mh-entry__actions">
         <a class="btn btn--ghost" href="../">بازگشت به بخش</a>
         <div class="mh-entry__demo-actions" data-entry-cart-actions hidden>
@@ -54,8 +65,9 @@
   <script src="../../luxe.js?v=routes-1" defer></script>
   <script src="../../demo-products.js?v=demo-catalog-1" defer></script>
   <script src="../../announcements-data.js?v=routes-1" defer></script>
-  <script src="../../content-data.js?v=routes-1" defer></script>
-  <script src="../../detail.js?v=routes-1" defer></script>
+  <script src="../../content-data.js?v=knowledge-publication-1" defer></script>
+  <script src="../../article-content.js?v=knowledge-publication-1" defer></script>
+  <script src="../../detail.js?v=knowledge-publication-1" defer></script>
   <script src="../../store-checkout.js?v=checkout-demo-1" defer></script>
 </body>
 </html>

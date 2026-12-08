@@ -35,18 +35,23 @@
   var source = section === 'announcements'
     ? window.MEHRYAR_ANNOUNCEMENTS
     : (window.MEHRYAR_CONTENT || {})[section];
-  var record = null;
+  var articleContent = window.MEHRYAR_ARTICLE_CONTENT;
+  var record = section === 'knowledge' && articleContent
+    ? articleContent.findPublishedArticle(source, slug)
+    : null;
 
-  (Array.isArray(source) ? source : []).some(function (item) {
-    if (!item || item.status !== 'published' || item.slug !== slug || !SLUG.test(slug)) return false;
-    if (!String(item.title || '').trim() || !String(item.summary || '').trim()) return false;
-    if (section === 'announcements') {
-      var date = parseDate(item.publishedAt);
-      if (!date || date > today) return false;
-    }
-    record = item;
-    return true;
-  });
+  if (section !== 'knowledge') {
+    (Array.isArray(source) ? source : []).some(function (item) {
+      if (!item || item.status !== 'published' || item.slug !== slug || !SLUG.test(slug)) return false;
+      if (!String(item.title || '').trim() || !String(item.summary || '').trim()) return false;
+      if (section === 'announcements') {
+        var date = parseDate(item.publishedAt);
+        if (!date || date > today) return false;
+      }
+      record = item;
+      return true;
+    });
+  }
 
   var missing = document.querySelector('[data-entry-missing]');
   var found = document.querySelector('[data-entry-found]');
@@ -130,15 +135,48 @@
     }
   }
 
+  if (section === 'knowledge' && articleContent) {
+    var articleDates = document.querySelector('[data-entry-article-dates]');
+    var publishedDateNode = document.querySelector('[data-entry-published-date]');
+    var reviewedDateNode = document.querySelector('[data-entry-reviewed-date]');
+    var articlePublishedDate = articleContent.parseDate(record.publishedAt);
+    var articleReviewedDate = articleContent.parseDate(record.lastReviewedAt);
+    if (articleDates && publishedDateNode && reviewedDateNode && articlePublishedDate && articleReviewedDate) {
+      articleDates.hidden = false;
+      publishedDateNode.dateTime = record.publishedAt;
+      publishedDateNode.textContent = 'تاریخ انتشار: ' + articleContent.formatDate(record.publishedAt);
+      reviewedDateNode.dateTime = record.lastReviewedAt;
+      reviewedDateNode.textContent = 'آخرین بازبینی: ' + articleContent.formatDate(record.lastReviewedAt);
+    }
+
+    var articleVisual = document.querySelector('[data-entry-article-visual]');
+    var articleImage = document.querySelector('[data-entry-article-image]');
+    if (articleVisual && articleImage && articleContent.isSafeImagePath(record.image) && record.imageAlt.trim()) {
+      articleImage.src = (document.body.getAttribute('data-root') || '../../') + record.image;
+      articleImage.alt = record.imageAlt;
+      articleVisual.hidden = false;
+    }
+
+    var sourcesSection = document.querySelector('[data-entry-article-sources]');
+    var sourcesList = document.querySelector('[data-entry-sources-list]');
+    if (sourcesSection && sourcesList) {
+      sourcesSection.hidden = articleContent.renderSources(sourcesList, record.sources, document) === 0;
+    }
+  }
+
   var body = document.querySelector('[data-entry-body]');
   if (body) {
-    String(record.body || '').split(/\n\s*\n/).forEach(function (text) {
-      var clean = text.trim();
-      if (!clean) return;
-      var paragraph = document.createElement('p');
-      paragraph.textContent = clean;
-      body.append(paragraph);
-    });
+    if (section === 'knowledge' && articleContent) {
+      articleContent.renderBody(body, record.body, document);
+    } else {
+      String(record.body || '').split(/\n\s*\n/).forEach(function (text) {
+        var clean = text.trim();
+        if (!clean) return;
+        var paragraph = document.createElement('p');
+        paragraph.textContent = clean;
+        body.append(paragraph);
+      });
+    }
   }
 
   missing.hidden = true;

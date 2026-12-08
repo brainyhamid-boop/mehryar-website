@@ -195,16 +195,25 @@
 
   function initContentPreviews() {
     var source = window.MEHRYAR_CONTENT || {};
+    var articleContent = window.MEHRYAR_ARTICLE_CONTENT;
     var root = document.body.getAttribute('data-root') || '';
     document.querySelectorAll('[data-content-preview]').forEach(function (list) {
       var name = list.getAttribute('data-content-preview');
       var section = list.parentElement;
       var empty = section ? section.querySelector('[data-content-empty]') : null;
-      var records = (Array.isArray(source[name]) ? source[name] : []).filter(function (item) {
-        return item && item.status === 'published' && /^[a-z0-9][a-z0-9-]*$/.test(String(item.slug || '')) &&
-          String(item.title || '').trim() && String(item.summary || '').trim();
-      }).slice(0, 3);
+      var records = name === 'knowledge'
+        ? (articleContent ? articleContent.publishedArticles(source[name]) : [])
+        : (Array.isArray(source[name]) ? source[name] : []).filter(function (item) {
+          return item && item.status === 'published' && /^[a-z0-9][a-z0-9-]*$/.test(String(item.slug || '')) &&
+            String(item.title || '').trim() && String(item.summary || '').trim();
+        });
+      var limit = list.getAttribute('data-content-limit');
+      if (limit !== 'all') {
+        var count = Number(limit);
+        records = records.slice(0, Number.isFinite(count) && count > 0 ? Math.floor(count) : 3);
+      }
       list.replaceChildren();
+      list.hidden = records.length === 0;
       records.forEach(function (item) {
         var listItem = document.createElement('li');
         var link = document.createElement('a');

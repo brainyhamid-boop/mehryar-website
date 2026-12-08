@@ -140,3 +140,22 @@
   .mh-entry__product-art svg { height: 175px; }
   .mh-entry--product .mh-entry__body { padding: 14px; }
 }
+
+
+
+/* Published health article details. */
+.mh-entry__article-visual { margin-top: 24px; overflow: hidden; border: 1px solid var(--hairline); border-radius: 20px; background: #e9eee8; }
+.mh-entry__article-visual[hidden] { display: none; }
+.mh-entry__article-visual img { display: block; width: 100%; max-height: 420px; aspect-ratio: 1.6; object-fit: cover; }
+.mh-entry__article-dates { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+.mh-entry__article-dates[hidden] { display: none; }
+.mh-entry__article-sources { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hairline); }
+.mh-entry__article-sources[hidden] { display: none; }
+.mh-entry__article-sources h2 { margin: 0 0 12px; color: var(--pine); font-size: 17px; font-weight: 600; }
+.mh-entry__article-sources ol { display: grid; gap: 10px; padding-inline-start: 24px; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.mh-entry__article-sources li { padding-inline-start: 4px; }
+.mh-entry__article-sources a { color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+.mh-entry__article-sources li span { display: block; color: var(--muted); font-size: 11px; }
+@media (max-width: 640px) {
+  .mh-entry__article-visual img { aspect-ratio: 1.25; }
+}

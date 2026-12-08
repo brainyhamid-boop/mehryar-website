@@ -12,7 +12,7 @@ const RATE_LIMIT = 12;
 const MAX_RATE_ENTRIES = 5000;
 const assistantRate = new Map();
 const ROOT_STATIC_FILES = new Set([
-  'admin.css', 'admin.html', 'announcements-data.js', 'assistant.js', 'booking.js',
+  'admin.css', 'admin.html', 'announcements-data.js', 'article-content.js', 'assistant.js', 'booking.js',
   'cart.html', 'chat.html', 'checkout.html', 'clinics.css', 'contact.html',
   'content-data.js', 'course.html', 'dashboard.css', 'dashboard.html', 'demo-products.js', 'detail.js',
   'home.css', 'home.js', 'index.html', 'lesson.css', 'lesson.html', 'luxe.css', 'luxe.js',
