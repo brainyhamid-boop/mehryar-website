@@ -1,7 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "build:assets": "node optimize-assets.js"
+    "build:assets": "node optimize-assets.js",
+    "test": "node --test server.test.js"
   },
   "devDependencies": {
     "sharp": "0.33.5"
