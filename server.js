@@ -208,9 +208,6 @@ async function handleAssistant(req, res) {
   }
   if (isAssistantRateLimited(req)) return sendJson(res, 429, { error: 'تعداد پیام‌ها زیاد است؛ یک دقیقهٔ دیگر دوباره تلاش کنید.' });
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return sendJson(res, 503, { error: 'دستیار هوشمند هنوز پیکربندی نشده است.' });
-
   let body;
   try {
     body = await readJsonBody(req);
@@ -234,6 +231,9 @@ async function handleAssistant(req, res) {
   if (/تنگی\s*نفس|درد\s*(?:شدید\s*)?قفسه(?:ٔ|ی)?\s*سینه|بیهوش|خونریزی\s*شدید|سکته|اورژانس/i.test(latestUser.content)) {
     return sendJson(res, 200, { reply: 'این وضعیت ممکن است فوری باشد. لطفاً منتظر پاسخ آنلاین نمانید و همین حالا با اورژانس ۱۱۵ تماس بگیرید.' });
   }
+
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) return sendJson(res, 503, { error: 'دستیار هوشمند هنوز پیکربندی نشده است.' });
 
   const instructions = [
     'تو دستیار هوشمند وب‌سایت مهریار هستی و فقط به فارسی پاسخ می‌دهی.',

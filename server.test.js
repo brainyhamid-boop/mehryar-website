@@ -5,6 +5,8 @@ const { after, before, test } = require('node:test');
 
 let serverProcess;
 let serverUrl;
+let configuredServerProcess;
+let configuredServerUrl;
 
 async function findAvailablePort() {
   const probe = net.createServer();
@@ -19,14 +21,14 @@ async function findAvailablePort() {
   return port;
 }
 
-async function waitForServer() {
+async function waitForServer(process, url) {
   const deadline = Date.now() + 10000;
   while (Date.now() < deadline) {
-    if (serverProcess.exitCode !== null || serverProcess.signalCode !== null) {
-      throw new Error(`Server exited before it was ready (exit code: ${serverProcess.exitCode}).`);
+    if (process.exitCode !== null || process.signalCode !== null) {
+      throw new Error(`Server exited before it was ready (exit code: ${process.exitCode}).`);
     }
     try {
-      const response = await fetch(new URL('/', serverUrl));
+      const response = await fetch(new URL('/', url));
       await response.body?.cancel();
       return;
     } catch {
@@ -41,18 +43,104 @@ before(async () => {
   serverUrl = `http://127.0.0.1:${port}`;
   serverProcess = spawn(process.execPath, ['server.js'], {
     cwd: __dirname,
-    env: { ...process.env, NODE_ENV: 'test', PORT: String(port) },
+    env: { ...process.env, OPENAI_API_KEY: '', NODE_ENV: 'test', PORT: String(port) },
     stdio: 'ignore'
   });
-  await waitForServer();
+  await waitForServer(serverProcess, serverUrl);
+
+  const configuredPort = await findAvailablePort();
+  configuredServerUrl = `http://127.0.0.1:${configuredPort}`;
+  const mockUpstream = `
+    globalThis.fetch = async (url, options) => {
+      const request = JSON.parse(options.body);
+      if (url !== 'https://api.openai.com/v1/responses' || request.store !== false) {
+        return new Response(null, { status: 400 });
+      }
+      if (request.input.at(-1).content === 'اختلال آزمایشی') {
+        return new Response(null, { status: 429 });
+      }
+      return Response.json({
+        output: [{ type: 'message', content: [{ type: 'output_text', text: 'پاسخ آزمایشی' }] }]
+      });
+    };
+  `;
+  configuredServerProcess = spawn(process.execPath, [
+    '--import', `data:text/javascript,${encodeURIComponent(mockUpstream)}`, 'server.js'
+  ], {
+    cwd: __dirname,
+    env: { ...process.env, OPENAI_API_KEY: 'test-only', NODE_ENV: 'test', PORT: String(configuredPort) },
+    stdio: 'ignore'
+  });
+  await waitForServer(configuredServerProcess, configuredServerUrl);
 });
 
-after(async () => {
-  if (!serverProcess || serverProcess.exitCode !== null || serverProcess.signalCode !== null) return;
+async function stopServer(process) {
+  if (!process || process.exitCode !== null || process.signalCode !== null) return;
   await new Promise((resolve) => {
-    serverProcess.once('exit', resolve);
-    serverProcess.kill('SIGTERM');
+    process.once('exit', resolve);
+    process.kill('SIGTERM');
   });
+}
+
+after(async () => {
+  await Promise.all([stopServer(serverProcess), stopServer(configuredServerProcess)]);
+});
+
+function requestAssistant(url, body, origin = url) {
+  return fetch(new URL('/api/assistant', url), {
+    method: 'POST',
+    headers: { Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+}
+
+test('rejects a foreign origin and reports missing assistant configuration', async () => {
+  const body = { messages: [{ role: 'user', content: 'راهنمای سایت' }] };
+  const forbidden = await requestAssistant(serverUrl, body, 'https://example.invalid');
+  assert.equal(forbidden.status, 403);
+  const unconfigured = await requestAssistant(serverUrl, body);
+  assert.equal(unconfigured.status, 503);
+});
+
+test('rejects invalid roles and oversized assistant requests', async () => {
+  const invalid = await requestAssistant(configuredServerUrl, {
+    messages: [{ role: 'system', content: 'متن آزمایشی' }]
+  });
+  assert.equal(invalid.status, 400);
+  const oversized = await requestAssistant(configuredServerUrl, {
+    messages: [{ role: 'user', content: 'a'.repeat(17_000) }]
+  });
+  assert.equal(oversized.status, 413);
+});
+
+test('returns a local urgent referral with and without assistant configuration', async () => {
+  for (const url of [serverUrl, configuredServerUrl]) {
+    const response = await requestAssistant(url, {
+      messages: [{ role: 'user', content: 'تنگی نفس' }]
+    });
+    assert.equal(response.status, 200);
+    const { reply } = await response.json();
+    assert.match(reply, /اورژانس ۱۱۵/);
+  }
+});
+
+test('uses the upstream no-store flag and handles an upstream rate limit', async () => {
+  const normal = await requestAssistant(configuredServerUrl, {
+    messages: [{ role: 'user', content: 'راهنمای سایت' }]
+  });
+  assert.equal(normal.status, 200);
+  assert.equal((await normal.json()).reply, 'پاسخ آزمایشی');
+  const unavailable = await requestAssistant(configuredServerUrl, {
+    messages: [{ role: 'user', content: 'اختلال آزمایشی' }]
+  });
+  assert.equal(unavailable.status, 503);
+});
+
+test('discloses assistant message transmission and warns against sensitive input', async () => {
+  const home = await fetch(new URL('/', serverUrl));
+  assert.match(await home.text(), /home-assistant__notice[^>]*>[^<]*فرستاده می‌شود[^<]*اطلاعات هویتی یا پزشکی حساس ننویسید/);
+  const privacy = await fetch(new URL('/privacy.html', serverUrl));
+  assert.match(await privacy.text(), /متن پیام و بخش کوتاهی از گفت‌وگوی همان نشست[^<]*OpenAI فرستاده می‌شود/);
 });
 
 test('serves the homepage and primary section pages', async () => {
