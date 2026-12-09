@@ -58,7 +58,7 @@ test('keeps the homepage announcement strip hidden when there are no publishable
 
   assert.equal(strip.hidden, true);
   assert.equal(list.children.length, 0);
-  assert.equal(empty.hidden, true);
+  assert.equal(empty.hidden, false);
 });
 
 test('shows the homepage announcement strip for a complete published notice', () => {
@@ -69,7 +69,7 @@ test('shows the homepage announcement strip for a complete published notice', ()
   assert.equal(strip.hidden, false);
   assert.equal(featured.children[0].textContent, 'Published notice');
   assert.equal(list.children.length, 1);
-  assert.equal(empty.hidden, false);
+  assert.equal(empty.hidden, true);
 });
 
 test('uses the same safe-area clearance for the mobile dock, page content, toast, and assistant', () => {
