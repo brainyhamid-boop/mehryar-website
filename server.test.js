@@ -192,6 +192,23 @@ test('loads article validation before the homepage content renderer', async () =
   assert.ok(scripts.indexOf('article-content.js') < scripts.indexOf('home.js'));
 });
 
+test('serves homepage reception actions and local responsive assets', async () => {
+  const response = await fetch(new URL('/', serverUrl));
+  const html = await response.text();
+  assert.match(html, /home-hero__actions[\s\S]*?href="tel:\+989120382886"[\s\S]*?href="appointments\/"/);
+  assert.match(html, /srcset="[^"]*home-portrait-400\.webp 400w,[^"]*home-portrait-800\.webp 800w"/);
+  assert.doesNotMatch(html, /fonts\.googleapis\.com/);
+  for (const [asset, type] of [
+    ['/public/photos/home-portrait-400.webp', 'image/webp'],
+    ['/public/photos/home-portrait-800.webp', 'image/webp'],
+    ['/public/fonts/vazirmatn-arabic-v16.woff2', 'font/woff2']
+  ]) {
+    const assetResponse = await fetch(new URL(asset, serverUrl), { method: 'HEAD' });
+    assert.equal(assetResponse.status, 200, asset);
+    assert.equal(assetResponse.headers.get('content-type'), type, asset);
+  }
+});
+
 test('serves the detail template for detail routes', async () => {
   for (const route of ['/detail/index.html', '/knowledge/example-entry/']) {
     const response = await fetch(new URL(route, serverUrl));

@@ -533,7 +533,7 @@
 
   function init() {
     document.documentElement.classList.add('js');
-    if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
+    if (!document.querySelector('link[data-home-font], link[href*="fonts.googleapis.com/css2"]')) {
       var font = document.createElement('link');
       font.rel = 'stylesheet';
       font.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap';
@@ -541,7 +541,10 @@
     }
     if (document.body.getAttribute('data-lx') === 'page') {
       document.querySelectorAll('body > header, body > footer').forEach(function (el) { el.remove(); });
-      document.body.prepend(rebase(buildChrome()));
+      var chrome = rebase(buildChrome());
+      var skipLink = document.querySelector('.home-skip-link');
+      if (skipLink) skipLink.after(chrome);
+      else document.body.prepend(chrome);
       document.body.append(rebase(buildFooter()));
       document.body.append(buildMobileDock());
       document.body.classList.add('has-mobile-dock');

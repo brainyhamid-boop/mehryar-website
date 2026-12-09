@@ -120,7 +120,7 @@ function mobileNavigation() {
     getElementById: (id) => id === 'lx-panel' ? panel : null,
     querySelector: (selector) => ({
       '[data-panel-open]': trigger,
-      'link[href*="fonts.googleapis.com/css2"]': true,
+      'link[data-home-font], link[href*="fonts.googleapis.com/css2"]': true,
       '[data-open="true"], .home-search:not([hidden])': panel.getAttribute('data-open') === 'true' ? panel : null,
       '.lx-nav__links a[href]': desktopLink
     })[selector] || null,
