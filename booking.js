@@ -85,7 +85,7 @@
     return persianDigits(parts.day) + ' ' + monthNames[parts.month - 1] + ' ' + persianDigits(parts.year);
   }
 
-  function isOpenDay(dateValue) {
+  function isPreviewDay(dateValue) {
     var weekday = new Date(dateValue + 'T00:00:00Z').getUTCDay();
     return weekday >= 0 && weekday <= 4;
   }
@@ -126,14 +126,14 @@
 
     for (var day = 1; day <= totalDays; day += 1) {
       var isoDate = jalaliToISO(calendarYear, calendarMonth, day);
-      var isOpen = isOpenDay(isoDate);
+      var isSelectable = isoDate >= today && isoDate <= maxDate && isPreviewDay(isoDate);
       var dayButton = document.createElement('button');
       dayButton.type = 'button';
       dayButton.className = 'appointment-calendar__day';
       dayButton.textContent = persianDigits(day);
-      dayButton.setAttribute('aria-label', formatJalaliDate(isoDate) + (isOpen ? '، روز پذیرش، پیش‌نمایش' : '، روز تعطیل مطب'));
+      dayButton.setAttribute('aria-label', formatJalaliDate(isoDate) + (isSelectable ? '، قابل انتخاب در پیش‌نمایش' : '، غیرقابل انتخاب در پیش‌نمایش'));
       dayButton.setAttribute('aria-pressed', isoDate === selectedDate ? 'true' : 'false');
-      dayButton.disabled = isoDate < today || isoDate > maxDate || !isOpen;
+      dayButton.disabled = !isSelectable;
       dayButton.dataset.date = isoDate;
       dayButton.addEventListener('click', function (event) {
         selectedDate = event.currentTarget.dataset.date;

@@ -59,6 +59,17 @@ before(async () => {
       if (request.input.at(-1).content === 'اختلال آزمایشی') {
         return new Response(null, { status: 429 });
       }
+      if (request.input.at(-1).content === 'ساعات پذیرش چیست؟') {
+        const notice = 'ساعات پذیرش به‌زودی اعلام می‌شود';
+        if (!request.instructions.includes(notice) ||
+            !request.instructions.includes('هیچ روز یا ساعتی را اعلام یا حدس نزن') ||
+            /یکشنبه تا پنجشنبه|۱۲:۰۰ تا ۱۹:۰۰/.test(request.instructions)) {
+          return new Response(null, { status: 400 });
+        }
+        return Response.json({
+          output: [{ type: 'message', content: [{ type: 'output_text', text: notice }] }]
+        });
+      }
       return Response.json({
         output: [{ type: 'message', content: [{ type: 'output_text', text: 'پاسخ آزمایشی' }] }]
       });
@@ -141,6 +152,25 @@ test('discloses assistant message transmission and warns against sensitive input
   assert.match(await home.text(), /home-assistant__notice[^>]*>[^<]*فرستاده می‌شود[^<]*اطلاعات هویتی یا پزشکی حساس ننویسید/);
   const privacy = await fetch(new URL('/privacy.html', serverUrl));
   assert.match(await privacy.text(), /متن پیام و بخش کوتاهی از گفت‌وگوی همان نشست[^<]*OpenAI فرستاده می‌شود/);
+});
+
+test('asks the assistant to withhold unverified reception hours', async () => {
+  const response = await requestAssistant(configuredServerUrl, {
+    messages: [{ role: 'user', content: 'ساعات پذیرش چیست؟' }]
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).reply, 'ساعات پذیرش به‌زودی اعلام می‌شود');
+});
+
+test('public reception pages withhold unverified hours and keep the phone link', async () => {
+  for (const route of ['/', '/appointments/', '/about/', '/chat.html', '/contact.html', '/checkout.html']) {
+    const response = await fetch(new URL(route, serverUrl));
+    const html = await response.text();
+    assert.equal(response.status, 200, route);
+    assert.match(html, /ساعات پذیرش به‌زودی اعلام می‌شود/, route);
+    assert.match(html, /href="tel:\+989120382886"/, route);
+    assert.doesNotMatch(html, /یکشنبه تا پنجشنبه|۱۲(?::۰۰)? تا ۱۹(?::۰۰)?/, route);
+  }
 });
 
 test('serves the homepage and primary section pages', async () => {
@@ -233,5 +263,7 @@ test('provides appointment section jumps and keeps availability guidance beside 
     assert.match(html, new RegExp(`id="${target}"`));
   }
   assert.match(html, /appointment-preview__disclosure/);
+  assert.match(html, /روزهای قابل انتخاب در این تقویم شمسی فقط برای پیش‌نمایش‌اند/);
+  assert.match(html, /ساعت‌های آزاد واقعی را نشان نمی‌دهند و قابل رزرو نیستند/);
   assert.doesNotMatch(html, /appointment-preview__notice/);
 });

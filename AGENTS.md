@@ -19,3 +19,4 @@
 - Use Node.js `22.14.0`. Run `npm test`, `npm run build:assets`, and the repository's JavaScript syntax check when relevant. Build checks use `docker build --tag mehryar-website:ci .`; this does not publish or deploy the image.
 - There is no `package-lock.json`, so `npm install --include=dev --no-audit --no-fund` is not a fully locked install. Do not claim reproducibility that has not been established.
 - Review the final diff and staged paths before any requested commit or push. Keep changes confined to `development`; do not change `main` unless explicitly asked.
+- For authorized implementation tasks in the GitHub-first workflow, use one task-scoped commit on `development`, push it normally to `origin/development`, and verify GitHub Actions for that SHA. Follow task-specific restrictions on commits or pushes and stop for an unresolved owner decision.
