@@ -2172,7 +2172,7 @@ html.js .home-page .home-services__portrait[data-reveal].is-in img {
 
   .home-assistant {
     inset-inline-end: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: var(--mobile-dock-clearance);
   }
 
   .home-assistant__launcher {
@@ -2904,6 +2904,7 @@ html.js .home-page .home-services__portrait[data-reveal].is-in img {
   font-weight: 600;
 }
 .home-announcement-strip__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.home-announcement-strip[hidden] { display: none !important; }
 
 .home-page .home-appointment { background: #fbfaf6; border: 0; }
 .home-page .home-appointment__panel {
@@ -2965,13 +2966,14 @@ html.js .home-page .home-services__portrait[data-reveal].is-in img {
   align-items: end;
   justify-content: space-between;
   gap: 22px;
-  margin-bottom: 28px;
+  margin-bottom: var(--section-heading-gap);
 }
 .home-announcements__heading h2 {
-  margin: 0;
+  max-width: var(--section-title-max);
+  margin: 6px 0 8px;
   color: var(--pine);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.5;
+  font-size: var(--section-title-size);
+  line-height: var(--section-title-line-height);
 }
 .home-announcements__heading p:last-child {
   max-width: 44ch;
@@ -3188,7 +3190,7 @@ html.js .home-page .home-services__portrait[data-reveal].is-in img {
 .mh-home-pathways b { position: absolute; inset-inline-end: 16px; bottom: 13px; color: var(--gold); font-size: 17px; }
 .mh-home-shop-note { margin: -10px 0 20px; color: var(--muted); font-size: 12px; line-height: 2; }
 .mh-home-about { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) auto; align-items: center; gap: 24px; }
-.mh-home-about h2 { margin-top: 6px; color: var(--pine); font-size: clamp(1.35rem, 2.5vw, 2rem); }
+.mh-home-about h2 { max-width: var(--section-title-max); margin: 6px 0 8px; color: var(--pine); font-size: var(--section-title-size); line-height: var(--section-title-line-height); }
 .mh-home-about > p { color: var(--muted); font-size: 12.5px; line-height: 2; }
 .mh-home-about .text-link { min-height: 44px; white-space: nowrap; }
 .home-page .home-medical-note { margin-block: 20px 26px; }
@@ -3204,7 +3206,7 @@ html.js .home-page .home-services__portrait[data-reveal].is-in img {
   .mh-home-appointment__inner { align-items: flex-start; flex-direction: column; gap: 17px; }
   .mh-home-appointment__actions { width: 100%; }
   .mh-home-appointment__actions .btn { width: 100%; }
-  .home-page .home-assistant { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .home-page .home-assistant { bottom: var(--mobile-dock-clearance); }
   .mh-home-about { grid-template-columns: 1fr; gap: 12px; }
   .mh-home-about .text-link { grid-column: auto; }
 }

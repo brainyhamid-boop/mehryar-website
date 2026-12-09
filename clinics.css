@@ -116,7 +116,7 @@
 }
 
 
-.clinic-hero__photo--portrait{aspect-ratio:4/5;max-height:680px}.clinic-hero__photo--portrait img{object-position:50% 12%}.clinic-hero__tagline{font-weight:600;color:var(--pine)!important}.clinic-hero .btn{margin-top:14px}.clinic-hero__secondary-link{display:inline-flex;min-height:44px;align-items:center;margin:10px 12px 0 0;color:var(--pine);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.appointment-contact{padding-block:clamp(28px,4vw,52px)}.appointment-contact__card{padding:clamp(22px,4vw,38px);border:1px solid var(--hairline);border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-sm)}.appointment-contact__card h2{margin:6px 0 10px;color:var(--pine);font-size:clamp(1.2rem,2vw,1.6rem)}.appointment-contact__card p{margin:0 0 18px;color:var(--muted);font-size:13px}.appointment-contact__card .btn{display:inline-flex;align-items:center;gap:14px}.appointment-contact__card small{display:block;margin-top:12px;color:var(--muted);font-size:11px}.appointment-contact>.lx-note{margin-top:20px}
+.clinic-hero__photo--portrait{aspect-ratio:4/5;max-height:680px}.clinic-hero__photo--portrait img{object-position:50% 12%}.clinic-hero__tagline{font-weight:600;color:var(--pine)!important}.clinic-hero .btn{margin-top:14px}.clinic-hero__secondary-link{display:inline-flex;min-height:44px;align-items:center;margin:10px 12px 0 0;color:var(--pine);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.clinic-jump-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.clinic-jump-links a{display:inline-flex;min-height:40px;align-items:center;padding:6px 12px;border:1px solid var(--hairline);border-radius:999px;background:rgba(255,253,250,.76);color:var(--pine);font-size:11.5px;font-weight:600;transition:border-color .2s var(--ease),background .2s var(--ease)}.clinic-jump-links a:hover{border-color:var(--hairline-gold);background:var(--white)}.clinic-profile{scroll-margin-top:96px}.appointment-contact{padding-block:clamp(28px,4vw,52px)}.appointment-contact__card{padding:clamp(22px,4vw,38px);border:1px solid var(--hairline);border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-sm)}.appointment-contact__card h2{margin:6px 0 10px;color:var(--pine);font-size:clamp(1.2rem,2vw,1.6rem)}.appointment-contact__card p{margin:0 0 18px;color:var(--muted);font-size:13px}.appointment-contact__card .btn{display:inline-flex;align-items:center;gap:14px}.appointment-contact__card small{display:block;margin-top:12px;color:var(--muted);font-size:11px}.appointment-contact>.lx-note{margin-top:20px}
 
 
 
@@ -126,19 +126,21 @@
 }
 .clinic-profile__heading {
   max-width: 760px;
-  margin-bottom: 22px;
+  margin-bottom: var(--section-heading-gap);
 }
 .clinic-profile__heading h2,
 .appointment-section__heading h2 {
+  max-width: var(--section-title-max);
   margin: 6px 0 8px;
   color: var(--pine);
-  font-size: clamp(1.45rem, 3vw, 2.1rem);
-  line-height: 1.6;
+  font-size: var(--section-title-size);
+  line-height: var(--section-title-line-height);
 }
 .clinic-profile__heading p,
 .appointment-section__heading p {
+  max-width: var(--section-copy-max);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 2;
 }
 .clinic-profile__grid {
@@ -187,7 +189,7 @@
 }
 .appointment-section__heading {
   max-width: 780px;
-  margin-bottom: 22px;
+  margin-bottom: var(--section-heading-gap);
 }
 .appointment-booking-grid {
   display: grid;
@@ -437,17 +439,15 @@
 }
 
 
-.appointment-preview__notice {
-  display: grid;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid var(--hairline-gold);
-  border-radius: 14px;
-  background: rgba(176, 136, 55, 0.07);
+.appointment-preview__disclosure {
+  padding: 12px 14px;
+  border-inline-start: 2px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: rgba(176, 136, 55, 0.06);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
 }
-.appointment-preview__notice strong { color: var(--pine); font-size: 14px; }
-.appointment-preview__notice p { color: var(--muted); font-size: 13px; line-height: 1.9; }
-.appointment-preview__notice .btn { justify-self: start; min-height: 46px; gap: 6px; }
 .appointment-slot-status { min-height: 0; }
 .appointment-time-grid { text-align: center; }
 .appointment-time-slot { cursor: default; }
@@ -464,23 +464,33 @@
 }
 .clinic-faq__heading {
   max-width: 760px;
-  margin-bottom: 18px;
+  margin-bottom: var(--section-heading-gap);
 }
 .clinic-faq__heading h2 {
+  max-width: var(--section-title-max);
   margin: 6px 0 8px;
   color: var(--pine);
-  font-size: clamp(1.45rem, 3vw, 2.1rem);
-  line-height: 1.6;
+  font-size: var(--section-title-size);
+  line-height: var(--section-title-line-height);
 }
 .clinic-faq__heading p {
+  max-width: var(--section-copy-max);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 2;
 }
-.clinic-faq__list {
+.clinic-faq__groups {
+  display: grid;
   max-width: 940px;
-  border-top: 1px solid var(--hairline);
+  gap: 24px;
 }
+.clinic-faq__group > h3 {
+  margin-bottom: 8px;
+  color: var(--pine);
+  font-size: 13px;
+  font-weight: 600;
+}
+.clinic-faq__list { border-top: 1px solid var(--hairline); }
 .clinic-faq__item {
   border-bottom: 1px solid var(--hairline);
 }

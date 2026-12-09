@@ -27,16 +27,20 @@
           <span class="eyebrow">معرفی حکیم اکبر کتابی</span>
           <h1>مطب و پذیرش</h1>
           <p>حوزه‌های معرفی‌شده از سوی مجموعه: طب سنتی و مکمل، مشاورهٔ سلامت، آموزش و اصلاح سبک زندگی.</p>
-          <p class="clinic-hero__tagline">ثبت آنلاین نوبت فعلاً غیرفعال است؛ برای هماهنگی زمان مراجعه با پذیرش تماس بگیرید.</p>
+          <p class="clinic-hero__tagline">رزرو اینترنتی در دسترس نیست؛ برای هماهنگی زمان مراجعه با پذیرش تماس بگیرید.</p>
           <a class="btn btn--gold" href="tel:+989120382886">تماس با پذیرش · <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
-          <a class="clinic-hero__secondary-link" href="#appointment">دیدن پیش‌نمایش تقویم پذیرش</a>
+          <nav class="clinic-jump-links" aria-label="پرش به بخش‌های پذیرش">
+            <a href="#profile">سوابق اعلام‌شده</a>
+            <a href="#profile-faq">پرسش‌های رایج</a>
+            <a href="#appointment">تقویم پیش‌نمایش</a>
+          </nav>
         </div>
         <figure class="clinic-hero__photo clinic-hero__photo--portrait"><img src="../public/photos/hakim-akbar-ketabi.jpeg" alt="حکیم اکبر کتابی" width="3024" height="4032" decoding="async" fetchpriority="high" /></figure>
       </div>
     </section>
 
     <section class="shell clinic-profile" id="profile" aria-labelledby="clinic-profile-title">
-      <div class="clinic-profile__heading">
+      <div class="clinic-profile__heading mh-section-heading">
         <span class="eyebrow">سوابق اعلام‌شده · مستقل راستی‌آزمایی نشده</span>
         <h2 id="clinic-profile-title">اطلاعات ارائه‌شده از سوی مجموعه</h2>
         <p>موارد زیر بر پایهٔ معرفی ارسالی مجموعه‌اند، نه تأیید مستقل مهریار. جست‌وجوی تکمیلی، مدرک اولیه‌ای که این سوابق را به‌طور قابل اتکا به شخص موردنظر پیوند دهد مشخص نکرد؛ جزئیات و محدودیت این بررسی در <a href="#profile-faq">پرسش‌های رایج</a> آمده است.</p>
@@ -64,42 +68,52 @@
     </section>
 
     <section class="shell clinic-faq" id="profile-faq" aria-labelledby="clinic-faq-title">
-      <div class="clinic-faq__heading">
+      <div class="clinic-faq__heading mh-section-heading">
         <span class="eyebrow">پرسش‌های رایج · سوابق و محتوا</span>
         <h2 id="clinic-faq-title">دربارهٔ معرفی و منابع چه می‌دانیم؟</h2>
         <p>پاسخ‌ها نتیجهٔ بررسی محدود منابع عمومی‌اند و جای استعلام مستقیم از مرجع صادرکننده را نمی‌گیرند.</p>
       </div>
-      <div class="clinic-faq__list">
-        <details class="clinic-faq__item">
-          <summary>آیا سوابق حرفه‌ای و آموزشیِ درج‌شده مستقل تأیید شده‌اند؟</summary>
-          <div class="clinic-faq__answer">
-            <p>خیر. سوابق زمانیِ بالا از اطلاعات ارسالی مجموعه نقل شده‌اند و مهریار آن‌ها را مستقلاً تأیید نکرده است. در جست‌وجوی انجام‌شده، سند اولیهٔ قابل اتکایی برای تطبیق این سمت‌ها و مدارک با شخص موردنظر به دست نیامد. نتیجهٔ جست‌وجو، اثبات نبودن سابقه یا مدرک نیست؛ برای تأیید باید از مرجع صادرکننده استعلام شود.</p>
-            <p><a href="https://membersearch.irimc.org/" target="_blank" rel="noopener noreferrer">سامانهٔ جست‌وجوی اعضای سازمان نظام پزشکی</a></p>
+      <div class="clinic-faq__groups">
+        <section class="clinic-faq__group" aria-labelledby="clinic-faq-records-title">
+          <h3 id="clinic-faq-records-title">سوابق و منابع</h3>
+          <div class="clinic-faq__list">
+            <details class="clinic-faq__item">
+              <summary>آیا سوابق حرفه‌ای و آموزشیِ درج‌شده مستقل تأیید شده‌اند؟</summary>
+              <div class="clinic-faq__answer">
+                <p>خیر. سوابق زمانیِ بالا از اطلاعات ارسالی مجموعه نقل شده‌اند و مهریار آن‌ها را مستقلاً تأیید نکرده است. در جست‌وجوی انجام‌شده، سند اولیهٔ قابل اتکایی برای تطبیق این سمت‌ها و مدارک با شخص موردنظر به دست نیامد. نتیجهٔ جست‌وجو، اثبات نبودن سابقه یا مدرک نیست؛ برای تأیید باید از مرجع صادرکننده استعلام شود.</p>
+                <p><a href="https://membersearch.irimc.org/" target="_blank" rel="noopener noreferrer">سامانهٔ جست‌وجوی اعضای سازمان نظام پزشکی</a></p>
+              </div>
+            </details>
+            <details class="clinic-faq__item">
+              <summary>آیا مقالهٔ علمیِ قابل انتساب به ایشان پیدا شده است؟</summary>
+              <div class="clinic-faq__answer">
+                <p>در بررسی منابع اولیه، مقاله‌ای در حوزهٔ طب یا سلامت که بتوان آن را با اطمینان به شخص معرفی‌شده در این صفحه نسبت داد پیدا نشد. رکوردی با نویسندهٔ هم‌نام «Akbar Ketabi» دربارهٔ طراحی شبکهٔ حمل مواد خطرناک نیز وجود دارد؛ ناشر وابستگی نویسندگان را مهندسی صنایعِ دانشگاه کردستان درج کرده است. پروفایل دانشگاهیِ هم‌نام نیز دانشجوی کارشناسی ارشد دانشگاه کردستان را معرفی می‌کند. مدرکی برای یکی‌بودن این نویسنده با شخص این صفحه نداریم، بنابراین آن مقاله را جزو سوابق ایشان نمی‌آوریم.</p>
+                <p><a href="https://www.inderscience.com/info/inarticle.php?artid=126937" target="_blank" rel="noopener noreferrer">رکورد مقاله در وبگاه ناشر (DOI: 10.1504/IJSTL.2022.126937)</a> · <a href="https://research.uok.ac.ir/_Pages/Researcher.aspx?ID=17477&amp;Tab=4" target="_blank" rel="noopener noreferrer">پروفایل دانشگاه کردستان با نام مشابه</a></p>
+              </div>
+            </details>
+            <details class="clinic-faq__item">
+              <summary>چه زمانی سوابق یا مقاله‌ای به این صفحه افزوده می‌شود؟</summary>
+              <div class="clinic-faq__answer"><p>پس از دریافت اطلاعات دقیق و تاریخ‌دار و تطبیق آن با صفحهٔ رسمی دانشگاه، نشریه یا مرجع صادرکننده. نام مشابه یا متن تبلیغاتی به‌تنهایی کافی نیست؛ هر مقاله نیز باید با مشخصات کتاب‌شناختی و پیوند منبع اصلی ارائه شود.</p></div>
+            </details>
           </div>
-        </details>
-        <details class="clinic-faq__item">
-          <summary>آیا مقالهٔ علمیِ قابل انتساب به ایشان پیدا شده است؟</summary>
-          <div class="clinic-faq__answer">
-            <p>در بررسی منابع اولیه، مقاله‌ای در حوزهٔ طب یا سلامت که بتوان آن را با اطمینان به شخص معرفی‌شده در این صفحه نسبت داد پیدا نشد. رکوردی با نویسندهٔ هم‌نام «Akbar Ketabi» دربارهٔ طراحی شبکهٔ حمل مواد خطرناک نیز وجود دارد؛ ناشر وابستگی نویسندگان را مهندسی صنایعِ دانشگاه کردستان درج کرده است. پروفایل دانشگاهیِ هم‌نام نیز دانشجوی کارشناسی ارشد دانشگاه کردستان را معرفی می‌کند. مدرکی برای یکی‌بودن این نویسنده با شخص این صفحه نداریم، بنابراین آن مقاله را جزو سوابق ایشان نمی‌آوریم.</p>
-            <p><a href="https://www.inderscience.com/info/inarticle.php?artid=126937" target="_blank" rel="noopener noreferrer">رکورد مقاله در وبگاه ناشر (DOI: 10.1504/IJSTL.2022.126937)</a> · <a href="https://research.uok.ac.ir/_Pages/Researcher.aspx?ID=17477&amp;Tab=4" target="_blank" rel="noopener noreferrer">پروفایل دانشگاه کردستان با نام مشابه</a></p>
+        </section>
+        <section class="clinic-faq__group" aria-labelledby="clinic-faq-appointments-title">
+          <h3 id="clinic-faq-appointments-title">پذیرش و تقویم</h3>
+          <div class="clinic-faq__list">
+            <details class="clinic-faq__item">
+              <summary>آیا می‌توان با تقویم صفحه، زمان واقعی رزرو کرد؟</summary>
+              <div class="clinic-faq__answer"><p>خیر. تقویم و ساعت‌های نمایش‌داده‌شده فقط پیش‌نمایش رابط‌اند و ظرفیت واقعی را نشان نمی‌دهند. برای هماهنگی زمان مراجعه با پذیرش تماس بگیرید.</p><p><a href="tel:+989120382886">تماس با پذیرش: <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a></p></div>
+            </details>
           </div>
-        </details>
-        <details class="clinic-faq__item">
-          <summary>چه زمانی سوابق یا مقاله‌ای به این صفحه افزوده می‌شود؟</summary>
-          <div class="clinic-faq__answer"><p>پس از دریافت اطلاعات دقیق و تاریخ‌دار و تطبیق آن با صفحهٔ رسمی دانشگاه، نشریه یا مرجع صادرکننده. نام مشابه یا متن تبلیغاتی به‌تنهایی کافی نیست؛ هر مقاله نیز باید با مشخصات کتاب‌شناختی و پیوند منبع اصلی ارائه شود.</p></div>
-        </details>
-        <details class="clinic-faq__item">
-          <summary>آیا از همین صفحه می‌توان نوبت اینترنتی گرفت؟</summary>
-          <div class="clinic-faq__answer"><p>خیر. ثبت اینترنتی نوبت غیرفعال است و تقویم پایین صفحه فقط پیش‌نمایش طراحی است؛ هیچ اطلاعاتی از آن دریافت یا ذخیره نمی‌شود. برای بررسی زمان واقعی با پذیرش تماس بگیرید.</p><p><a href="tel:+989120382886">تماس با پذیرش: <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a></p></div>
-        </details>
+        </section>
       </div>
     </section>
 
     <section class="shell appointment-section" id="appointment" aria-labelledby="appointment-heading">
-      <div class="appointment-section__heading">
+      <div class="appointment-section__heading mh-section-heading">
         <span class="eyebrow">پذیرش مطب · پیش‌نمایش طراحی</span>
         <h2 id="appointment-heading">پیش‌نمایش تقویم نوبت‌دهی</h2>
-        <p>برنامهٔ اعلام‌شدهٔ پذیرش یکشنبه تا پنجشنبه، ساعت ۱۲ تا ۱۹ است. ثبت آنلاین فعلاً غیرفعال است؛ تقویم و جدول ساعت‌ها در این صفحه فقط پیش‌نمایش طراحی‌اند و ظرفیت واقعی را نشان نمی‌دهند.</p>
+        <p>برنامهٔ اعلام‌شدهٔ پذیرش یکشنبه تا پنجشنبه، ساعت ۱۲ تا ۱۹ است. برای هماهنگی زمان و ظرفیت واقعی با پذیرش تماس بگیرید.</p>
       </div>
       <div class="appointment-booking-grid">
         <aside class="appointment-hours-card">
@@ -114,12 +128,8 @@
           <a href="tel:+989120382886">تماس با پذیرش: <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
         </aside>
 
-        <div class="appointment-form appointment-preview" id="appointment-preview">
-          <div class="appointment-preview__notice" role="status">
-            <strong>ثبت اینترنتی نوبت فعلاً غیرفعال است.</strong>
-            <p>تا تکمیل طراحی و انتخاب سامانهٔ جدید، هیچ اطلاعاتی از این صفحه دریافت یا ذخیره نمی‌شود. برای هماهنگی فعلی با پذیرش تماس بگیرید.</p>
-            <a class="btn btn--gold" href="tel:+989120382886">تماس با پذیرش · <b dir="ltr">۰۹۱۲۰۳۸۲۸۸۶</b></a>
-          </div>
+        <div class="appointment-form appointment-preview" id="appointment-preview" aria-describedby="appointment-preview-disclosure">
+          <p class="appointment-preview__disclosure" id="appointment-preview-disclosure" role="note">تقویم و ساعت‌ها صرفاً پیش‌نمایش طراحی‌اند؛ ظرفیت واقعی را نشان نمی‌دهند و هیچ اطلاعاتی از این بخش دریافت یا ذخیره نمی‌شود.</p>
           <div class="appointment-form__fields">
             <div class="appointment-form__field appointment-form__field--wide">
               <span class="appointment-form__label" id="booking-date-label">پیش‌نمایش تقویم شمسی</span>

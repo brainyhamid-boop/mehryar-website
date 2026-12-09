@@ -112,10 +112,14 @@
   }
 
   function initAnnouncements() {
+    var strip = document.querySelector('[data-announcement-strip]');
     var featured = document.querySelector('[data-announcement-featured]');
     var list = document.querySelector('[data-announcement-list]');
     var empty = document.querySelector('[data-announcement-empty]');
-    if (!list || !empty) return;
+    if (!list || !empty) {
+      if (strip) strip.hidden = true;
+      return;
+    }
 
     var items = publishedAnnouncements();
     var limit = Number(list.getAttribute('data-limit'));
@@ -123,6 +127,7 @@
     if (featured) featured.replaceChildren();
     list.replaceChildren();
     empty.hidden = items.length > 0;
+    if (strip) strip.hidden = items.length === 0;
 
     if (!items.length) {
       var status = document.createElement('span');

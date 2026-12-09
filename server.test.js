@@ -114,3 +114,33 @@ test('returns 404 for unknown routes', async () => {
   assert.equal(response.status, 404);
   assert.equal(await response.text(), 'Not found');
 });
+
+
+
+test('keeps an empty announcement strip hidden and offers the approved empty knowledge state', async () => {
+  const homeResponse = await fetch(new URL('/', serverUrl));
+  const home = await homeResponse.text();
+  assert.match(home, /<aside(?=[^>]*data-announcement-strip)(?=[^>]*\bhidden)[^>]*>/);
+
+  const knowledgeResponse = await fetch(new URL('/knowledge/', serverUrl));
+  const knowledge = await knowledgeResponse.text();
+  assert.equal(knowledgeResponse.status, 200);
+  assert.match(knowledge, /data-content-empty/);
+  assert.match(knowledge, /href="#editorial-framework"/);
+  assert.match(knowledge, /href="\.\.\/appointments\/"/);
+  assert.match(knowledge, /href="\.\.\/announcements\/"/);
+  assert.match(knowledge, /id="editorial-framework"/);
+});
+
+test('provides appointment section jumps and keeps availability guidance beside contact actions', async () => {
+  const response = await fetch(new URL('/appointments/', serverUrl));
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /aria-label="پرش به بخش‌های پذیرش"/);
+  for (const target of ['profile', 'profile-faq', 'appointment']) {
+    assert.match(html, new RegExp(`href="#${target}"`));
+    assert.match(html, new RegExp(`id="${target}"`));
+  }
+  assert.match(html, /appointment-preview__disclosure/);
+  assert.doesNotMatch(html, /appointment-preview__notice/);
+});
