@@ -239,7 +239,7 @@
       BRAND +
       '<nav class="lx-nav__links" aria-label="ناوبری اصلی">' + navLinks() + '</nav>' +
       '<div class="lx-nav__actions">' +
-      '<button class="lx-icon-btn lx-burger" type="button" data-panel-open aria-label="باز کردن منو" aria-expanded="false">' + ICON.menu + '</button>' +
+      '<button class="lx-icon-btn lx-burger" type="button" data-panel-open aria-controls="lx-panel" aria-label="باز کردن منو" aria-expanded="false">' + ICON.menu + '</button>' +
       '<a class="btn btn--sm lx-nav__cta" href="tel:+989120382886">تماس با پذیرش</a>' +
       '</div></div></div>' +
       '<div class="lx-progress" id="lx-progress" aria-hidden="true"></div>' +
@@ -395,8 +395,73 @@
     if (!el) return;
     el.setAttribute('data-open', String(open));
     syncScrollLock();
-    var burger = document.querySelector('[data-panel-open]');
-    if (id === 'lx-panel' && burger) burger.setAttribute('aria-expanded', String(open));
+  }
+
+  function bindMobileNavigation() {
+    var panel = document.getElementById('lx-panel');
+    var trigger = document.querySelector('[data-panel-open]');
+    if (!panel || !trigger) return;
+    var sheet = panel.querySelector('.lx-panel__sheet');
+    var inertSiblings = [];
+
+    function isOpen() {
+      return trigger.getAttribute('aria-expanded') === 'true';
+    }
+
+    function focusableItems() {
+      return Array.from(sheet.querySelectorAll('a[href], button:not([disabled])')).filter(function (item) {
+        return item.tabIndex >= 0 && item.getClientRects().length > 0;
+      });
+    }
+
+    function close() {
+      if (!isOpen()) return;
+      setOpen('lx-panel', false);
+      trigger.setAttribute('aria-expanded', 'false');
+      inertSiblings.forEach(function (element) { element.inert = false; });
+      inertSiblings = [];
+      var target = trigger.getClientRects().length ? trigger : document.querySelector('.lx-nav__links a[href]');
+      if (target) target.focus({ preventScroll: true });
+    }
+
+    trigger.addEventListener('click', function () {
+      if (isOpen()) return;
+      for (var layer = panel; layer !== document.body; layer = layer.parentElement) {
+        Array.from(layer.parentElement.children).forEach(function (sibling) {
+          if (sibling === layer || sibling.inert) return;
+          sibling.inert = true;
+          inertSiblings.push(sibling);
+        });
+      }
+      setOpen('lx-panel', true);
+      trigger.setAttribute('aria-expanded', 'true');
+      var items = focusableItems();
+      if (items.length) items[0].focus();
+    });
+
+    panel.addEventListener('click', function (event) {
+      if (event.target instanceof Element && event.target.closest('[data-panel-close], a[href]')) close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+      } else if (event.key === 'Tab') {
+        var items = focusableItems();
+        var activeIndex = items.indexOf(document.activeElement);
+        var boundary = event.shiftKey ? 0 : items.length - 1;
+        if (items.length && (activeIndex === -1 || activeIndex === boundary)) {
+          event.preventDefault();
+          items[event.shiftKey ? items.length - 1 : 0].focus();
+        }
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (isOpen() && !trigger.getClientRects().length) close();
+    });
   }
 
   var toastTimer;
@@ -421,8 +486,6 @@
       }
       if (t.closest('[data-cart-open]')) { setOpen('lx-drawer', true); return; }
       if (t.closest('[data-cart-close]')) { setOpen('lx-drawer', false); return; }
-      if (t.closest('[data-panel-open]')) { setOpen('lx-panel', true); return; }
-      if (t.closest('[data-panel-close]')) { setOpen('lx-panel', false); return; }
       var act = t.closest('[data-act]');
       if (act && act.closest('#lx-drawer')) {
         var id = act.getAttribute('data-id'), it = find(id), kind = act.getAttribute('data-act');
@@ -431,7 +494,7 @@
       }
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { setOpen('lx-drawer', false); setOpen('lx-panel', false); }
+      if (e.key === 'Escape') setOpen('lx-drawer', false);
     });
     window.addEventListener('storage', function (e) {
       if (e.key === CART_KEY) { items = loadCart(); renderBadge(); renderDrawer(); document.dispatchEvent(new CustomEvent('mh:cart')); }
@@ -484,6 +547,7 @@
       document.body.classList.add('has-mobile-dock');
       renderBadge(); renderDrawer();
     }
+    bindMobileNavigation();
     bind();
     reveal();
     scrollUi();

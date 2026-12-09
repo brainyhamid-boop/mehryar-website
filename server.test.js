@@ -156,7 +156,10 @@ test('loads article validation before the homepage content renderer', async () =
   const response = await fetch(new URL('/', serverUrl));
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.ok(html.indexOf('article-content.js?v=knowledge-publication-1') < html.indexOf('home.js?v=knowledge-publication-1'));
+  const scripts = Array.from(html.matchAll(/<script\s+src="([^"?]+)(?:\?[^"]*)?"/g), (match) => match[1]);
+  assert.ok(scripts.includes('article-content.js'));
+  assert.ok(scripts.includes('home.js'));
+  assert.ok(scripts.indexOf('article-content.js') < scripts.indexOf('home.js'));
 });
 
 test('serves the detail template for detail routes', async () => {

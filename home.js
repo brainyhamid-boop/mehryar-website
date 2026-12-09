@@ -288,8 +288,6 @@
     var searchStatus = document.getElementById('site-search-status');
     var resultsList = document.getElementById('site-search-results');
     var searchReturnFocus = null;
-    var menuPanel = document.getElementById('lx-panel');
-    var menuButton = document.querySelector('[data-panel-open]');
     initAnnouncements();
     initContentPreviews();
 
@@ -383,53 +381,6 @@
 
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') closeSearch(true);
-      });
-    }
-
-    if (menuPanel && menuButton) {
-      menuPanel.querySelectorAll('.lx-panel__sheet a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          menuPanel.setAttribute('data-open', 'false');
-          setModalInert(menuPanel, false);
-          syncScrollLock();
-          menuButton.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      document.addEventListener('click', function (event) {
-        var target = event.target instanceof Element ? event.target : null;
-        if (!target) return;
-        if (target.closest('[data-panel-open]')) {
-          setModalInert(menuPanel, true);
-          window.setTimeout(function () {
-            var focusable = focusableElements(menuPanel.querySelector('.lx-panel__sheet'));
-            if (focusable.length) focusable[0].focus();
-          }, 0);
-        } else if (target.closest('[data-panel-close]')) {
-          setModalInert(menuPanel, false);
-          window.setTimeout(function () { menuButton.focus(); }, 0);
-        }
-      });
-
-      document.addEventListener('keydown', function (event) {
-        var sheet = menuPanel.querySelector('.lx-panel__sheet');
-        if (event.key === 'Escape' && menuPanel.getAttribute('data-open') === 'true') {
-          setModalInert(menuPanel, false);
-          window.setTimeout(function () { menuButton.focus(); }, 0);
-          return;
-        }
-        if (event.key !== 'Tab' || menuPanel.getAttribute('data-open') !== 'true') return;
-        var focusable = focusableElements(sheet);
-        if (!focusable.length) return;
-        var first = focusable[0];
-        var last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
       });
     }
 
