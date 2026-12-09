@@ -17,12 +17,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://brainyhamid-boop.github.io/mehryar-website/public/photos/hakim-akbar-ketabi.jpeg" />
   <title>مهریار | آگاهی و مسیرهای سلامت</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" href="public/fonts/vazirmatn-arabic-v16.woff2" as="font" type="font/woff2" crossorigin data-home-font />
   <link rel="stylesheet" href="luxe.css" />
-  <link rel="stylesheet" href="home.css?v=concise-home-1" />
+  <link rel="stylesheet" href="home.css?v=homepage-review-1" />
   <link rel="stylesheet" href="sections.css?v=routes-1" />
   <link rel="stylesheet" href="shop.css?v=demo-catalog-1" />
   <link rel="icon" type="image/png" href="public/favicon.png" />
@@ -47,16 +44,23 @@
       <div class="shell home-hero__layout">
         <div class="home-hero__copy">
           <p class="home-eyebrow">مهریار · مسیرهای سلامت</p>
-          <h1 id="home-hero-title">آگاهی روشن، انتخاب آگاهانه</h1>
-          <p class="home-hero__description">معرفی مطب، برنامهٔ پذیرش و مسیرهای آگاهی و آموزش سلامت؛ با اطلاعات روشن برای انتخاب مسیر مناسب.</p>
+          <h1 id="home-hero-title">آگاهی روشن، <span>انتخاب آگاهانه</span></h1>
+          <p class="home-hero__description">معرفی مطب حکیم اکبر کتابی در تهران و دسترسی به مسیرهای آگاهی و آموزش سلامت.</p>
           <div class="home-hero__actions">
-            <a class="btn" href="appointments/">پذیرش و اطلاعات مطب</a>
-            <a class="btn btn--ghost" href="#home-pathways">دیدن مسیرها</a>
+            <a class="btn" href="tel:+989120382886">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h2l1.5 4-2 2c1.2 2.4 3.1 4.3 5.5 5.5l2-2 4 1.5v2a4 4 0 0 1-4 4c-7.2 0-13-5.8-13-13a4 4 0 0 1 4-4Z"/></svg>
+              تماس با پذیرش
+            </a>
+            <a class="btn btn--ghost" href="appointments/">اطلاعات مطب <span aria-hidden="true">←</span></a>
           </div>
+          <p class="home-hero__note">هماهنگی نوبت تلفنی است. <a href="#home-pathways">دیدن بخش‌های مهریار <span aria-hidden="true">↓</span></a></p>
         </div>
-        <figure class="home-hero__visual" data-reveal>
-          <img src="public/photos/hakim-akbar-ketabi.jpeg" alt="حکیم اکبر کتابی" width="3024" height="4032" fetchpriority="high" decoding="async" />
-          <figcaption class="home-hero__caption"><span>MEHRYAR · PRACTITIONER</span><strong>معرفی حکیم اکبر کتابی</strong></figcaption>
+        <figure class="home-hero__visual">
+          <img src="public/photos/home-portrait-800.webp"
+            srcset="public/photos/home-portrait-400.webp 400w, public/photos/home-portrait-800.webp 800w"
+            sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1100px) 36vw, 430px"
+            alt="حکیم اکبر کتابی" width="800" height="1067" fetchpriority="high" />
+          <figcaption class="home-hero__caption"><strong>حکیم اکبر کتابی</strong><span>مطب در تهران</span></figcaption>
         </figure>
       </div>
       <div class="home-hero__bottom-rule" aria-hidden="true"></div>
@@ -83,10 +87,10 @@
           <p>وضعیت هر مسیر را پیش از ورود می‌بینید.</p>
         </div>
         <nav class="mh-home-pathways" aria-label="مسیرهای اصلی مهریار">
-          <a href="knowledge/"><span>دانش سلامت</span><small>مقاله‌ها پس از بازبینی و تأیید منابع منتشر می‌شوند.</small><b aria-hidden="true">←</b></a>
-          <a href="academy/"><span>آکادمی</span><small>دورهٔ تأییدشده‌ای برای ثبت‌نام منتشر نشده است.</small><b aria-hidden="true">←</b></a>
-          <a href="shop/"><span>بازار سلامت</span><small>سه نمونهٔ صرفاً نمایشی؛ بدون فروش، قیمت یا موجودی واقعی.</small><b aria-hidden="true">←</b></a>
-          <a href="announcements/"><span>اطلاعیه‌ها</span><small>اطلاعیه‌های تأییدشده و تاریخ‌دار در این بخش قرار می‌گیرند.</small><b aria-hidden="true">←</b></a>
+          <a href="knowledge/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v14m0-14c-3-3-6-3-9-2v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Z"/></svg><span>دانش سلامت</span><small>مقاله‌ها پس از بازبینی و تأیید منابع منتشر می‌شوند.</small><b aria-hidden="true">←</b></a>
+          <a href="academy/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></svg><span>آکادمی</span><small>دورهٔ تأییدشده‌ای برای ثبت‌نام منتشر نشده است.</small><b aria-hidden="true">←</b></a>
+          <a href="shop/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l2 12H3L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></svg><span>بازار سلامت</span><small>سه نمونهٔ نمایشی، بدون فروش، قیمت یا موجودی واقعی.</small><b aria-hidden="true">←</b></a>
+          <a href="announcements/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>اطلاعیه‌ها</span><small>اطلاعیه‌های تأییدشده و تاریخ‌دار در این بخش قرار می‌گیرند.</small><b aria-hidden="true">←</b></a>
         </nav>
       </div>
     </section>
@@ -160,7 +164,7 @@
   </aside>
 
   <footer></footer>
-  <script src="luxe.js?v=mobile-nav-focus-1" defer></script>
+  <script src="luxe.js?v=homepage-review-1" defer></script>
   <script src="announcements-data.js?v=routes-1" defer></script>
   <script src="content-data.js?v=knowledge-publication-1" defer></script>
   <script src="demo-products.js?v=demo-catalog-1" defer></script>
