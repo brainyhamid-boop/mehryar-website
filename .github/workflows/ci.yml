@@ -35,3 +35,6 @@ jobs:
 
       - name: Build assets
         run: npm run build:assets
+
+      - name: Build Docker image without publishing
+        run: docker build --tag mehryar-website:ci .

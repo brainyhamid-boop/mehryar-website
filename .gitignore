@@ -1,3 +1,6 @@
 backups/
 public/optimized/
 docs/traditional-medicine-research-plan.md
+.env
+.env.*
+!.env.example
