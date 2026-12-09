@@ -1,4 +1,5 @@
 backups/
+node_modules/
 public/optimized/
 docs/traditional-medicine-research-plan.md
 .env
